@@ -192,11 +192,13 @@ A printed friction throttle lock with a hold-to-run magnet. Started 2026-12-06 (
   - a two-piece ring (2 × M3) clamps on the grip next to the switch housing; its lug holds a bore that's open at the housing end and closed by a pressed-in `end_bush`;
   - in the bore: return spring (light), plunger with TPU pad, force spring (Ø9 × 1.2 × 10, about 15 N/mm), follower disc;
   - the lever turns on a radial 3 mm pin fixed in the lug. Its cam pushes the follower, so the pad lands on the housing face (about 33 N, 0.40 N·m).
-  - **ON is on a slope** (3.9 mm/rad), so the spring always pushes the lever back to OFF. A 12 V P20/15 holding magnet holds the paddle (20 × 20 × 3 steel plate, 24 mm from the pin, 5.3 N needed).
+  - **ON is on a slope** (3.9 mm/rad), so the spring always pushes the lever back to OFF. A 12 V P20/15 holding magnet holds the paddle (20 × 20 × 3 steel plate with 5.5 mm corners cut off, 17.5 mm from the pin, right beside the bore, 7.3 N needed).
   - The cam is built as the envelope of the flat follower face (`cam_pts`), not radius against angle. Asserts check the release margin against `mu_cam`, the magnet margin, and the brake clearance (`brake_clear_y`).
 - **Electronics:** `WIRING.md`. AO3400A low-side switch, gate divider. The brake-light wire (12 V when braking; front and rear share it) turns on a 2N7002 that pulls the gate low. The clutch connects via a Schottky (switch to ground) or a diode into the 2N7002 (switch to +12 V), or an add-on NC switch. Optional OFF button; zener flyback for a fast release. No microcontroller.
 - **Images and video:** `images/make_images.py` and `video/make_video.py` (32 s; the frames are cached, so re-run to resume; use `--jobs 3`, as the machine runs short of memory and background jobs get stopped).
-- **Open issues:** the lug reaches about 34 mm along the grip and the paddle sits in front of it (`lug_a`, `lever_side`, to test); the lever is loose at OFF; the magnet draws current with the ignition on.
+- **Compact (Update 3):** about 48 × 53 × 60 mm including the lever swing; the lug is 28 mm along the grip; clamp screws at the outboard end; an OFF stop block at the lug's end; `ring_top` prints on its housing end.
+- **Front push button (Update 4, owner: "on the front side, like atlasmoto.com"):** `lever_side` = −1 and `lug_a` = 70. A Ø9 button in a guide on the ring's front pushes a nose on the lever (10 mm from the pin): 7.7 mm travel, up to 13 N. It stays in while ON and the lever pushes it out on release. The magnet sits on top behind the lug. Moving the whole unit to the front was rejected: the holder reached 44.7 mm forward and hit the brake lever. `VIEW_RING=true` draws in the ring frame for the top and section shots.
+- **Open issues:** the magnet and paddle sit on top, where the hand's web may touch (`lug_a`, `lever_side`, to test); the lever is loose at OFF; the magnet draws current with the ignition on.
 
 ## How to verify CAD changes (do this every time)
 

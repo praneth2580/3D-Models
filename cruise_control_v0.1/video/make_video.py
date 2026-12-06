@@ -19,9 +19,9 @@ FRAMES = os.path.join(HERE, "frames")
 W, H, FPS = 1280, 720, 24
 
 PSI_OFF, PSI_ON = 0, 50
-RIDER = (26, 6, 16, 55, 0, 25, 190)
+RIDER = (22, 10, 10, 65, 0, 145, 200)
 SIDE = (17, 0, 20, 90, 0, 180, 110)
-TOP = (24, 10, 20, 0, 0, 0, 170)
+TOP = (24, -4, 20, 0, 0, 0, 160)
 
 def ease(u):
     u = min(max(u, 0.0), 1.0)
@@ -35,7 +35,7 @@ def s_title(u):
     return RIDER, {}, ("MECHANICAL CRUISE CONTROL", "A friction throttle lock with electronic safeties, for any motorcycle")
 
 def s_orbit(u):
-    cam = (26, 6, 16, 55, 0, lerp(-15, 45, ease(u)), 200)
+    cam = (22, 10, 10, 65, 0, lerp(100, 190, ease(u)), 210)
     return cam, {}, "It clamps onto the throttle grip, next to the switch housing. Nothing on the bike is drilled."
 
 def s_open(u):
@@ -44,7 +44,7 @@ def s_open(u):
 def s_press(u):
     psi = lerp(PSI_OFF, PSI_ON, ease(u * 1.4))
     on = "true" if u > 0.7 else "false"
-    return RIDER, {"throttle_a": 25, "lever_psi": psi, "MAGNET_ON": on}, "Press the paddle in: ON. The magnet holds it there."
+    return RIDER, {"throttle_a": 25, "lever_psi": psi, "MAGNET_ON": on}, "Press the button on the front: ON. The magnet holds the lever there."
 
 def s_section(u):
     t = u * 6.0
@@ -55,7 +55,7 @@ def s_section(u):
     on = "true" if (t < 1.5 or t > 5.2) else "false"
     cap = ("ON: the cam pushes the follower; the spring presses the pad onto the housing" if psi > 40 else
            "OFF: a light spring lifts the pad 1 mm clear of the housing" if psi < 10 else "")
-    return SIDE, {"SECTION": "true", "lever_psi": psi, "MAGNET_ON": on}, cap
+    return SIDE, {"SECTION": "true", "VIEW_RING": "true", "lever_psi": psi, "MAGNET_ON": on}, cap
 
 def s_hold(u):
     t = u * 4.5
@@ -72,13 +72,14 @@ def s_brake(u):
     elif t < 1.4: psi, on, th = lerp(PSI_ON, PSI_OFF, ease((t - 1.0) / 0.4)), "false", 20
     else: psi, on, th = PSI_OFF, "false", lerp(20, 0, ease((t - 1.6) / 1.0))
     cap = ("Brake or clutch: the magnet loses power..." if t < 1.0 else
-           "...and the spring pushes the lever back to OFF by itself. The throttle closes as normal.")
-    return TOP if t < 2.2 else RIDER, {"throttle_a": th, "lever_psi": psi, "MAGNET_ON": on,
-                                         "SHOW_BIKE": "false" if t < 2.2 else "true"}, cap
+           "...the spring pushes the lever back to OFF, and the button pops out.")
+    if t < 2.2:
+        return TOP, {"throttle_a": th, "lever_psi": psi, "MAGNET_ON": on, "SHOW_BIKE": "false", "VIEW_RING": "true"}, cap
+    return RIDER, {"throttle_a": th, "lever_psi": psi, "MAGNET_ON": on}, cap
 
 def s_exploded(u):
     cam = (8, -8, lerp(16, 10, ease(u * 1.6)), 62, 0, 30, lerp(200, 300, ease(u * 1.6)))
-    return cam, {"PART": '"exploded"', "EXPLODE": round(0.8 * ease(u * 1.6), 3), "SHOW_BIKE": "false"},         "Eight printed parts, two springs, a 12 V holding magnet, a steel plate and a 3 mm pin."
+    return cam, {"PART": '"exploded"', "EXPLODE": round(0.8 * ease(u * 1.6), 3), "SHOW_BIKE": "false", "VIEW_RING": "true"},         "Ten printed parts, two springs, a 12 V holding magnet, a steel plate and a 3 mm pin."
 
 def s_end(u):
     return RIDER, {"lever_psi": PSI_ON, "throttle_a": 20, "MAGNET_ON": "true"}, ("Free to download and print", "CC BY-NC-SA 4.0")

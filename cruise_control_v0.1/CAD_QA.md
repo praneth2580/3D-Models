@@ -81,3 +81,103 @@
 - the magnet's real holding force across the printed tolerances;
 - the circuit, which is drawn but not built;
 - road use.
+
+## Update 3 (2026-12-06): compact (owner: "Will the electronic version be compact? Build that version")
+
+The magnet holder and the swinging paddle made the electronic version the bulkiest part. It stays one design; this replaces Update 2's layout.
+
+**What changed:**
+- **Shorter stack:**
+  - return spring 6 → 5 mm free (3.5 mm at OFF);
+  - end bush 2 → 1.5 mm; head 3 → 2.5 mm; follower 3 → 2.5 mm;
+  - clevis 5.5 → 4 mm beyond the pin.
+  - The lug now runs 2.5–30.2 mm from the housing (was 2.5–34.2).
+  - Because the return spring is shorter, `lug_gap` is now 2.0–3.0 mm (was 2.0–3.5).
+- **Magnet tucked in:** it moved from 24 to 17.5 mm from the pin (`R_arm`), right beside the bore (an assert keeps 1.2 mm of wall). Its axis is 3.5 mm above the plunger axis (was 4).
+  - At 0, 1.5 and 2.5 mm the paddle hit the grip or the ring during its swing (47.9 and 4.4 mm³ at 1.5 and 2.5); at 3.5 mm it is clear.
+  - The magnet holds 7.3 N (rated 25 N, 3.4×).
+- **Eight-sided paddle and plate:** the corners are cut off 5.5 mm at 45°, outside the magnet's round face.
+- **Clamp screws:** moved to the outboard end (`x_screw`). The front one used to sit under the magnet holder, with its access hole running into the magnet's pocket.
+- **OFF stop block:** with the shorter clevis, nothing stopped the lever just past OFF (`check_off_stop` empty). A block at the lug's end, behind the lever, now does: 4.3 mm³ at −8°.
+- **Ring top prints on its housing end:**
+  - The old orientation (outboard end down) left the magnet holder's front face overhanging about 8 mm of air. That was true of Update 2 as well.
+  - Now the holder runs down to the bed and its pocket faces up.
+  - The grip-flange step in the bore is a 45° cone.
+- **Mesh fixes:**
+  - the arm now overlaps the paddle instead of ending on its face (2 bad edges);
+  - the stop block and the paddle clearance cut were nudged apart (4 bad edges).
+- **The magnet's screw** is M3 × 8 (the back wall is now 4.7 mm).
+
+**Size**, from the union of both ring halves and the lever at every angle:
+
+| | Before (Update 2) | Now |
+|---|---|---|
+| Along the grip | 55.6 mm | 48.1 mm |
+| Front to back | 59.7 mm | 53.2 mm |
+| Height | 61.0 mm | 60.5 mm |
+
+That is about 23 % less bounding volume.
+
+**Printed weight:** 41 → 36 g.
+
+**Asserts:** all pass, with no warnings:
+- pad force 32.7 N;
+- hold 0.40 N·m (0.32–0.50 over gaps 3.0–2.0);
+- release margin 1.38 mm/rad;
+- magnet 7.3 N at 17.5 mm.
+
+**Mesh checks:** all 8 STLs are one shell with no bad edges.
+
+| Part | Volume |
+|---|---|
+| `ring_top` | 16.7 cm³ |
+| `ring_bottom` | 8.5 cm³ |
+| `cam_lever` | 2.5 cm³ |
+| `plunger` | 0.35 cm³ |
+| `follower` | 0.22 cm³ |
+| `end_bush` | 0.09 cm³ |
+
+**Interference results** (full run on the final CAD, all 14 ok):
+- empty or touch as wanted: `check_off`, `check_sweep`, `check_follower` (touch), `check_plunger`, `check_bush`, `check_on_magnet` (touch), `check_magnet_fit`, `check_grip`, `check_housing`, `check_brake`;
+- must collide, and do: `check_off_stop` 4.26 mm³, `check_on_stop` 132 mm³, `check_cam_bear` 0.67 mm³, `check_on_pad_reach` 2.82 mm³.
+
+**Images** re-rendered. **Video:** not re-rendered in this update (the render was stopped for low memory); done in Update 4.
+
+## Update 4 (2026-12-06): push button on the front (owner: "the button ... should be on the front side, something like atlasmoto.com")
+
+**First try, whole unit at the front:** with `lug_a` = 40 the paddle and magnet sat at the front, at bar height. The magnet holder then reached 44.7 mm forward of the bar axis, and `check_brake` collided by 166 mm³ with the fully pulled brake lever (`brake_clear_y` 42). It was dropped.
+
+**What was built: a small push button at the front, with the magnet on top.**
+- **Layout:** `lever_side` = −1 (the magnet goes behind the lug, the button side in front) and `lug_a` = 70 (the lug on top, tilted 20° forward).
+- **Lever:** it gains a nose 10 mm from the pin (`rho_n`), straight outboard at ON.
+- **Button:** a `button` (Ø9 head, Ø5 stem) slides in a guide on `ring_top`. A `button_cap` is glued on after the stem is through the guide's wall.
+  - Pressing the button 7.7 mm turns the lever 50° onto the magnet.
+  - The push is at most 12.7 N, at the end of the travel.
+  - The nose's contact stays within 1.8 mm of the button's axis (head radius 4.5).
+- **State shown by the button:** it stays in while ON. When the magnet lets go, the lever's nose pushes it back out.
+- **Guide support:** a 45° web from the lug's side out to the guide, so `ring_top` still prints without support.
+- **Lever print orientation:** it now prints with its pin upright and a little support under the cam plate (the nose and the paddle point in different directions).
+- **`VIEW_RING`:** a new setting that draws in the ring's own frame (it undoes the throttle angle, `lug_a` and the mirror), for the top and section pictures.
+- **New asserts:** the nose stays on the button; the guide clears the grip; the push is at most 15 N.
+
+**Size** (lever swing and button included): X 2.5–50.6, Y −25.4 to 37.8, Z −20.5 to 44.4 mm, so about 48 × 63 × 65 mm. That is about 14 % more bounding volume than Update 3, because of the tilt and the button. The button reaches 37.8 mm forward of the bar axis.
+
+**Printed weight:** about 40 g.
+
+**Mesh checks:** all 10 STLs are one shell with no bad edges.
+- `ring_top`: 18.3 cm³;
+- `cam_lever`: 2.8 cm³;
+- `button`: 0.51 cm³;
+- `button_cap`: 0.35 cm³.
+
+**Interference results** (full run on the final CAD, all 16 ok):
+- empty or touch as wanted: `check_off`, `check_sweep`, `check_follower` (touch), `check_plunger`, `check_bush`, `check_on_magnet` (touch), `check_magnet_fit`, `check_button` (touch: the head rests on the guide's wall at OFF), `check_grip` (now includes the guide and the button), `check_housing`, `check_brake` (now includes the button at OFF and ON);
+- must collide, and do: `check_off_stop` 16.3 mm³ (the nose and the button stop it too), `check_on_stop` 132 mm³, `check_cam_bear` 0.67 mm³, `check_button_bear` 0.50 mm³ (the button pushes the nose), `check_on_pad_reach` 2.82 mm³.
+
+**Images** re-rendered:
+- new: `front_view` (the button at the front);
+- `rider_view` is now ON;
+- the top, section and exploded views use `VIEW_RING`;
+- `front.png` was removed.
+
+**Video** re-rendered: 32 s, 768 frames, with the button pressed and popping out.

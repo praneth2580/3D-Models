@@ -14,14 +14,14 @@ W, H = 1600, 1000
 
 # name: (camera tx,ty,tz,rx,ry,rz,dist, {settings})
 SHOTS = {
-    "rider_view":  ((26, 6, 16, 55, 0, 25, 190), {}),
-    "on_cruising": ((26, 6, 16, 55, 0, 25, 190), {"lever_psi": 50, "throttle_a": 25, "MAGNET_ON": "true"}),
-    "lever_off":   ((24, 10, 20, 0, 0, 0, 170), {"SHOW_BIKE": "false"}),
-    "lever_on":    ((24, 10, 20, 0, 0, 0, 170), {"SHOW_BIKE": "false", "lever_psi": 50, "MAGNET_ON": "true"}),
-    "section_off": ((17, 0, 20, 90, 0, 180, 120), {"SECTION": "true"}),
-    "section_on":  ((17, 0, 20, 90, 0, 180, 120), {"SECTION": "true", "lever_psi": 50, "MAGNET_ON": "true"}),
-    "exploded":    ((8, -8, 10, 62, 0, 30, 300), {"PART": '"exploded"', "EXPLODE": 0.8, "SHOW_BIKE": "false"}),
-    "front":       ((10, 0, 10, 80, 0, 120, 230), {"lever_psi": 50, "MAGNET_ON": "true"}),
+    "front_view":  ((22, 10, 10, 65, 0, 145, 200), {}),
+    "on_cruising": ((22, 10, 10, 65, 0, 145, 200), {"lever_psi": 50, "throttle_a": 25, "MAGNET_ON": "true"}),
+    "rider_view":  ((26, 0, 16, 55, 0, 25, 190), {"lever_psi": 50, "MAGNET_ON": "true"}),
+    "lever_off":   ((24, -4, 20, 0, 0, 0, 160), {"SHOW_BIKE": "false", "VIEW_RING": "true"}),
+    "lever_on":    ((24, -4, 20, 0, 0, 0, 160), {"SHOW_BIKE": "false", "VIEW_RING": "true", "lever_psi": 50, "MAGNET_ON": "true"}),
+    "section_off": ((17, 0, 20, 90, 0, 180, 120), {"SECTION": "true", "VIEW_RING": "true"}),
+    "section_on":  ((17, 0, 20, 90, 0, 180, 120), {"SECTION": "true", "VIEW_RING": "true", "lever_psi": 50, "MAGNET_ON": "true"}),
+    "exploded":    ((8, -8, 10, 62, 0, 30, 300), {"PART": '"exploded"', "EXPLODE": 0.8, "SHOW_BIKE": "false", "VIEW_RING": "true"}),
 }
 
 def render(name):

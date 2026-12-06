@@ -7,10 +7,10 @@
 | 0–2.5 s | Title |
 | 2.5–6.5 s | Orbit: the ring on the grip, next to the switch housing |
 | 6.5–9 s | The throttle opens with the lever OFF: the ring turns with the grip |
-| 9–11.5 s | The paddle is pressed in to ON, and the magnet holds it |
+| 9–11.5 s | The button on the front is pressed in to ON, and the magnet holds the lever |
 | 11.5–17.5 s | Side section: ON (pad on the housing), the magnet lets go and the lever returns to OFF (pad lifts), ON again |
 | 17.5–22 s | Held at ON, then twisted open and closed past the friction (override) |
-| 22–26 s | Brake or clutch: the magnet loses power, the spring pushes the lever back to OFF, the throttle closes |
+| 22–26 s | Brake or clutch: the magnet loses power, the spring pushes the lever back to OFF, the button pops out, the throttle closes |
 | 26–30 s | Exploded view of the parts |
 | 30–32 s | Closing card |
 

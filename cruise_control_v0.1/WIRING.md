@@ -15,7 +15,7 @@ Take any of them away and the magnet lets go. The force spring then pushes the l
 | Battery flat, fuse blown, ignition off, a power or magnet wire broken, the magnet's coil burnt out | **Releases** (safe) |
 | Q1 (the power switch) fails open, or a gate resistor goes open | **Releases** (safe) |
 | The brake-light tap wire breaks, or Q2 fails open | Braking no longer releases it. You can still roll the throttle closed, and the clutch and OFF button still work. **The pre-ride test below catches this.** |
-| Q1 fails shorted | The magnet stays on whatever you do. Roll the throttle closed, or pull the paddle off the magnet by hand (about 17 N). **The pre-ride test catches this.** |
+| Q1 fails shorted | The magnet stays on whatever you do. Roll the throttle closed, or pull the paddle off the magnet by hand (about 18 N). **The pre-ride test catches this.** |
 
 So it is fail-safe for losing power, but not for every fault. **Test it before every ride** (see the end).
 
@@ -62,7 +62,7 @@ So it is fail-safe for losing power, but not for every fault. **Test it before e
 | Ref | Part | Note |
 |---|---|---|
 | MAGNET | 12 V DC holding electromagnet, Ø20 × 15 mm ("P20/15", 2.5 kg), M3 thread in its back | It screws into the lug's holder from behind. Current about 0.1–0.25 A (est., check the listing) |
-| Armature | 20 × 20 × 3 mm mild steel plate (a slice of 20 × 3 flat bar; not stainless) | Glued into the paddle with epoxy, flat face outward |
+| Armature | 20 × 20 × 3 mm mild steel plate (a slice of 20 × 3 flat bar; not stainless), corners cut off 5.5 mm at 45° | Glued into the paddle with epoxy, flat face outward |
 | F1 | 1 A fuse, inline holder (blade or glass) | |
 | Q1 | AO3400A N-MOSFET (SOT-23), or IRLZ44N (TO-220, easier on perfboard) | |
 | Q2 | 2N7002 (SOT-23), or BS170 (TO-92) | |
@@ -96,7 +96,7 @@ So it is fail-safe for losing power, but not for every fault. **Test it before e
 
 1. **Before connecting the magnet:** ignition on. Check that the gate node is 8–10 V and drops below 0.5 V when you pull the front brake, press the rear brake, pull the clutch, and press S1.
 2. **Connect the magnet:** LED1 lights. Press a steel plate onto the magnet's face: it holds firmly. Pull the brake: it drops at once.
-3. **On the bike, engine off:** press the paddle in to ON; it stays. Then try each release in turn, re-engaging between them:
+3. **On the bike, engine off:** press the button in to ON; it stays. Then try each release in turn, re-engaging between them:
    - front brake;
    - rear brake;
    - clutch;
@@ -108,9 +108,9 @@ So it is fail-safe for losing power, but not for every fault. **Test it before e
 ## Pre-ride test (every ride, takes 10 seconds)
 
 Ignition on, engine off:
-1. Press the paddle in to ON.
-2. Pull the front brake: the lever must snap back.
-3. Press it in again and press the rear brake: it must snap back.
-4. Press it in again and pull the clutch: it must snap back.
+1. Press the button in to ON.
+2. Pull the front brake: the lever must snap back, and the button pops out.
+3. Press the button again, and press the rear brake: it must snap back.
+4. Press the button again, and pull the clutch: it must snap back.
 
 If any of them fails, don't use it on that ride.
