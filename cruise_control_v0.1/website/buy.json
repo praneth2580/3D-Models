@@ -1,0 +1,31 @@
+{
+  "title": "What to buy",
+  "sub": "Everything besides the printed parts: two springs, a 3 mm pin, a few screws, a steel plate, the 12 V holding magnet and the small circuit that releases it. Prices are estimates; nothing here was checked against a listing. Details in SHOPPING_LIST_INDIA.md and WIRING.md.",
+  "groups": [
+    {
+      "label": "Mechanical",
+      "items": [
+        {"name": "Compression spring, OD 8.5–10 mm, 1.2 mm wire, about 10 mm free (about 15 N/mm)", "for": "The force spring: presses the pad on, and pushes the lever back to OFF. Measure its rate on a kitchen scale and enter it as spring_k", "qty": 1, "price": "₹10–30 (est.), or ₹250–450 for an assortment box", "search": "compression spring assortment kit", "stores": "hardware", "local": "Spring shops near Nagdevi Street"},
+        {"name": "Light compression spring, OD 7–10 mm, 0.3–0.5 mm wire, about 6 mm free", "for": "The return spring round the plunger's nose: lifts the pad clear at OFF", "qty": 1, "price": "from the same box", "search": "compression spring assortment kit", "stores": "hardware"},
+        {"name": "3 × 12 mm steel dowel pin", "for": "The lever's pivot, fixed in the lug", "qty": 1, "price": "₹5–20 (est.), ₹150–250 a pack", "search": "3mm dowel pin 12mm", "stores": "hardware", "local": "Nagdevi Street"},
+        {"name": "M3 × 16 socket screws + M3 nyloc nuts; one M3 × 6 screw", "for": "The ring's clamp (2 + 2), and the magnet (it screws in from behind)", "qty": 1, "price": "₹15–40 (est.)", "search": "M3 socket head screw nyloc nut kit", "stores": "hardware", "local": "Nagdevi Street"},
+        {"name": "20 × 20 × 3 mm mild-steel plate (a slice of 20 × 3 flat bar, not stainless)", "for": "The armature: glued into the paddle, it is what the magnet holds", "qty": 1, "price": "₹10–40 (est.)", "where": "Any steel or hardware shop; cut it with a hacksaw and file it flat", "local": "Nagdevi Street"},
+        {"name": "CA glue and 5-minute epoxy", "for": "The pad, the end bush, the pin (CA); the steel plate (epoxy)", "qty": 1, "price": "₹60–150 (est.)", "search": "Araldite 5 minute epoxy", "stores": "general"}
+      ]
+    },
+    {
+      "label": "Electronics: the hold-to-run magnet",
+      "note": "No microcontroller. The circuit is in WIRING.md.",
+      "items": [
+        {"name": "12 V DC holding electromagnet, Ø20 × 15 mm, 2.5 kg (P20/15)", "for": "Holds the lever at ON while it has power; the brakes, the clutch or the ignition cut it", "qty": 1, "price": "₹200–450 (est.)", "fits": true, "search": "12V electromagnet 20x15 2.5kg", "stores": "modules", "local": "Lamington Road"},
+        {"name": "AO3400A and 2N7002 MOSFETs (or IRLZ44N and BS170, through-hole)", "for": "Q1 switches the magnet; Q2 releases it when the brake light comes on", "qty": 1, "price": "₹20–80 (est.)", "search": "AO3400A", "stores": "components", "local": "Lamington Road"},
+        {"name": "1N4148 ×2, 12 V zener, BAT54 or 1N5817, resistors 10k ×2, 22k ×2, 1k, 3 mm green LED", "for": "Fast release, the clutch input, the gate dividers, the READY light", "qty": 1, "price": "₹30–60 (est.)", "search": "1N4148", "stores": "components", "local": "Lamington Road"},
+        {"name": "Inline fuse holder with a 1 A fuse", "for": "F1, on the ignition-switched 12 V feed", "qty": 1, "price": "₹30–60 (est.)", "search": "inline fuse holder bike", "stores": "general"},
+        {"name": "2-core 0.5 mm² wire (about 1.5 m), T-tap connectors (×3), small perfboard, heat-shrink", "for": "The magnet's lead and the taps on the brake switch and the clutch", "qty": 1, "price": "₹80–200 (est.)", "search": "T tap wire connector", "stores": "general"},
+        {"name": "Optional: waterproof momentary push button (NO)", "for": "An OFF button on the bar", "qty": 1, "price": "₹40–100 (est.)", "search": "12mm waterproof momentary push button", "stores": "components"},
+        {"name": "Optional: micro-switch for the clutch lever", "for": "Only if your bike has no clutch switch", "qty": 1, "price": "₹20–50 (est.)", "search": "micro switch roller lever", "stores": "components"}
+      ]
+    }
+  ],
+  "totals": [["Everything to buy, besides printing", "about ₹450–1,150 (est.)"], ["With the printing", "about ₹700–1,650 (est.)"]]
+}

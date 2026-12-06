@@ -30,6 +30,7 @@ display_pod_v4/        Round Display Pod (has its own CLAUDE.md design brief: fo
 handlebar_dash_v1/     Handlebar Dash
 handlebar_remote_v1/   Handlebar Remote
 helmet_headset_v1/     Helmet Headset (a neckband rebuilt into a helmet)
+cruise_control_v0.1/   Mechanical Cruise Control (friction throttle lock)
 _site/                 built website (gitignored)
 ```
 
@@ -183,6 +184,20 @@ A cheap Bluetooth neckband taken apart and rebuilt as a helmet headset (owner: "
 - **Website:** customize has no vector settings, so vectors are split into scalars (`nb_len` ... `spk_t`); `batt_t`/`nb_over`/`nb_under` use step 0.2 so param_deps' probe (default + 5 steps) gets past the `max()` thresholds. `vhb_t`, `ear_d`, `ear_depth` aren't in customize (they change no part).
 - **Next:** buy and open the neckband, measure it (and check for a magnetic power sensor and the mic type: README), measure the helmet's curve and ear pockets, print, fit.
 
+## Mechanical cruise control (cruise_control_v0.1/)
+
+A printed friction throttle lock with a hold-to-run magnet. Started 2026-12-06 (owner: "a mechanical cruise control", then "add safeties ... electronic": the hold-to-run magnet, released by the front brake, rear brake and clutch). It holds the throttle opening, not the speed; the docs say so plainly.
+- **CAD:** `cruise_control.scad`, with asserts. `PART=` selects a part. Checks run with `sh tools/check.sh` (set `OPENSCAD`; 14 checks, all must say ok). The mesh checker is `tools/stl_check.py`.
+- **Mechanism (force path reversed in Update 2, so it fails safe):**
+  - a two-piece ring (2 × M3) clamps on the grip next to the switch housing; its lug holds a bore that's open at the housing end and closed by a pressed-in `end_bush`;
+  - in the bore: return spring (light), plunger with TPU pad, force spring (Ø9 × 1.2 × 10, about 15 N/mm), follower disc;
+  - the lever turns on a radial 3 mm pin fixed in the lug. Its cam pushes the follower, so the pad lands on the housing face (about 33 N, 0.40 N·m).
+  - **ON is on a slope** (3.9 mm/rad), so the spring always pushes the lever back to OFF. A 12 V P20/15 holding magnet holds the paddle (20 × 20 × 3 steel plate, 24 mm from the pin, 5.3 N needed).
+  - The cam is built as the envelope of the flat follower face (`cam_pts`), not radius against angle. Asserts check the release margin against `mu_cam`, the magnet margin, and the brake clearance (`brake_clear_y`).
+- **Electronics:** `WIRING.md`. AO3400A low-side switch, gate divider. The brake-light wire (12 V when braking; front and rear share it) turns on a 2N7002 that pulls the gate low. The clutch connects via a Schottky (switch to ground) or a diode into the 2N7002 (switch to +12 V), or an add-on NC switch. Optional OFF button; zener flyback for a fast release. No microcontroller.
+- **Images and video:** `images/make_images.py` and `video/make_video.py` (32 s; the frames are cached, so re-run to resume; use `--jobs 3`, as the machine runs short of memory and background jobs get stopped).
+- **Open issues:** the lug reaches about 34 mm along the grip and the paddle sits in front of it (`lug_a`, `lever_side`, to test); the lever is loose at OFF; the magnet draws current with the ignition on.
+
 ## How to verify CAD changes (do this every time)
 
 1. **Asserts:** `openscad -o /tmp/x.csg -D 'PART="none"' file.scad` must give no WARNING or ERROR.
@@ -198,6 +213,7 @@ A cheap Bluetooth neckband taken apart and rebuilt as a helmet headset (owner: "
 - **Nested modules:** OpenSCAD 2021 can't define a `module` inside an `if` or `else` block (parser error). Define helpers at the top level.
 - **xargs quoting:** xargs strips quotes from `-D name="value"`. Quote it as `'phone_port=\"microusb\"'`, or use a wrapper script.
 - **zsh `$path`:** in zsh, `$path` is tied to `PATH`. Never name a shell variable `path`.
+- **Section colours in preview:** colouring an `intersection()` is not enough in 2021.01 (the cut faces still come out grey). `color(c) render() intersection() {...}` works.
 - **Coplanar faces:** coplanar cut faces Z-fight in renders. Offset colour cuts by 0.1–0.2 mm.
 - **Cut-face colours:** in preview, cut faces take the cutter's colour. For coloured sections, use `projection(cut=true)` slices or colour each `intersection()`.
 - **Order of definition:** a variable used before it's defined is undef in asserts. Keep definitions in order.
