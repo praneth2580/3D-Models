@@ -259,3 +259,75 @@ The lever's paddle still looked like a button: orange, with finger ridges. Both 
 **Interference results** (all 18 ok, run in two batches):
 - empty or touch: `check_off`, `check_sweep`, `check_follower` (now empty), `check_plunger`, `check_bush`, `check_on_magnet` (touch), `check_magnet_fit`, `check_button` (touch), `check_hood` (touch), `check_hood_sweep` (now from −4°, the OFF stop; at −8° the lever can't get there), `check_grip`, `check_housing`, `check_brake`;
 - must collide, and do: `check_off_stop` 13.6, `check_on_stop` 122, `check_cam_bear` 0.61, `check_button_bear` 0.50, `check_on_pad_reach` 1.96 mm³.
+
+## Update 7 (2026-12-07): adjustable hold, and a sturdier button (owner: "have adjustable tensioning and the button has a cylindrical support make it more sturdy")
+
+**Adjustable hold (new parts `adjuster`, new `end_bush`; `plunger` removed):**
+- **Where an adjuster can go:**
+  - The lever's pin sits on the bore's axis at the outboard end, so nothing can reach the stack along the axis from outside.
+  - Moving the pin (an eccentric) would tilt the paddle against the magnet's face and cost most of its hold, so it was rejected.
+  - With a light return spring, any change in the stack's length shows up as a change in the pad's clearance at OFF. That clearance is exactly what sets the hold, the same as `lug_gap`.
+- **The design:**
+  - The pad is glued on the head of an M3 × 10 hex-head screw (DIN 933). The head slides in a hex hole (5.8 across flats) in the end bush, now 2.5 mm long, so the screw can't turn.
+  - The screw threads into an M3 nyloc nut, pressed 1.5 mm into a Ø9 × 3 toothed wheel (18 teeth, 0.4 deep). The wheel is the force spring's seat. The nut stands 2.5 mm out of the wheel, inside the return spring (now Ø7.8 × 0.35, ID 7.1, over the nut's corners at 6.35).
+  - The wheel shows through a 4.5 mm-wide window in the lug's top. Turning it moves the screw and the pad, 0.5 mm a turn.
+- **New settings:**
+  - `pad_out` (SELECT, set on the bike); the wheel's range is `pc_min`/`pc_max` 0.5–1.5 mm of pad clearance at OFF;
+  - `scr_*`, `anut_*`, `whl_*`; `wheel_a` (drawing only).
+- **Hold range:** 0.23–0.41 N·m (pad force 19–34 N), 0.09 N·m a turn. The default is unchanged: 0.35 N·m, 29.8 N.
+- **New asserts**, checked over the wheel's range and `lug_gap` 2.0–2.8:
+  - the screw's head stays at least 1.0 mm in the hex hole at OFF and at ON;
+  - the head stays 0.5 mm clear of the nut;
+  - the nut stays 0.3 mm clear of the bush at ON;
+  - the return spring fits over the nut;
+  - the screw is long enough for the nyloc, and stays clear of the follower;
+  - the wheel has enough wall round the nut.
+
+  The hold asserts now use the wheel's range: the strongest setting must give 1.2 × `throttle_torque`, and the strongest must stay under 1.2 N·m.
+- **Cost in length:** the bush (+1.0 mm), the return spring's room (+0.9 mm) and the wheel (+0.5 mm) make the lug 2.4 mm longer: `x_end` is now 30.6 (was 28.2). Everything outboard moves with it.
+
+**Sturdier button:**
+- The cap is now a Ø12 × 8.9 mm piston that slides in a round sleeve on the guide's front: bore Ø12.4, wall 1.8, Ø16 outside. The button's Ø8 head slides in its own bore at the other end, so the button is guided at both ends.
+- The stem is now Ø6 (was Ø5), through a Ø6.8 hole that doesn't guide it, and goes 5 mm into the cap.
+- **Settings:**
+  - `btn_engage` 3.0: the cap's length inside the sleeve at OFF;
+  - `btn_sink` 1.0: at ON the cap's face sits 1 mm inside the chamfered rim, so it can't be pressed by accident.
+- **Position:** the sleeve's rim is 26.8 mm in front of the bar axis. The cap's face at OFF is 32.7 mm in front (was 27.6), 9 mm short of the brake lever's 42.
+- **Printing:** the sleeve's bore has a flat-topped teardrop on the side that is up in print (+X), so it prints without support inside. Its outside needs a little support.
+- **Front clamp screw:** the sleeve covered its head, so it moved inboard to `x_screw_f` 21.9 (the back screw stays at `x_screw` 26.1). The CAD asserts a hex key clears the sleeve.
+
+**Size:** X 2.3–55.0, Y −34.0 to 32.7, Z −21.0 to 41.5 mm, so about 53 × 67 × 63 mm (was 50 × 62 × 63 mm).
+
+**Printed weight:** about 50 g (was 45). The volumes are: `ring_top` 18.6, `ring_bottom` 9.2, `adjuster` 0.12, `end_bush` 0.10, `button` 0.61 and `button_cap` 0.84 cm³.
+
+**Mesh checks:** all 11 STLs are one shell with no bad edges.
+
+**Interference results** (all 19 ok; run three at a time):
+- empty or touch:
+  - `check_off`, `check_sweep`, `check_follower`, `check_magnet_fit`;
+  - `check_plunger` (now the pad, screw, nut and wheel vs the ring top), `check_bush` (the same vs the bush, with the head in its hex hole);
+  - `check_on_magnet` (touch), `check_button` (touch: the cap in its sleeve is empty), `check_hood` (touch), `check_hood_sweep`;
+  - `check_grip` (now with the sleeve), `check_housing`, `check_brake`.
+- must collide, and do:
+  - `check_off_stop` 13.6, `check_on_stop` 122, `check_cam_bear` 0.61, `check_button_bear` 0.50, `check_on_pad_reach` 1.96 mm³;
+  - new: `check_screw_key` 1.58 mm³ (the screw's head turned 30° collides with the bush, so the hex keys it).
+
+**Images and video:** all re-rendered. The video gains a 4 s "set the hold" scene (section view, `pad_out` 1.5 → 1.8 → 1.2 → 1.5 with the wheel turning) and is now 36 s.
+
+## Update 8 (2026-12-07): a wider, more comfortable button (owner: "make the button part more like a button, a bit more wider and ergonomic")
+
+- **Cap:** Ø16 (`btn_cap_d`, was 12), still 8.9 mm long, now made by `rotate_extrude`:
+  - its face is dished 1.0 mm deep for the fingertip (`btn_dish`; a sphere through the face, inside the rounded edge);
+  - its outer edge is rounded with a 2 mm radius (`btn_edge_r`).
+- **Sleeve:** bore Ø16.4, Ø20 outside (the wall is still 1.8).
+  - Its rim flares out 1.6 mm at 45° (`btn_flare`), so the finger follows the cap the 1 mm it sinks at ON.
+  - The outer front edge is chamfered 1 mm.
+  - The bore's flat-topped print point now spans 5.2 mm, which bridges.
+- **Front clamp screw:** moved to x 19.9 (derived, `x_screw_f`), so a hex key still clears the wider sleeve. The assert holds with 1.0 mm to spare.
+- **Unchanged:** travel, push force, and where the cap and sleeve sit along the button's axis. The overall size stays about 53 × 67 × 63 mm; the wider sleeve stays inside the old outline.
+- **Printed weight:** about 52 g. `ring_top` is 18.8 cm³ and `button_cap` 1.5 cm³.
+- **Mesh checks:** `ring_top` and `button_cap` are each one shell with no bad edges.
+- **Interference results:** all 19 ok, re-run on the final CAD.
+  - Same values as Update 7: `check_button` touch, `check_grip`, `check_brake`, `check_housing` empty.
+  - Must collide, and do: `check_screw_key` 1.58, `check_button_bear` 0.50 mm³, and the others as before.
+- **Images and video:** re-rendered.

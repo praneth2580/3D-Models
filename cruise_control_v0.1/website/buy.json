@@ -1,12 +1,13 @@
 {
   "title": "What to buy",
-  "sub": "Everything besides the printed parts: two springs, a 3 mm pin, a few screws and inserts, a steel plate, the 12 V holding magnet and the safety-switch chain that powers it. Prices are estimates, except the magnet at Zbotic. Details in SHOPPING_LIST_INDIA.md and WIRING.md.",
+  "sub": "Everything besides the printed parts: two springs, an M3 screw and nyloc nut, a 3 mm pin, a few screws and inserts, a steel plate, the 12 V holding magnet and the safety-switch chain that powers it. Prices are estimates, except the magnet at Zbotic. Details in SHOPPING_LIST_INDIA.md and WIRING.md.",
   "groups": [
     {
       "label": "Mechanical",
       "items": [
         {"name": "Compression spring, OD 7.5–8.8 mm, 1.1 mm wire, about 8.5 mm free (about 15 N/mm)", "for": "The force spring: presses the pad on, and pushes the lever back to OFF. Measure its rate on a kitchen scale and enter it as spring_k", "qty": 1, "price": "₹10–30 (est.), or ₹250–450 for an assortment box", "search": "compression spring assortment kit", "stores": "hardware", "local": "Spring shops near Nagdevi Street"},
-        {"name": "Light compression spring, OD 6–8.5 mm, 0.3–0.4 mm wire, about 5 mm free", "for": "The return spring round the plunger's nose: lifts the pad clear at OFF", "qty": 1, "price": "from the same box", "search": "compression spring assortment kit", "stores": "hardware"},
+        {"name": "Light compression spring, OD 7.5–8.5 mm, 0.3–0.4 mm wire, about 5 mm free", "for": "The return spring, over the adjuster's nut and screw head: lifts the pad clear at OFF", "qty": 1, "price": "from the same box", "search": "compression spring assortment kit", "stores": "hardware"},
+        {"name": "M3 × 10 hex-head screw (DIN 933, fully threaded) and an M3 nyloc nut", "for": "The hold adjuster: the pad glues on the screw's head; the nut sits in the toothed wheel", "qty": 1, "price": "₹5–10 (est.)", "search": "M3 hex head bolt DIN 933", "stores": "components", "local": "Nagdevi Street"},
         {"name": "3 × 12 mm steel dowel pin", "for": "The lever's pivot, fixed in the lug", "qty": 1, "price": "₹5–20 (est.), ₹150–250 a pack", "search": "3mm dowel pin 12mm", "stores": "hardware", "local": "Nagdevi Street"},
         {"name": "M3 × 16 socket screws + M3 nyloc nuts; one M3 × 8 screw; two M2 × 5 screws with two M2 heat-set inserts", "for": "The ring's clamp (2 + 2), the magnet (it screws in from behind), and the hood (inserts in the lug's top)", "qty": 1, "price": "₹25–70 (est.)", "search": "M2 heat set insert brass", "stores": "components", "local": "Nagdevi Street"},
         {"name": "20 × 20 × 3 mm mild-steel plate (a slice of 20 × 3 flat bar, not stainless), corners cut off 5.5 mm at 45°", "for": "The armature: glued into the paddle, it is what the magnet holds", "qty": 1, "price": "₹10–40 (est.)", "where": "Any steel or hardware shop; cut it with a hacksaw and file it flat", "local": "Nagdevi Street"},
@@ -27,5 +28,5 @@
       ]
     }
   ],
-  "totals": [["Everything to buy, besides printing", "about ₹555–1,390 (est.)"], ["With the printing", "about ₹800–1,870 (est.)"]]
+  "totals": [["Everything to buy, besides printing", "about ₹560–1,400 (est.)"], ["With the printing", "about ₹830–1,930 (est.)"]]
 }

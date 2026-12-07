@@ -3,7 +3,7 @@
 #   empty   = no overlap ("top level object is empty")
 #   touch   = parts only touch (zero-volume result)
 #   collide = must overlap (a deliberate stop)
-# Usage (from the project folder): sh tools/check.sh [extra -D settings...]   (18 checks, about 12-15 minutes)
+# Usage (from the project folder): sh tools/check.sh [extra -D settings...]   (19 checks, about 12-15 minutes)
 # On Windows set OPENSCAD to openscad.com (e.g. "/c/Program Files/OpenSCAD/openscad.com").
 OPENSCAD=${OPENSCAD:-openscad}
 TMP=${TMPDIR:-${TEMP:-/tmp}}
@@ -47,4 +47,5 @@ run check_on_stop      collide "$@"
 run check_cam_bear     collide "$@"
 run check_button_bear  collide "$@"
 run check_on_pad_reach collide "$@"
+run check_screw_key    collide "$@"
 exit $fail

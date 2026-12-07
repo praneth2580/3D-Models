@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders video/cruise_demo.mp4 from ../cruise_control.scad (1280 x 720, 24 fps, 32 s).
+"""Renders video/cruise_demo.mp4 from ../cruise_control.scad (1280 x 720, 24 fps, 36 s).
 
 Every frame is an OpenSCAD preview render of the real CAD, with -D settings for the lever angle, the throttle
 opening, the section cut and the explode factor. Captions are drawn with Pillow.
@@ -57,6 +57,18 @@ def s_section(u):
            "OFF: a light spring lifts the pad 1 mm clear of the housing" if psi < 10 else "")
     return SIDE, {"SECTION": "true", "VIEW_RING": "true", "SHOW_HOOD": "false", "lever_psi": psi, "MAGNET_ON": on}, cap
 
+def s_adjust(u):
+    t = u * 4.0
+    if t < 0.5: po = 1.5
+    elif t < 1.8: po = lerp(1.5, 1.8, ease((t - 0.5) / 1.3))
+    elif t < 3.2: po = lerp(1.8, 1.2, ease((t - 1.8) / 1.4))
+    else: po = lerp(1.2, 1.5, ease((t - 3.2) / 0.8))
+    po = round(po, 3)
+    cap = ("Set the hold: turn the toothed wheel through the window on top (0.5 mm a turn)." if t < 1.8 else
+           "Out = more hold, in = less. A nyloc nut keeps the setting.")
+    return SIDE, {"SECTION": "true", "VIEW_RING": "true", "SHOW_HOOD": "false", "pad_out": po,
+                  "wheel_a": round((po - 1.5) * 720, 1)}, cap
+
 def s_hold(u):
     t = u * 4.5
     if t < 1.0: th = 25
@@ -79,12 +91,12 @@ def s_brake(u):
 
 def s_exploded(u):
     cam = (8, -8, lerp(16, 10, ease(u * 1.6)), 62, 0, 30, lerp(200, 300, ease(u * 1.6)))
-    return cam, {"PART": '"exploded"', "EXPLODE": round(0.8 * ease(u * 1.6), 3), "SHOW_BIKE": "false", "VIEW_RING": "true"},         "Eleven printed parts, two springs, a 12 V holding magnet, a steel plate and a 3 mm pin."
+    return cam, {"PART": '"exploded"', "EXPLODE": round(0.8 * ease(u * 1.6), 3), "SHOW_BIKE": "false", "VIEW_RING": "true"},         "Eleven printed parts, two springs, an M3 screw and nut, a 12 V magnet, a steel plate, a pin."
 
 def s_end(u):
     return RIDER, {"lever_psi": PSI_ON, "throttle_a": 20, "MAGNET_ON": "true"}, ("Free to download and print", "CC BY-NC-SA 4.0")
 
-SCENES = [(2.5, s_title), (4.0, s_orbit), (2.5, s_open), (2.5, s_press), (6.0, s_section),
+SCENES = [(2.5, s_title), (4.0, s_orbit), (2.5, s_open), (2.5, s_press), (6.0, s_section), (4.0, s_adjust),
           (4.5, s_hold), (4.0, s_brake), (4.0, s_exploded), (2.0, s_end)]
 TOTAL = sum(d for d, _ in SCENES)
 

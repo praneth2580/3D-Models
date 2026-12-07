@@ -1,17 +1,17 @@
 {
   "title": "Mechanical Cruise Control",
   "tagline": "A printed friction throttle lock for any motorcycle: press the button on the front to hold the throttle; brake or clutch lets it go.",
-  "summary": "A two-piece ring clamps onto the throttle grip next to the switch housing. Press the button on its front and a spring presses a rubber pad onto the housing, so the throttle stays where you left it and your wrist can rest on a long, open road. A small 12 V holding magnet, hidden under a hood, keeps it on. Touch either brake or the clutch, or switch off, and the magnet lets go (its power runs through switches your levers hold closed, so any fault switches it off too); the spring itself pushes the lever back to OFF. Twist the grip to override it at any time. Nothing on the bike is drilled, and every bike-specific size is a setting.",
+  "summary": "A two-piece ring clamps onto the throttle grip next to the switch housing. Press the button on its front and a spring presses a rubber pad onto the housing, so the throttle stays where you left it and your wrist can rest on a long, open road. A small 12 V holding magnet, hidden under a hood, keeps it on. Touch either brake or the clutch, or switch off, and the magnet lets go (its power runs through switches your levers hold closed, so any fault switches it off too); the spring itself pushes the lever back to OFF. Twist the grip to override it at any time, and set how hard it holds with a small toothed wheel on top. Nothing on the bike is drilled, and every bike-specific size is a setting.",
   "status": "a dimensioned concept model, version 0.1. It has not yet been fitted to a bike or tested on the road. It holds the throttle opening, not the speed. Read the safety notes in the README and do the pre-ride test in WIRING.md before every ride.",
   "order": 6,
   "cover": "images/front_view.png",
   "video": "video/cruise_demo.mp4",
   "poster": "images/on_cruising.png",
-  "see_sub": "The video is rendered straight from the CAD: fitting, switching it on, the stack in section, holding and overriding the throttle, the magnet letting go on the brake, and the parts.",
+  "see_sub": "The video is rendered straight from the CAD: fitting, switching it on, the stack in section, setting the hold, holding and overriding the throttle, the magnet letting go on the brake, and the parts.",
   "gallery": [
     {
       "src": "images/front_view.png",
-      "caption": "OFF: the push button on the lug's front edge, facing forward, is the only control; the magnet and the lever's paddle sit under the hood. About 50 × 62 × 63 mm"
+      "caption": "OFF: the wide, dished push button, in its round sleeve on the lug's front edge, is the only control; the window on top is for the hold adjuster. About 53 × 67 × 63 mm"
     },
     {
       "src": "images/on_cruising.png",
@@ -23,7 +23,7 @@
     },
     {
       "src": "images/section_on.png",
-      "caption": "Section, ON: the cam pushes the follower, and the force spring presses the pad onto the housing"
+      "caption": "Section, ON: the cam pushes the follower, and the force spring presses the pad onto the housing through the adjuster wheel and its screw"
     },
     {
       "src": "images/section_off.png",
@@ -31,7 +31,7 @@
     },
     {
       "src": "images/lever_off.png",
-      "caption": "From above, hood off, OFF: the button stands out (bottom)"
+      "caption": "From above, hood off, OFF: the button stands out of its sleeve (bottom); the adjuster wheel shows through its window"
     },
     {
       "src": "images/lever_on.png",
@@ -39,17 +39,17 @@
     },
     {
       "src": "images/exploded.png",
-      "caption": "The parts: ring halves, end bush, return spring, plunger with pad, force spring, follower, lever with its steel plate, pin, magnet, push button and cap, and the hood"
+      "caption": "The parts: ring halves, pad on its M3 screw, end bush, return spring, nyloc nut and adjuster wheel, force spring, follower, lever with its steel plate, pin, magnet, push button and cap, and the hood"
     }
   ],
   "viewer_default": "ring_top",
   "parts": {
     "ring_top": {
       "name": "Ring, top half",
-      "what": "Clamps onto the grip; its lug holds the stack, the lever's pin and the magnet",
+      "what": "Clamps onto the grip; its lug holds the stack, the lever's pin, the magnet and the button's sleeve",
       "qty": "1",
       "material": "PETG or ASA",
-      "note": "Print standing on its housing end, 100 % infill"
+      "note": "Print standing on its housing end, 100 % infill; support under the outside of the button's sleeve"
     },
     "button": {
       "name": "Push button",
@@ -60,9 +60,10 @@
     },
     "button_cap": {
       "name": "Button cap",
-      "what": "Glued onto the button's stem after it is through the guide",
+      "what": "A wide (Ø16) piston that slides in the round sleeve, its face dished for the fingertip; glued onto the button's stem",
       "qty": "1",
-      "material": "PETG or ASA"
+      "material": "PETG or ASA",
+      "note": "Print on its socket end"
     },
     "hood": {
       "name": "Hood",
@@ -85,12 +86,12 @@
       "material": "PETG or ASA",
       "note": "Print with the pin hole upright, support under the cam plate"
     },
-    "plunger": {
-      "name": "Plunger",
-      "what": "Nose with the pad recess, and the head the springs bear on",
+    "adjuster": {
+      "name": "Adjuster wheel",
+      "what": "Sets the hold: the force spring's seat, threaded on the pad's M3 screw with a nyloc nut; turn it through the window in the lug's top",
       "qty": "1",
       "material": "PETG or ASA",
-      "note": "Print on its head"
+      "note": "Print flat, nut pocket up"
     },
     "follower": {
       "name": "Follower",
@@ -100,17 +101,17 @@
     },
     "end_bush": {
       "name": "End bush",
-      "what": "Closes the bore at the housing end after loading; the return spring bears on it",
+      "what": "Closes the bore at the housing end after loading; its hex hole stops the pad's screw turning",
       "qty": "1",
       "material": "PETG or ASA",
       "note": "Press in and glue"
     },
     "pad": {
       "name": "Pad",
-      "what": "Friction pad, glued into the plunger's nose",
+      "what": "Friction pad, glued on the head of the M3 screw",
       "qty": "1",
       "material": "TPU 95A",
-      "note": "Or cut a 6 mm disc of 2 mm rubber sheet"
+      "note": "Or cut a 5 mm disc of 2 mm rubber sheet"
     },
     "gap_gauge": {
       "name": "Gap gauge",

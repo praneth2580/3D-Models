@@ -8,21 +8,22 @@ Printed by a service at about ₹5–10/g (FDM).
 
 | Part | Material | Weight (100 % infill) | Cost |
 |---|---|---|---|
-| `ring_top` (lug, magnet holder, button guide) | PETG or ASA | about 20 g | ₹100–200 (est.) |
-| `ring_bottom` | PETG or ASA | about 11 g | ₹55–110 (est.) |
+| `ring_top` (lug, magnet holder, button guide and sleeve) | PETG or ASA | about 24 g | ₹120–240 (est.) |
+| `ring_bottom` | PETG or ASA | about 12 g | ₹60–120 (est.) |
 | `cam_lever` | PETG or ASA | about 3.5 g | ₹20–35 (est.) |
 | `hood` | PETG or ASA | about 9 g | ₹45–90 (est.) |
-| `plunger`, `follower`, `end_bush`, `button`, `button_cap` | PETG or ASA | about 1.6 g together | ₹10–20 (est.) |
+| `adjuster`, `follower`, `end_bush`, `button`, `button_cap` | PETG or ASA | about 3.2 g together | ₹16–32 (est.) |
 | `pad` | TPU 95A | under 1 g | ₹10–20 (est.), or cut it from rubber sheet |
 | `gap_gauge` (fitting tool, optional) | any | about 7 g | ₹35–70 (est.) |
-| **Printed total** | | **about 45 g (+7 g gauge)** | **₹250–480 (est.)**, including a typical minimum order charge |
+| **Printed total** | | **about 52 g (+7 g gauge)** | **₹280–540 (est.)**, including a typical minimum order charge |
 
 ## Mechanical hardware
 
 | Item | Where | Cost |
 |---|---|---|
 | Force spring: OD 7.5–8.8 mm, 1.1 mm wire, about 8.5 mm free length (about 15 N/mm) | A spring assortment box (Amazon.in, Flipkart), or a spring shop near Nagdevi Street | ₹10–30 for one, ₹250–450 for a box (est.) |
-| Return spring: OD 6–8.5 mm, 0.3–0.4 mm wire, about 5 mm free (any light spring) | the same box | — |
+| Return spring: OD 7.5–8.5 mm, 0.3–0.4 mm wire, about 5 mm free (any light spring that goes over an M3 nut) | the same box | — |
+| M3 × 10 hex-head screw (DIN 933, fully threaded, zinc-plated or stainless) + M3 nyloc nut: the hold adjuster | Nagdevi Street, Robu.in, Amazon.in | ₹5–10 (est.) |
 | 3 × 12 mm steel dowel pin | Amazon.in (packs), Nagdevi Street | ₹5–20 each, ₹150–250 a pack (est.) |
 | 2 × M3 × 16 socket screws + 2 × M3 nyloc nuts; 1 × M3 × 8 screw; 2 × M2 × 5 screws + 2 M2 heat-set inserts (hood) | Nagdevi Street, Robu.in, Amazon.in | ₹25–70 (est.) |
 | 20 × 20 × 3 mm mild-steel plate (a slice of 20 × 3 flat bar, not stainless), corners cut off | a hardware or steel shop (Nagdevi Street), cut with a hacksaw | ₹10–40 (est.) |
@@ -42,4 +43,4 @@ Printed by a service at about ₹5–10/g (FDM).
 
 ## Total
 
-**About ₹800–1,870 (est.)**, buying single parts locally. Buying a spring assortment box and a pack of pins online adds about ₹400–700, though most of it stays as spares.
+**About ₹830–1,930 (est.)**, buying single parts locally. Buying a spring assortment box and a pack of pins online adds about ₹400–700, though most of it stays as spares.
