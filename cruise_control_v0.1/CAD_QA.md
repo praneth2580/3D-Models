@@ -181,3 +181,32 @@ That is about 23 % less bounding volume.
 - `front.png` was removed.
 
 **Video** re-rendered: 32 s, 768 frames, with the button pressed and popping out.
+
+## Update 5 (2026-12-07): the paddle hidden (owner: "why is the previous button there??", then "do both")
+
+The lever's paddle still looked like a button: orange, with finger ridges. Both fixes are in:
+- **Body colour:** the finger ridges are gone, and the lever and paddle are drawn in the body's colour (`C_LEVER`). Only the front button is orange (`C_BUTTON`).
+- **Hood:** a new part, `hood`, a printed cover over the magnet's end and the paddle's whole swing (OFF stop to ON).
+  - It clears the paddle by `hood_clear` 1.0 mm, with a `hood_wall` of 1.8 mm.
+  - It is open underneath (its lower edge is 1.5 mm above the grip's top), so it drains.
+  - It is held by 2 × M2 × 6 self-tapping screws into pilot holes in the lug's top (`hood_y`). It also covers the pin's top.
+  - The swept region inside it is the paddle's outline spun round the pin with `rotate_extrude`, plus the paddle at each end of its swing. A first version built it from hulls in 3° steps and left 11–14 bad edges, from near-coincident faces.
+  - A thin sliver beside the lug was removed by leaving the low strip there open (it is underneath and out of sight).
+- **New setting:** `SHOW_HOOD` (default true). The top and section pictures and the video's top and section shots turn it off to show the mechanism.
+
+**Size:** X 2.5–56.5, Y −25.4 to 37.8, Z −20.5 to 48.6 mm, so about 54 × 63 × 69 mm. The hood adds 6 mm along the grip and 4 mm in height.
+
+**Printed weight:** about 49 g. The hood is 7.3 cm³.
+
+**Mesh checks:** `hood`, `cam_lever` (2.9 cm³) and `ring_top` (18.3 cm³) are each one shell with no bad edges.
+
+**Interference results** (all 18 ok on the final CAD):
+- The full `tools/check.sh` now takes longer than 10 minutes. It ran in two parts:
+  - the first eleven checks in one run;
+  - the other seven one at a time.
+  - The hood checks were re-run after the hood's last change.
+- New: `check_hood` (hood vs ring top, magnet and button: touch, as it rests on the lug) and `check_hood_sweep` (lever at −8° to 50° vs hood: empty).
+- `check_grip`, `check_housing` and `check_brake` now include the hood: all empty.
+- The must-collide checks are unchanged: `check_off_stop` 16.3, `check_on_stop` 132, `check_cam_bear` 0.67, `check_button_bear` 0.50, `check_on_pad_reach` 2.82 mm³.
+
+**Images and video** re-rendered (32 s, 768 frames).

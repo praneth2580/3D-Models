@@ -32,9 +32,11 @@
 
 // ------------------------- OUTPUT SELECTION -------------------------
 // "assembly", "exploded", "ring_top" (lug, magnet holder, button guide), "ring_bottom", "plunger", "follower", "end_bush",
-// "cam_lever", "button", "button_cap", "pad" (TPU), "gap_gauge" (fitting tool), "none" (asserts only).
+// "cam_lever", "button", "button_cap", "hood" (cover over the magnet and the paddle), "pad" (TPU), "gap_gauge"
+// (fitting tool), "none" (asserts only).
 // Interference checks: "check_off", "check_sweep", "check_follower", "check_plunger", "check_bush", "check_on_magnet",
-// "check_magnet_fit", "check_button", "check_grip", "check_housing", "check_brake"; must collide: "check_off_stop",
+// "check_magnet_fit", "check_button", "check_hood", "check_hood_sweep", "check_grip", "check_housing", "check_brake";
+// must collide: "check_off_stop",
 // "check_on_stop", "check_cam_bear", "check_button_bear", "check_on_pad_reach".
 PART = "assembly";
 VIEW_RING = false;      // assembly/exploded: draw in the ring's own frame (lug on top, button side at -Y), for section and top views
@@ -43,6 +45,7 @@ throttle_a = 0;         // assembly: throttle opening, degrees of grip rotation 
 MAGNET_ON = false;      // assembly: draw the magnet as powered
 SHOW_BIKE = true;       // assembly: draw the bar, grip, switch housing and brake lever
 SECTION = false;        // assembly: cut away the front half (ring frame y > 0) to show the inside
+SHOW_HOOD = true;       // assembly: draw the hood (false shows the paddle and magnet under it)
 EXPLODE = 1;            // "exploded": spread factor
 
 $fn = 64;
@@ -157,6 +160,11 @@ btn_stem_d = 5.0;
 btn_wall = 2.5;
 btn_cap_d = 12;
 btn_cap_t = 3.5;
+// Hood: a printed cover over the magnet's end and the paddle's whole swing, open underneath (it drains).
+hood_wall = 1.8;
+hood_clear = 1.0;       // to the paddle anywhere on its swing
+hood_floor = 1.5;       // its open lower edge stays this far above the grip's top (ring frame z)
+hood_screw = 1.8;       // 2 x M2 x 6 self-tapping screws into the lug's top (pilot holes)
 R_arm = 17.5;           // pin to the armature centre (the magnet sits right beside the bore)
 paddle_t = 8;
 paddle_h = plate_w + 2;
@@ -371,6 +379,7 @@ module ring_top() {
         // pin: through the top wall, blind into the ring below
         translate([x_pin, 0, r_b - slot_t / 2 - 3]) cylinder(d = pin_hole_fix, h = 30, $fn = 24);
         magnet_cavity();
+        for (x = hood_y) translate([x, -4.5, lug_top - 4]) cylinder(d = hood_screw, h = 10, $fn = 16);   // hood screws
         // button: the bore its head slides in, and the hole in the outer wall for its stem
         translate([x_btn, y_bw_in, r_b]) rotate([-90, 0, 0]) cylinder(d = btn_bore, h = btn_tip(psi_on) + 5 - y_bw_in);
         translate([x_btn, y_bw_out - 1, r_b]) rotate([-90, 0, 0]) cylinder(d = btn_stem_d + 0.4, h = btn_wall + 2);
@@ -435,9 +444,6 @@ module cam_lever_local() {
         translate([0, 0, -50]) cylinder(d = pin_hole_free, h = 100, $fn = 24);
         // pocket for the steel armature, on the leading face (the face that meets the magnet)
         paddle_prism(0.2, paddle_t / 2 - plate_t, paddle_t / 2 + 1);
-        // finger ridges on the trailing face
-        for (i = [-2:2]) rotate([0, 0, beta_h]) translate([R_arm + i * 3.5, -paddle_t / 2, z_m_off])
-            cube([1.2, 1.2, paddle_h - 4], center = true);
     }
 }
 module armature_local() { paddle_prism(0, paddle_t / 2 - plate_t, paddle_t / 2); }
@@ -497,6 +503,58 @@ module gap_gauge() {
     }
 }
 
+// ------------------------- HOOD -------------------------
+// Everything the hood must clear: the paddle and the arm, over the whole swing (OFF stop to ON), grown by g.
+module hood_swept(g) {
+    translate([x_pin, 0, r_b]) {
+        // the paddle's outline spun round the pin (widened for the paddle's thickness), plus the paddle at each end
+        extra = pow(paddle_t / 2 + g, 2) / (2 * (R_arm - plate_w / 2 - 1));
+        rotate([0, 0, beta_h - 9]) rotate_extrude(angle = psi_on + 9.5, $fn = 144)
+            translate([R_arm, z_m_off]) hull() { offset(delta = 1 + g) plate_2d(); translate([extra, 0]) offset(delta = 1 + g) plate_2d(); }
+        rotate([0, 0, -9]) paddle_box(g);
+        rotate([0, 0, psi_on + 0.5]) paddle_box(g);
+        translate([0, 0, -cam_t / 2 - g]) linear_extrude(cam_t + 2 * g) offset(r = g)
+            for (p = [-9:3:psi_on + 1]) rotate(p) hull() {
+                circle(d = handle_w);
+                rotate(beta_h) translate([R_arm - paddle_w / 2 + 1.5, -handle_w / 2]) square([1, handle_w]);
+            }
+    }
+}
+hood_y = [x_fol1 + 1.5, x_end - 1.7];   // its two screws, on the lug's top (x positions), at y = -4.5
+module hood_flange() {
+    translate([x_fol1 + 0.3, -7.5, lug_top]) cube([x_end - 0.3 - x_fol1 - 0.3, 7.5 + lug_w / 2, hood_wall + 0.5]);
+}
+module hood() {
+    difference() {
+        intersection() {
+            union() {
+                hull() {
+                    hood_swept(hood_clear + hood_wall);
+                    hood_flange();
+                }
+            }
+            // open underneath: only above the grip's top + hood_floor, and outside the grip
+            translate([-50, -100, grip_r + hood_floor]) cube([200, 200, 100]);
+        }
+        hood_swept(hood_clear);
+        // keep off the ring top's solid parts (the hood rests on them)
+        lug_block();
+        // and leave the low strip beside the lug open (underneath, out of sight): it left a sliver there
+        translate([x0 - 1, -20, 0]) cube([x_end - x0 + 2.37, 20 + lug_w / 2 + 1.63, r_b + 0.13]);
+        magnet_holder();
+        btn_guide_block();
+        translate([x_end - 0.5, -lug_w / 2 + 0.3, r_b - slot_t / 2 - 2.3]) cube([x_pin + 8.5 - x_end, lug_w / 2 + 2.7, slot_t + 4.6]);
+        translate([x_mag_face - magnet_h, R_arm, z_m]) rotate([0, 90, 0]) cylinder(d = magnet_d + 0.4, h = magnet_h + 0.6);
+        ring_shell();
+        // the lever's nose and the button's way, and the screws
+        translate([x_pin, 0, r_b - cam_t / 2 - 1]) linear_extrude(cam_t + 2) offset(r = 1)
+            for (p = [-9:3:psi_on + 1]) rotate(p) hull() { circle(r = cam_low); translate(nose_c(0)) circle(r = nose_r); }
+        for (x = hood_y) translate([x, -4.5, 0]) cylinder(d = 2.4, h = 100, $fn = 16);
+        for (x = hood_y) translate([x, -4.5, lug_top + hood_wall + 0.5 - 1.2]) cylinder(d = 4.2, h = 10, $fn = 24);   // screw heads
+        // the magnet's wires leave the holder's back: nothing here, the hood stops at the holder
+    }
+}
+
 // ------------------------- PLACEMENT ON THE BIKE -------------------------
 module ring_frame(th = throttle_a) {
     rotate([th, 0, 0]) rotate([lug_a - 90, 0, 0]) mirror([0, lever_side < 0 ? 1 : 0, 0]) children();
@@ -509,7 +567,8 @@ module cut(c) {
 }
 
 C_RING = [0.20, 0.21, 0.23];
-C_LEVER = [0.93, 0.47, 0.13];
+C_LEVER = [0.27, 0.28, 0.31];   // the lever and paddle: body colour (it is not something you press)
+C_BUTTON = [0.93, 0.47, 0.13];  // the only control: the front button
 C_PLUNGER = [0.78, 0.80, 0.82];
 C_STEEL = [0.62, 0.63, 0.66];
 
@@ -529,7 +588,8 @@ module unit(psi = lever_psi, th = throttle_a, housing = true) {
         color([0.75, 0.75, 0.78]) pin_part();
         cut(C_STEEL) clamp_screws();
         cut([0.30, 0.31, 0.34]) translate([0, btn_tip(psi) - btn_tip(0), 0]) button();
-        cut(C_LEVER) translate([0, btn_tip(psi) - btn_tip(0), 0]) button_cap();
+        cut(C_BUTTON) translate([0, btn_tip(psi) - btn_tip(0), 0]) button_cap();
+        if (SHOW_HOOD) cut([0.17, 0.18, 0.20]) hood();
     }
 }
 
@@ -597,7 +657,8 @@ else if (PART == "exploded") view() {
         color([0.75, 0.75, 0.78]) translate([0, 0, 50 * e]) pin_part();
         color([0.45, 0.46, 0.50]) translate([-12 * e, 14 * e, 0]) magnet_part();
         color([0.30, 0.31, 0.34]) translate([16 * e, -20 * e, 0]) button();
-        color(C_LEVER) translate([16 * e, -32 * e, 0]) button_cap();
+        color(C_BUTTON) translate([16 * e, -32 * e, 0]) button_cap();
+        color([0.17, 0.18, 0.20]) translate([0, 18 * e, 34 * e]) render() hood();
     }
 }
 // Printable parts, in print orientation
@@ -610,6 +671,7 @@ else if (PART == "cam_lever") mirror([0, lever_side < 0 ? 1 : 0, 0])           /
     translate([0, 0, paddle_h / 2 - z_m_off]) cam_lever_local();
 else if (PART == "pad") cylinder(d = pad_d, h = pad_t);
 else if (PART == "gap_gauge") linear_extrude(lug_gap) gap_gauge();
+else if (PART == "hood") mirror([0, lever_side < 0 ? 1 : 0, 0]) translate([0, 0, -(grip_r + hood_floor)]) hood();   // open side down
 else if (PART == "button") translate([0, 0, y_bw_in + btn_head_l]) rotate([-90, 0, 0]) translate([-x_btn, 0, -r_b]) button();   // head down
 else if (PART == "button_cap") rotate([-90, 0, 0]) translate([-x_btn, -y_cap_in, -r_b]) button_cap();             // flat face down
 
@@ -631,18 +693,20 @@ if (PART == "check_plunger")      for (p = [0, psi_on]) intersection() { plunger
 if (PART == "check_bush")         for (p = [0, psi_on]) intersection() { plunger_at(p); end_bush(); }           // empty
 if (PART == "check_on_magnet")    intersection() { lever_all(psi_on); magnet_part(); }                          // touch
 if (PART == "check_magnet_fit")   intersection() { magnet_part(); ring_top(); }                                 // empty
+if (PART == "check_hood")         intersection() { hood(); union() { ring_top(); magnet_part(); button_at(0); button_at(psi_on); } }   // touch (it rests on the lug)
+if (PART == "check_hood_sweep")   for (p = [-8:6:psi_on]) intersection() { hood(); cam_lever_at(p); }          // empty
 if (PART == "check_button")       for (p = [0, psi_on]) intersection() { button_at(p); ring_top(); }            // touch (the head rests on the wall at OFF)
 if (PART == "check_grip")         intersection() {                                                             // empty
                                       grip_solid();
-                                      union() { for (p = [0:9:psi_on]) lever_all(p); plunger_at(psi_on, false); magnet_part(); btn_guide_block(); button_at(0); }
+                                      union() { for (p = [0:9:psi_on]) lever_all(p); plunger_at(psi_on, false); magnet_part(); btn_guide_block(); button_at(0); hood(); }
                                   }
 if (PART == "check_housing")      for (th = [0:20:100]) intersection() {                                        // empty
                                       housing_ring_frame(th);
-                                      union() { ring_top(); ring_bottom(); lever_all(0); lever_all(psi_on); plunger_at(0); }
+                                      union() { ring_top(); ring_bottom(); lever_all(0); lever_all(psi_on); plunger_at(0); hood(); }
                                   }
 if (PART == "check_brake")        intersection() {                                                             // empty
                                       brake_ring_frame(0);
-                                      union() { ring_top(); lever_all(0); lever_all(psi_on); button_at(0); button_at(psi_on); }
+                                      union() { ring_top(); lever_all(0); lever_all(psi_on); button_at(0); button_at(psi_on); hood(); }
                                   }
 // must collide
 if (PART == "check_off_stop")     intersection() { cam_lever_at(-8); ring_top(); }                              // the lug stops the lever past OFF

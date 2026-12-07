@@ -1,7 +1,7 @@
 {
   "title": "Mechanical Cruise Control",
   "tagline": "A printed friction throttle lock for any motorcycle: press the button on the front to hold the throttle; brake or clutch lets it go.",
-  "summary": "A two-piece ring clamps onto the throttle grip next to the switch housing. Press the button on its front and a spring presses a rubber pad onto the housing, so the throttle stays where you left it and your wrist can rest on a long, open road. A small 12 V holding magnet keeps it on. Touch either brake or the clutch, or switch off, and the magnet lets go; the spring itself pushes the lever back to OFF. Twist the grip to override it at any time. Nothing on the bike is drilled, and every bike-specific size is a setting.",
+  "summary": "A two-piece ring clamps onto the throttle grip next to the switch housing. Press the button on its front and a spring presses a rubber pad onto the housing, so the throttle stays where you left it and your wrist can rest on a long, open road. A small 12 V holding magnet, hidden under a hood, keeps it on. Touch either brake or the clutch, or switch off, and the magnet lets go; the spring itself pushes the lever back to OFF. Twist the grip to override it at any time. Nothing on the bike is drilled, and every bike-specific size is a setting.",
   "status": "a dimensioned concept model, version 0.1. It has not yet been fitted to a bike or tested on the road. It holds the throttle opening, not the speed. Read the safety notes in the README and do the pre-ride test in WIRING.md before every ride.",
   "order": 6,
   "cover": "images/front_view.png",
@@ -9,32 +9,133 @@
   "poster": "images/on_cruising.png",
   "see_sub": "The video is rendered straight from the CAD: fitting, switching it on, the stack in section, holding and overriding the throttle, the magnet letting go on the brake, and the parts.",
   "gallery": [
-    {"src": "images/front_view.png", "caption": "OFF: the push button on the front, under your index finger; the magnet sits on top, clear of the brake lever"},
-    {"src": "images/on_cruising.png", "caption": "Cruising: the button is pressed in and the lever is held by the magnet (red = powered), throttle held open"},
-    {"src": "images/rider_view.png", "caption": "From the rider's seat, ON: the paddle on the magnet, on top behind the lug"},
-    {"src": "images/section_on.png", "caption": "Section, ON: the cam pushes the follower, and the force spring presses the pad onto the housing"},
-    {"src": "images/section_off.png", "caption": "Section, OFF: a light spring lifts the pad 1 mm clear of the housing"},
-    {"src": "images/lever_off.png", "caption": "From above, OFF: the button stands out (bottom)"},
-    {"src": "images/lever_on.png", "caption": "From above, ON: the button has pushed the lever's nose; the paddle's steel plate sits flat on the magnet"},
-    {"src": "images/exploded.png", "caption": "The parts: ring halves, end bush, return spring, plunger with pad, force spring, follower, lever with its steel plate, pin, magnet, push button and cap"}
+    {
+      "src": "images/front_view.png",
+      "caption": "OFF: the push button on the front, under your index finger, is the only control; the magnet and the lever's paddle sit under the hood on top"
+    },
+    {
+      "src": "images/on_cruising.png",
+      "caption": "Cruising: the button is pressed in and the lever is held by the magnet (red = powered), throttle held open"
+    },
+    {
+      "src": "images/rider_view.png",
+      "caption": "From the rider's seat: the hood on top, behind the lug"
+    },
+    {
+      "src": "images/section_on.png",
+      "caption": "Section, ON: the cam pushes the follower, and the force spring presses the pad onto the housing"
+    },
+    {
+      "src": "images/section_off.png",
+      "caption": "Section, OFF: a light spring lifts the pad 1 mm clear of the housing"
+    },
+    {
+      "src": "images/lever_off.png",
+      "caption": "From above, hood off, OFF: the button stands out (bottom)"
+    },
+    {
+      "src": "images/lever_on.png",
+      "caption": "From above, hood off, ON: the button has pushed the lever's nose; the paddle's steel plate sits flat on the magnet"
+    },
+    {
+      "src": "images/exploded.png",
+      "caption": "The parts: ring halves, end bush, return spring, plunger with pad, force spring, follower, lever with its steel plate, pin, magnet, push button and cap, and the hood"
+    }
   ],
   "viewer_default": "ring_top",
   "parts": {
-    "ring_top": {"name": "Ring, top half", "what": "Clamps onto the grip; its lug holds the stack, the lever's pin and the magnet", "qty": "1", "material": "PETG or ASA", "note": "Print standing on its housing end, 100 % infill"},
-    "button": {"name": "Push button", "what": "Pushes the lever's nose to switch ON; stays in while ON", "qty": "1", "material": "PETG or ASA", "note": "Print on its head"},
-    "button_cap": {"name": "Button cap", "what": "Glued onto the button's stem after it is through the guide", "qty": "1", "material": "PETG or ASA"},
-    "ring_bottom": {"name": "Ring, bottom half", "what": "Other half of the clamp, with traps for the M3 nyloc nuts", "qty": "1", "material": "PETG or ASA", "note": "Print standing on its housing end"},
-    "cam_lever": {"name": "Lever", "what": "Cam, paddle (the steel armature plate glues into it) and the nose the button pushes", "qty": "1", "material": "PETG or ASA", "note": "Print with the pin hole upright, support under the cam plate"},
-    "plunger": {"name": "Plunger", "what": "Nose with the pad recess, and the head the springs bear on", "qty": "1", "material": "PETG or ASA", "note": "Print on its head"},
-    "follower": {"name": "Follower", "what": "Disc between the cam and the force spring", "qty": "1", "material": "PETG or ASA"},
-    "end_bush": {"name": "End bush", "what": "Closes the bore at the housing end after loading; the return spring bears on it", "qty": "1", "material": "PETG or ASA", "note": "Press in and glue"},
-    "pad": {"name": "Pad", "what": "Friction pad, glued into the plunger's nose", "qty": "1", "material": "TPU 95A", "note": "Or cut a 6 mm disc of 2 mm rubber sheet"},
-    "gap_gauge": {"name": "Gap gauge", "what": "Fitting tool: sets the gap between the ring and the switch housing", "qty": "1", "material": "any", "optional": true}
+    "ring_top": {
+      "name": "Ring, top half",
+      "what": "Clamps onto the grip; its lug holds the stack, the lever's pin and the magnet",
+      "qty": "1",
+      "material": "PETG or ASA",
+      "note": "Print standing on its housing end, 100 % infill"
+    },
+    "button": {
+      "name": "Push button",
+      "what": "Pushes the lever's nose to switch ON; stays in while ON",
+      "qty": "1",
+      "material": "PETG or ASA",
+      "note": "Print on its head"
+    },
+    "button_cap": {
+      "name": "Button cap",
+      "what": "Glued onto the button's stem after it is through the guide",
+      "qty": "1",
+      "material": "PETG or ASA"
+    },
+    "hood": {
+      "name": "Hood",
+      "what": "Covers the magnet and the paddle's swing, so the front button is the only control; open underneath to drain; holds the pin in",
+      "qty": "1",
+      "material": "PETG or ASA",
+      "note": "Print on its open side; 2 x M2 x 6 screws into the lug's top"
+    },
+    "ring_bottom": {
+      "name": "Ring, bottom half",
+      "what": "Other half of the clamp, with traps for the M3 nyloc nuts",
+      "qty": "1",
+      "material": "PETG or ASA",
+      "note": "Print standing on its housing end"
+    },
+    "cam_lever": {
+      "name": "Lever",
+      "what": "Cam, paddle (the steel plate glues into it; under the hood) and the nose the button pushes",
+      "qty": "1",
+      "material": "PETG or ASA",
+      "note": "Print with the pin hole upright, support under the cam plate"
+    },
+    "plunger": {
+      "name": "Plunger",
+      "what": "Nose with the pad recess, and the head the springs bear on",
+      "qty": "1",
+      "material": "PETG or ASA",
+      "note": "Print on its head"
+    },
+    "follower": {
+      "name": "Follower",
+      "what": "Disc between the cam and the force spring",
+      "qty": "1",
+      "material": "PETG or ASA"
+    },
+    "end_bush": {
+      "name": "End bush",
+      "what": "Closes the bore at the housing end after loading; the return spring bears on it",
+      "qty": "1",
+      "material": "PETG or ASA",
+      "note": "Press in and glue"
+    },
+    "pad": {
+      "name": "Pad",
+      "what": "Friction pad, glued into the plunger's nose",
+      "qty": "1",
+      "material": "TPU 95A",
+      "note": "Or cut a 6 mm disc of 2 mm rubber sheet"
+    },
+    "gap_gauge": {
+      "name": "Gap gauge",
+      "what": "Fitting tool: sets the gap between the ring and the switch housing",
+      "qty": "1",
+      "material": "any",
+      "optional": true
+    }
   },
   "docs": [
-    {"label": "README: how it works, safety, measuring, build", "file": "README.md"},
-    {"label": "Wiring: the magnet's circuit, bring-up, pre-ride test", "file": "WIRING.md"},
-    {"label": "Shopping list (India, INR)", "file": "SHOPPING_LIST_INDIA.md"},
-    {"label": "CAD checks and change log", "file": "CAD_QA.md"}
+    {
+      "label": "README: how it works, safety, measuring, build",
+      "file": "README.md"
+    },
+    {
+      "label": "Wiring: the magnet's circuit, bring-up, pre-ride test",
+      "file": "WIRING.md"
+    },
+    {
+      "label": "Shopping list (India, INR)",
+      "file": "SHOPPING_LIST_INDIA.md"
+    },
+    {
+      "label": "CAD checks and change log",
+      "file": "CAD_QA.md"
+    }
   ]
 }

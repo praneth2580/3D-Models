@@ -10,11 +10,12 @@ Printed by a service at about ₹5–10/g (FDM).
 |---|---|---|---|
 | `ring_top` (lug, magnet holder, button guide) | PETG or ASA | about 23 g | ₹115–230 (est.) |
 | `ring_bottom` | PETG or ASA | about 11 g | ₹55–110 (est.) |
-| `cam_lever` | PETG or ASA | about 3 g | ₹15–30 (est.) |
+| `cam_lever` | PETG or ASA | about 4 g | ₹20–40 (est.) |
+| `hood` | PETG or ASA | about 9 g | ₹45–90 (est.) |
 | `plunger`, `follower`, `end_bush`, `button`, `button_cap` | PETG or ASA | about 2 g together | ₹10–25 (est.) |
 | `pad` | TPU 95A | under 1 g | ₹10–20 (est.), or cut it from rubber sheet |
 | `gap_gauge` (fitting tool, optional) | any | about 7 g | ₹35–70 (est.) |
-| **Printed total** | | **about 40 g (+7 g gauge)** | **₹240–470 (est.)**, including a typical minimum order charge |
+| **Printed total** | | **about 49 g (+7 g gauge)** | **₹290–570 (est.)**, including a typical minimum order charge |
 
 ## Mechanical hardware
 
@@ -23,7 +24,7 @@ Printed by a service at about ₹5–10/g (FDM).
 | Force spring: OD 8.5–10 mm, 1.2 mm wire, about 10 mm free length (about 15 N/mm) | A spring assortment box (Amazon.in, Flipkart), or a spring shop near Nagdevi Street | ₹10–30 for one, ₹250–450 for a box (est.) |
 | Return spring: OD 7–10 mm, 0.3–0.5 mm wire, about 5 mm free (any light spring) | the same box | — |
 | 3 × 12 mm steel dowel pin | Amazon.in (packs), Nagdevi Street | ₹5–20 each, ₹150–250 a pack (est.) |
-| 2 × M3 × 16 socket screws + 2 × M3 nyloc nuts; 1 × M3 × 8 screw | Nagdevi Street, Robu.in, Amazon.in | ₹15–40 (est.) |
+| 2 × M3 × 16 socket screws + 2 × M3 nyloc nuts; 1 × M3 × 8 screw; 2 × M2 × 6 self-tapping screws (hood) | Nagdevi Street, Robu.in, Amazon.in | ₹15–40 (est.) |
 | 20 × 20 × 3 mm mild-steel plate (a slice of 20 × 3 flat bar, not stainless), corners cut off | a hardware or steel shop (Nagdevi Street), cut with a hacksaw | ₹10–40 (est.) |
 | CA glue (Fevikwik) and 5-minute epoxy (Araldite) | any hardware shop | ₹60–150 (est.) |
 
@@ -42,4 +43,4 @@ Printed by a service at about ₹5–10/g (FDM).
 
 ## Total
 
-**About ₹700–1,620 (est.)**, buying single parts locally. Buying a spring assortment box and a pack of pins online adds about ₹400–700, though most of it stays as spares.
+**About ₹750–1,720 (est.)**, buying single parts locally. Buying a spring assortment box and a pack of pins online adds about ₹400–700, though most of it stays as spares.

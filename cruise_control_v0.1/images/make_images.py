@@ -17,10 +17,10 @@ SHOTS = {
     "front_view":  ((22, 10, 10, 65, 0, 145, 200), {}),
     "on_cruising": ((22, 10, 10, 65, 0, 145, 200), {"lever_psi": 50, "throttle_a": 25, "MAGNET_ON": "true"}),
     "rider_view":  ((26, 0, 16, 55, 0, 25, 190), {"lever_psi": 50, "MAGNET_ON": "true"}),
-    "lever_off":   ((24, -4, 20, 0, 0, 0, 160), {"SHOW_BIKE": "false", "VIEW_RING": "true"}),
-    "lever_on":    ((24, -4, 20, 0, 0, 0, 160), {"SHOW_BIKE": "false", "VIEW_RING": "true", "lever_psi": 50, "MAGNET_ON": "true"}),
-    "section_off": ((17, 0, 20, 90, 0, 180, 120), {"SECTION": "true", "VIEW_RING": "true"}),
-    "section_on":  ((17, 0, 20, 90, 0, 180, 120), {"SECTION": "true", "VIEW_RING": "true", "lever_psi": 50, "MAGNET_ON": "true"}),
+    "lever_off":   ((24, -4, 20, 0, 0, 0, 160), {"SHOW_BIKE": "false", "VIEW_RING": "true", "SHOW_HOOD": "false"}),
+    "lever_on":    ((24, -4, 20, 0, 0, 0, 160), {"SHOW_BIKE": "false", "VIEW_RING": "true", "SHOW_HOOD": "false", "lever_psi": 50, "MAGNET_ON": "true"}),
+    "section_off": ((17, 0, 20, 90, 0, 180, 120), {"SECTION": "true", "VIEW_RING": "true", "SHOW_HOOD": "false"}),
+    "section_on":  ((17, 0, 20, 90, 0, 180, 120), {"SECTION": "true", "VIEW_RING": "true", "SHOW_HOOD": "false", "lever_psi": 50, "MAGNET_ON": "true"}),
     "exploded":    ((8, -8, 10, 62, 0, 30, 300), {"PART": '"exploded"', "EXPLODE": 0.8, "SHOW_BIKE": "false", "VIEW_RING": "true"}),
 }
 

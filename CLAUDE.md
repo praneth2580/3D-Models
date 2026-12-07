@@ -187,7 +187,7 @@ A cheap Bluetooth neckband taken apart and rebuilt as a helmet headset (owner: "
 ## Mechanical cruise control (cruise_control_v0.1/)
 
 A printed friction throttle lock with a hold-to-run magnet. Started 2026-12-06 (owner: "a mechanical cruise control", then "add safeties ... electronic": the hold-to-run magnet, released by the front brake, rear brake and clutch). It holds the throttle opening, not the speed; the docs say so plainly.
-- **CAD:** `cruise_control.scad`, with asserts. `PART=` selects a part. Checks run with `sh tools/check.sh` (set `OPENSCAD`; 14 checks, all must say ok). The mesh checker is `tools/stl_check.py`.
+- **CAD:** `cruise_control.scad`, with asserts. `PART=` selects a part. Checks run with `sh tools/check.sh` (set `OPENSCAD`; 18 checks, all must say ok). The mesh checker is `tools/stl_check.py`.
 - **Mechanism (force path reversed in Update 2, so it fails safe):**
   - a two-piece ring (2 × M3) clamps on the grip next to the switch housing; its lug holds a bore that's open at the housing end and closed by a pressed-in `end_bush`;
   - in the bore: return spring (light), plunger with TPU pad, force spring (Ø9 × 1.2 × 10, about 15 N/mm), follower disc;
@@ -198,7 +198,8 @@ A printed friction throttle lock with a hold-to-run magnet. Started 2026-12-06 (
 - **Images and video:** `images/make_images.py` and `video/make_video.py` (32 s; the frames are cached, so re-run to resume; use `--jobs 3`, as the machine runs short of memory and background jobs get stopped).
 - **Compact (Update 3):** about 48 × 53 × 60 mm including the lever swing; the lug is 28 mm along the grip; clamp screws at the outboard end; an OFF stop block at the lug's end; `ring_top` prints on its housing end.
 - **Front push button (Update 4, owner: "on the front side, like atlasmoto.com"):** `lever_side` = −1 and `lug_a` = 70. A Ø9 button in a guide on the ring's front pushes a nose on the lever (10 mm from the pin): 7.7 mm travel, up to 13 N. It stays in while ON and the lever pushes it out on release. The magnet sits on top behind the lug. Moving the whole unit to the front was rejected: the holder reached 44.7 mm forward and hit the brake lever. `VIEW_RING=true` draws in the ring frame for the top and section shots.
-- **Open issues:** the magnet and paddle sit on top, where the hand's web may touch (`lug_a`, `lever_side`, to test); the lever is loose at OFF; the magnet draws current with the ignition on.
+- **Hood (Update 5, owner: "why is the previous button there??", then "do both"):** the paddle has no finger ridges and is the body's colour (`C_LEVER`); only the button is orange (`C_BUTTON`). A printed `hood` (2 × M2 into the lug's top, open underneath) covers the magnet and the paddle's swing; its inside is a `rotate_extrude` sweep (hull steps gave bad edges). `SHOW_HOOD=false` for the inside shots. About 54 × 63 × 69 mm overall, 49 g. `tools/check.sh` (18 checks) now takes more than 10 minutes: run it in parts if a tool times out.
+- **Open issues:** the hood sits on top, where the hand's web may rest (`lug_a`, `lever_side`, to test); the lever is loose at OFF; the magnet draws current with the ignition on.
 
 ## How to verify CAD changes (do this every time)
 

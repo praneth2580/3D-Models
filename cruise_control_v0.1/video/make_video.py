@@ -44,7 +44,7 @@ def s_open(u):
 def s_press(u):
     psi = lerp(PSI_OFF, PSI_ON, ease(u * 1.4))
     on = "true" if u > 0.7 else "false"
-    return RIDER, {"throttle_a": 25, "lever_psi": psi, "MAGNET_ON": on}, "Press the button on the front: ON. The magnet holds the lever there."
+    return RIDER, {"throttle_a": 25, "lever_psi": psi, "MAGNET_ON": on}, "Press the button on the front: ON. A magnet under the hood holds the lever there."
 
 def s_section(u):
     t = u * 6.0
@@ -55,7 +55,7 @@ def s_section(u):
     on = "true" if (t < 1.5 or t > 5.2) else "false"
     cap = ("ON: the cam pushes the follower; the spring presses the pad onto the housing" if psi > 40 else
            "OFF: a light spring lifts the pad 1 mm clear of the housing" if psi < 10 else "")
-    return SIDE, {"SECTION": "true", "VIEW_RING": "true", "lever_psi": psi, "MAGNET_ON": on}, cap
+    return SIDE, {"SECTION": "true", "VIEW_RING": "true", "SHOW_HOOD": "false", "lever_psi": psi, "MAGNET_ON": on}, cap
 
 def s_hold(u):
     t = u * 4.5
@@ -74,12 +74,12 @@ def s_brake(u):
     cap = ("Brake or clutch: the magnet loses power..." if t < 1.0 else
            "...the spring pushes the lever back to OFF, and the button pops out.")
     if t < 2.2:
-        return TOP, {"throttle_a": th, "lever_psi": psi, "MAGNET_ON": on, "SHOW_BIKE": "false", "VIEW_RING": "true"}, cap
+        return TOP, {"throttle_a": th, "lever_psi": psi, "MAGNET_ON": on, "SHOW_BIKE": "false", "VIEW_RING": "true", "SHOW_HOOD": "false"}, cap
     return RIDER, {"throttle_a": th, "lever_psi": psi, "MAGNET_ON": on}, cap
 
 def s_exploded(u):
     cam = (8, -8, lerp(16, 10, ease(u * 1.6)), 62, 0, 30, lerp(200, 300, ease(u * 1.6)))
-    return cam, {"PART": '"exploded"', "EXPLODE": round(0.8 * ease(u * 1.6), 3), "SHOW_BIKE": "false", "VIEW_RING": "true"},         "Ten printed parts, two springs, a 12 V holding magnet, a steel plate and a 3 mm pin."
+    return cam, {"PART": '"exploded"', "EXPLODE": round(0.8 * ease(u * 1.6), 3), "SHOW_BIKE": "false", "VIEW_RING": "true"},         "Eleven printed parts, two springs, a 12 V holding magnet, a steel plate and a 3 mm pin."
 
 def s_end(u):
     return RIDER, {"lever_psi": PSI_ON, "throttle_a": 20, "MAGNET_ON": "true"}, ("Free to download and print", "CC BY-NC-SA 4.0")

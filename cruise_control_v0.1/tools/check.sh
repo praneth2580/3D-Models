@@ -3,7 +3,7 @@
 #   empty   = no overlap ("top level object is empty")
 #   touch   = parts only touch (zero-volume result)
 #   collide = must overlap (a deliberate stop)
-# Usage (from the project folder): sh tools/check.sh [extra -D settings...]
+# Usage (from the project folder): sh tools/check.sh [extra -D settings...]   (18 checks, about 12-15 minutes)
 # On Windows set OPENSCAD to openscad.com (e.g. "/c/Program Files/OpenSCAD/openscad.com").
 OPENSCAD=${OPENSCAD:-openscad}
 TMP=${TMPDIR:-${TEMP:-/tmp}}
@@ -37,6 +37,8 @@ run check_bush         empty "$@"
 run check_on_magnet    touch "$@"
 run check_magnet_fit   empty "$@"
 run check_button       touch "$@"
+run check_hood         touch "$@"
+run check_hood_sweep   empty "$@"
 run check_grip         empty "$@"
 run check_housing      empty "$@"
 run check_brake        empty "$@"

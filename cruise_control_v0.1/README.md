@@ -6,7 +6,7 @@ A printed friction throttle lock for any motorcycle, with electronic safeties. P
 **Revision:** 0.1 concept prototype.
 **CAD:** OpenSCAD 2021.01, millimetres: [`cruise_control.scad`](cruise_control.scad).
 **Wiring:** [`WIRING.md`](WIRING.md).
-**Cost:** about ₹700–1,620 in Mumbai ([`SHOPPING_LIST_INDIA.md`](SHOPPING_LIST_INDIA.md)).
+**Cost:** about ₹750–1,720 in Mumbai ([`SHOPPING_LIST_INDIA.md`](SHOPPING_LIST_INDIA.md)).
 **Website:** https://praneth2580.github.io/3D-Models/cruise_control_v0.1/ (3D viewer and free downloads). **License:** CC BY-NC-SA 4.0, see the root [`LICENSE.md`](../LICENSE.md).
 
 > **Prototype status:** this is a dimensioned concept model. It has not been fitted to a bike or tested on the road. Values marked **MEASURE**, **SELECT** or **PROVISIONAL** in the `.scad` file are placeholders. Read [Safety](#safety) before you fit it.
@@ -30,7 +30,7 @@ A printed friction throttle lock for any motorcycle, with electronic safeties. P
    - a flat **follower**.
 3. **The lever** turns on a 3 mm steel pin in the lug. It has three parts:
    - its cam pushes on the follower;
-   - a **paddle**, with a steel plate in its face, swings onto a small 12 V **holding magnet** on top, behind the lug;
+   - a **paddle**, with a steel plate in its face, swings onto a small 12 V **holding magnet** on top, behind the lug. You never touch the paddle: a printed **hood** covers it and the magnet;
    - a **nose** sticks out on the front side.
 4. **The push button** sits on the front of the ring, at your index finger. Its plunger pushes the lever's nose.
    - **OFF:** a light return spring keeps the pad 1 mm clear of the housing. The ring turns freely with the grip, and the button stands out.
@@ -50,6 +50,10 @@ A printed friction throttle lock for any motorcycle, with electronic safeties. P
 - **Friction can't hold it on either.** The CAD checks every angle on the way back where the pad is still pressing. It works out the spring's push on the lever, minus the cam's and the pin's friction (taken as 0.3, which is high for this). The push still wins, by 1.4 mm/rad (the CAD requires at least 1.0).
 - **Leverage for the magnet.** The paddle is 17.5 mm from the pin, so the magnet only has to hold about 7.3 N. Its rating is 25 N, so there is 3.4 times what's needed.
 - **The magnet's face is parallel to the bar**, and the paddle swings straight onto it. The plate meets it flat, which is what a holding magnet needs.
+- **Only one thing to press:**
+  - The paddle and the magnet sit under a hood, and the lever is the body's colour. The orange button is the only control you see.
+  - The hood covers the paddle's whole swing and is open underneath, so rain drains out.
+  - It goes on last, with two M2 screws into the lug's top, and it also stops the lever's pin from walking out.
 - **Button at the front, magnet on top:**
   - The front of the grip is where your index finger already is. But it is also where the brake lever comes back when you pull it.
   - So only the small button goes there (it reaches 38 mm forward of the bar's centre). The bulky magnet stays on top, clear of the lever.
@@ -57,7 +61,7 @@ A printed friction throttle lock for any motorcycle, with electronic safeties. P
 - **Compact:**
   - The magnet sits right beside the plunger's bore, and the stack is short.
   - The paddle and plate have their corners cut off, outside the magnet's round face, so the paddle clears the grip with the magnet sitting low.
-  - The whole unit, lever swing and button included, fits in about 48 × 63 × 65 mm. The clamp reaches 28 mm along the grip.
+  - The whole unit, hood and button included, fits in about 54 × 63 × 69 mm. The clamp reaches 28 mm along the grip.
 
 ### The numbers (default settings)
 
@@ -70,8 +74,8 @@ A printed friction throttle lock for any motorcycle, with electronic safeties. P
 | Throttle return torque (typical, MEASURE yours) | about 0.15–0.35 N·m |
 | Magnet load at ON | 7.3 N (rated 25 N) |
 | Button | 7.7 mm travel; push up to about 13 N (it rises toward the end of the travel) |
-| Size, lever swing and button included | about 48 × 63 × 65 mm; 28 mm along the grip; the button reaches 38 mm forward of the bar's centre |
-| Printed parts | about 40 g |
+| Size, hood and button included | about 54 × 63 × 69 mm; 28 mm along the grip; the button reaches 38 mm forward of the bar's centre |
+| Printed parts | about 49 g |
 
 ## Safety
 
@@ -80,7 +84,7 @@ Please read all of this before fitting it.
 - **Do the pre-ride test every time** (in [`WIRING.md`](WIRING.md)). Engine off: engage it, then check that the front brake, the rear brake and the clutch each make it snap back to OFF.
 - **Check that you can override it.** With it ON, you must be able to roll the throttle fully closed with one easy twist. If you can't, it's set too tight: increase `lug_gap` (move the ring 0.5 mm away from the housing) or fit a softer spring.
 - **Check that the throttle still snaps shut** with the lever OFF, from full open, at every steering angle. Nothing may rub or pull on the magnet's lead.
-- **Check the brake lever.** Pull the front brake lever fully. It must not touch the button, the ring, the magnet holder or the paddle.
+- **Check the brake lever.** Pull the front brake lever fully. It must not touch the button, the ring or the hood.
 - **Use it only on open, empty roads**, with both hands on the bars. It is a rest for your wrist, not a reason to let go. Never ride hands-off.
 - **It is not fail-safe for every fault.** A broken brake-light tap wire, or a shorted MOSFET, would stop the brakes from releasing it (see [`WIRING.md`](WIRING.md), *How it fails*). That is why the pre-ride test matters. You can still always roll the throttle closed by hand.
 - **Rain lowers the friction**, so it holds less. That's the safe direction, but expect it.
@@ -116,19 +120,20 @@ Every bike-specific value is a setting at the top of `cruise_control.scad` (the 
 | Follower | `follower.stl` | PETG or ASA |
 | Lever with paddle and nose | `cam_lever.stl` | PETG or ASA |
 | Push button, and its cap | `button.stl`, `button_cap.stl` | PETG or ASA |
+| Hood (over the magnet and the paddle) | `hood.stl` | PETG or ASA |
 | Pad | `pad.stl` | TPU 95A (or cut a Ø6 mm disc from 2 mm rubber sheet) |
 | Gap gauge (fitting tool) | `gap_gauge.stl` | anything |
 | Force spring, Ø9 × 1.2 × 10 mm (about 15 N/mm); return spring, Ø8 × 0.4 × 5 mm (light) | bought | steel |
 | 12 V holding magnet P20/15, and a 20 × 20 × 3 mm mild-steel plate with its corners cut off (5.5 mm at 45°) | bought | |
-| 3 × 12 mm steel dowel pin; 2 × M3 × 16 screws + nyloc nuts; 1 × M3 × 8 screw (for the magnet) | bought | steel |
+| 3 × 12 mm steel dowel pin; 2 × M3 × 16 screws + nyloc nuts; 1 × M3 × 8 screw (for the magnet); 2 × M2 × 6 self-tapping screws (for the hood) | bought | steel |
 | The electronics | see [`WIRING.md`](WIRING.md) | |
 
 **Printing:**
-- The STLs are already in print orientation. Only the lever needs a little support, under its cam plate.
+- The STLs are already in print orientation. The lever needs a little support under its cam plate, and the hood may want support under its roof.
 - Ring halves: standing on their housing end (the magnet's pocket faces up), at 100 % infill or 5+ walls.
 - Plunger: on its head. Follower: on its disc.
 - Lever: on the lower edge of its paddle, with the pin hole upright.
-- Button: on its head. Cap: on its flat face.
+- Button: on its head. Cap: on its flat face. Hood: on its open side.
 
 ## Build
 
@@ -145,17 +150,18 @@ Every bike-specific value is a setting at the top of `cruise_control.scad` (the 
 4. **Fit the button:** push the button, stem first, into its guide from the inside (from the lever's slot), so the stem comes out through the hole in the front wall. Glue the cap onto the stem with CA.
 5. **Fit the lever:** slide its cam in through the channel at the side of the lug, into the slot against the follower, with its nose in front of the button's head. Push the 3 mm pin down through the top of the lug, the lever, and into the blind hole below. A drop of CA at the top stops it walking out.
 6. **Check the lever:** pressing the button should swing it freely onto the magnet. With no power, press the button and let go: the lever springs back, and it pushes the button out.
-7. **Fit the ring:**
+7. **Fit the hood** over the magnet and the paddle with the two M2 × 6 screws into the lug's top. It covers the pin's top too. Check that the button still swings the lever fully onto the magnet with the hood on.
+8. **Fit the ring:**
    - Put the gap gauge round the grip, flat against the switch housing.
    - Close the two ring halves round the grip, pushed up against the gauge, with the lug on top (throttle closed).
    - Tighten both M3 screws evenly until the ring can't turn on the grip.
    - Take the gauge out.
-8. **Wire it** ([`WIRING.md`](WIRING.md)) and do the bring-up and the pre-ride test.
-9. **Set the hold:** do the override check in [Safety](#safety). If it holds too little, refit the ring 0.5 mm closer to the housing (a smaller `lug_gap`, 2.0 mm minimum); if it's too tight, move it further (3.0 mm maximum). Each 1 mm changes the pad force by about 15 N (0.18 N·m). Also check that the pad stands 0.5–1.5 mm clear of the housing at OFF; the springs' real lengths set that.
+9. **Wire it** ([`WIRING.md`](WIRING.md)) and do the bring-up and the pre-ride test.
+10. **Set the hold:** do the override check in [Safety](#safety). If it holds too little, refit the ring 0.5 mm closer to the housing (a smaller `lug_gap`, 2.0 mm minimum); if it's too tight, move it further (3.0 mm maximum). Each 1 mm changes the pad force by about 15 N (0.18 N·m). Also check that the pad stands 0.5–1.5 mm clear of the housing at OFF; the springs' real lengths set that.
 
 ## Known issues and next steps
 
-- **Where your hand goes:** the clamp reaches about 28 mm along the grip from the housing. The magnet and paddle sit on top, behind the lug, where your hand's web between thumb and index finger may touch them. Your hand will sit a little further out than usual. Try `lug_a` and `lever_side` on a printed test ring before printing the final parts.
+- **Where your hand goes:** the clamp reaches about 28 mm along the grip from the housing. The hood sits on top, behind the lug, where the web between your thumb and index finger may rest on it. Your hand will sit a little further out than usual. Try `lug_a` and `lever_side` on a printed test ring before printing the final parts.
 - **The lever and button are loose at OFF** (the cam stands 0.2 mm off the follower there), so they may rattle.
 - **The magnet draws current whenever the ignition is on**, about 0.1–0.25 A (est.), even at OFF. That's small next to a headlight.
 - **The pad rubs the housing:** it may polish the housing's paint or texture over time where it sweeps.
