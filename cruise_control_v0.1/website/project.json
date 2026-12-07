@@ -1,7 +1,7 @@
 {
   "title": "Mechanical Cruise Control",
   "tagline": "A printed friction throttle lock for any motorcycle: press the button on the front to hold the throttle; brake or clutch lets it go.",
-  "summary": "A two-piece ring clamps onto the throttle grip next to the switch housing. Press the button on its front and a spring presses a rubber pad onto the housing, so the throttle stays where you left it and your wrist can rest on a long, open road. A small 12 V holding magnet, hidden under a hood, keeps it on. Touch either brake or the clutch, or switch off, and the magnet lets go; the spring itself pushes the lever back to OFF. Twist the grip to override it at any time. Nothing on the bike is drilled, and every bike-specific size is a setting.",
+  "summary": "A two-piece ring clamps onto the throttle grip next to the switch housing. Press the button on its front and a spring presses a rubber pad onto the housing, so the throttle stays where you left it and your wrist can rest on a long, open road. A small 12 V holding magnet, hidden under a hood, keeps it on. Touch either brake or the clutch, or switch off, and the magnet lets go (its power runs through switches your levers hold closed, so any fault switches it off too); the spring itself pushes the lever back to OFF. Twist the grip to override it at any time. Nothing on the bike is drilled, and every bike-specific size is a setting.",
   "status": "a dimensioned concept model, version 0.1. It has not yet been fitted to a bike or tested on the road. It holds the throttle opening, not the speed. Read the safety notes in the README and do the pre-ride test in WIRING.md before every ride.",
   "order": 6,
   "cover": "images/front_view.png",
@@ -11,7 +11,7 @@
   "gallery": [
     {
       "src": "images/front_view.png",
-      "caption": "OFF: the push button on the front, under your index finger, is the only control; the magnet and the lever's paddle sit under the hood on top"
+      "caption": "OFF: the push button on the lug's front edge, facing forward, is the only control; the magnet and the lever's paddle sit under the hood. About 50 × 62 × 63 mm"
     },
     {
       "src": "images/on_cruising.png",
@@ -69,7 +69,7 @@
       "what": "Covers the magnet and the paddle's swing, so the front button is the only control; open underneath to drain; holds the pin in",
       "qty": "1",
       "material": "PETG or ASA",
-      "note": "Print on its open side; 2 x M2 x 6 screws into the lug's top"
+      "note": "Print on its open side; 2 x M2 x 5 screws into heat-set inserts in the lug's top"
     },
     "ring_bottom": {
       "name": "Ring, bottom half",

@@ -1,108 +1,80 @@
 # Wiring: the hold-to-run magnet
 
-The magnet is what keeps the lever at ON. It is powered only while **all** of these are true:
-- the ignition is on;
-- neither brake is pressed;
-- the clutch lever is not pulled;
-- (optional) the OFF button is not pressed.
+The magnet is what keeps the lever at ON. Its power runs through a **chain of safety switches**, one after another. **Every** fault you can think of opens that chain, and an open chain means OFF. The force spring then pushes the lever back by itself (the CAD checks that it always can).
 
-Take any of them away and the magnet lets go. The force spring then pushes the lever back to OFF by itself; the CAD checks that it can always beat the friction. No microcontroller and no software: one MOSFET does the switching.
+There is no circuit board, no transistor and no software: just a fuse, switches, the magnet and an LED.
 
-## How it fails
+## The chain
 
-| Fault | What happens |
+```
+ Ignition-switched +12 V ──[F1 1 A]──[S1 front brake]──[S2 rear brake]──[S3 clutch]──[S4 OFF button]──┬── MAGNET (+)
+                                                                                                         │     P20/15
+                                                                                                         │   MAGNET (−) ── GND
+                                                                                                         │
+                                                                                                         └── R1 1k ── LED1 READY ── GND
+```
+
+| | Part | Closed (power flows) when | Opens when |
+|---|---|---|---|
+| F1 | 1 A fuse | always | a short |
+| S1 | micro-switch on the **front brake** lever | the lever is at rest, holding its button **pressed** | you pull the lever |
+| S2 | micro-switch on the **rear brake** pedal | the pedal is at rest, holding its button pressed | you press the pedal |
+| S3 | micro-switch on the **clutch** lever | the lever is at rest, holding its button pressed | you pull the lever |
+| S4 | OFF push button, **normally closed** (optional) | not pressed | you press it |
+
+S1–S3 are ordinary micro-switches (roller-lever type), wired to their **COM and NO** terminals. NO closes only while the button is pressed. Each one is mounted so its own lever or pedal, **at rest**, holds the switch's button pressed. That is how the bike's own brake-light switch works, used the other way round: the bike's switch *closes* the brake light when you brake; ours *opens* the magnet's power.
+
+**LED1 (READY)** lights whenever the chain is closed and the magnet has power. Pull any lever and it must go out.
+
+## Why every fault switches it off
+
+| Fault | Result |
 |---|---|
-| Battery flat, fuse blown, ignition off, a power or magnet wire broken, the magnet's coil burnt out | **Releases** (safe) |
-| Q1 (the power switch) fails open, or a gate resistor goes open | **Releases** (safe) |
-| The brake-light tap wire breaks, or Q2 fails open | Braking no longer releases it. You can still roll the throttle closed, and the clutch and OFF button still work. **The pre-ride test below catches this.** |
-| Q1 fails shorted | The magnet stays on whatever you do. Roll the throttle closed, or pull the paddle off the magnet by hand (about 18 N). **The pre-ride test catches this.** |
+| Ignition off, battery flat, fuse blown | No power: **OFF** |
+| Any wire or connector broken or pulled out, anywhere in the chain | Chain open: **OFF** |
+| A switch's bracket slips, or the lever no longer reaches the switch | Switch released, contact open: **OFF** |
+| A switch fails open (worn contact) | **OFF** (it just won't engage) |
+| Magnet coil burnt out | **OFF** |
+| A wire chafes through to the frame (a short) | Fuse blows: **OFF** |
+| A switch's contacts weld shut, or its button jams pressed | That control alone no longer releases it. The other two still do, and you can always roll the throttle closed. **The pre-ride test catches this** |
 
-So it is fail-safe for losing power, but not for every fault. **Test it before every ride** (see the end).
+The only failure that can keep it ON is a switch stuck closed. Micro-switches rarely fail that way, and the 10-second test below finds it before you ride.
 
-## Circuit
-
-```
- Ignition-switched +12 V ──[F1 1 A]──┬──────────────┬──────────────┬──────────┐
- (the brake switch's feed wire)      │              │              │          │
-                                     │            R1 10k        MAGNET (+)   LED1 READY (green, 3 mm)
-                                     │              │           P20/15        │
-                                     │   gate ──────┤               │        R5 1k
-                                     │   node       │      D1 1N4148 + Z1 12 V │
-                                     │              │      (fast release,      │
-                                     │            R2 22k     across the magnet)│
-                                     │              │           MAGNET (−) ────┤
-                                     │             GND             │           │
-                                     │                          Q1 drain       │
-                                     │       gate node ───────── Q1 gate       │
-                                     │                          Q1 source ── GND (and LED/R5 return)
-                                     │
- Brake-light wire ──[R3 10k]──┬── Q2 gate        Q2 drain ── gate node
- (12 V when either brake      │                  Q2 source ── GND
-  is pressed)               R4 22k
-                              │
-                             GND
-
- Clutch (pick the one that matches your bike, see below):
-   a) switch to GND:        gate node ──|>|── clutch switch wire      (D2 = BAT54 / 1N5817 Schottky)
-   b) switch to +12 V:      clutch switch wire ──|>|── Q2 gate       (D3 = 1N4148; the brake wire then also needs its own 1N4148, D4, into Q2 gate)
-   c) no clutch switch:     an add-on NC micro-switch on the clutch lever, in series with F1 (it opens when you pull)
-
- Optional OFF button:       gate node ── S1 (momentary push button, NO) ── GND
-```
-
-**How it works:**
-- **Q1 switches the magnet.** R1/R2 hold Q1's gate at about 8–10 V, so the magnet is on. The divider keeps the gate under the AO3400A's 12 V limit, even at 14.5 V while charging.
-- **Brakes:** pressing either brake puts 12 V on the brake-light wire. That turns Q2 on, which pulls Q1's gate to ground, and the magnet lets go.
-- **Clutch and OFF button:** these pull Q1's gate down the same way.
-- **D1 + Z1 (fast release):** they let the magnet's current die quickly when Q1 switches off, so the lever is released in milliseconds, not tens of milliseconds. A plain diode alone would make it slow.
-- **LED1 READY:** lit whenever the magnet is powered. Pull a brake: it must go out.
+**Stray magnetism:** a holding magnet can stay very slightly magnetised after its power goes. Put one layer of **Kapton tape (0.06–0.1 mm)** on the magnet's face. The small gap kills that leftover hold, so the plate always lets go. It costs almost nothing in holding force (the design has about 4× margin).
 
 ## Parts
 
 | Ref | Part | Note |
 |---|---|---|
-| MAGNET | 12 V DC holding electromagnet, Ø20 × 15 mm ("P20/15", 2.5 kg), M3 thread in its back | It screws into the lug's holder from behind. Current about 0.1–0.25 A (est., check the listing) |
+| MAGNET | 12 V DC holding electromagnet, Ø20 × 15 mm ("KK-P20/15", 2.5–3 kg), M3 thread in its back | Screws into the lug's holder from behind. Current about 0.1–0.25 A (est., check the listing) |
 | Armature | 20 × 20 × 3 mm mild steel plate (a slice of 20 × 3 flat bar; not stainless), corners cut off 5.5 mm at 45° | Glued into the paddle with epoxy, flat face outward |
-| F1 | 1 A fuse, inline holder (blade or glass) | |
-| Q1 | AO3400A N-MOSFET (SOT-23), or IRLZ44N (TO-220, easier on perfboard) | |
-| Q2 | 2N7002 (SOT-23), or BS170 (TO-92) | |
-| D1 | 1N4148 | |
-| Z1 | 12 V zener, 0.5 W (BZX55C12) | With the AO3400A (30 V). With an IRLZ44N, a 24 V zener releases faster still |
-| D2 | BAT54 or 1N5817 Schottky | Clutch option a only |
-| D3, D4 | 1N4148 | Clutch option b only |
-| R1, R3 | 10 kΩ | |
-| R2, R4 | 22 kΩ | |
-| R5 | 1 kΩ | |
-| LED1 | 3 mm green | |
-| S1 | Momentary push button, NO, waterproof (12 mm) | Optional OFF button |
-| Wire | 2-core 0.5 mm² for the magnet; 0.5 mm² for the taps | |
-| Taps | Posi-Tap / T-tap connectors, or solder and heat-shrink | |
+| Tape | Kapton (polyimide) tape, one layer on the magnet's face | Stops leftover magnetism holding the plate |
+| F1 | 1 A fuse, inline holder | |
+| S1, S2, S3 | Micro-switch with roller lever (KW11-3Z type, 5 A), wired COM + NO | Splash-proof types are better: or seal the terminals with heat-shrink and silicone |
+| S4 | Momentary push button, **normally closed**, waterproof | Optional OFF button |
+| R1, LED1 | 1 kΩ, 3 mm green LED | READY light |
+| Wire | 2-core 0.5 mm² (magnet), single 0.5 mm² for the chain | |
 
-## Where to connect
+## Fitting the switches
 
-- **+12 V and the brake signal:** both are at the **front brake switch**, under the right lever perch, right next to the throttle:
-  - one of its two wires is ignition-switched +12 V (the feed);
-  - the other is the brake-light wire (12 V only while you pull the lever).
-  - Find which is which with a multimeter, ignition on.
-  - The rear brake switch feeds the same brake-light wire, so this one tap catches both brakes. Check it: press the pedal and the brake-light wire must go to 12 V.
-- **GND:** the bike's frame ground or the battery's negative lead.
-- **Clutch:** under the left lever perch.
-  - Many bikes have a clutch switch for the starter interlock. Find out with a multimeter what it does when you pull the lever: connect to ground (option a) or to +12 V (option b).
-  - If there is none, fit a micro-switch (option c).
-- **The magnet's lead:** runs from the holder on the ring to the bar, with a loose loop of about 40 mm, because the ring turns with the throttle (about 100°). Tie it to the bar with a cable tie so it can't catch on anything at full lock.
-- **The board:** build it on a small piece of perfboard (about 25 × 20 mm), cover it in heat-shrink or pot it, and tie it to the bar or the brake perch.
+- **Front brake (S1):** mount the switch with a small bracket (cable-tied to the brake perch, or stuck on with VHB) so that the **lever at rest presses its roller**, and the roller is released after 1–2 mm of lever travel, before the brake bites. Test: the READY LED goes out the moment you start to pull the lever.
+- **Clutch (S3):** the same, on the clutch perch.
+- **Rear brake (S2):** on the frame, where the brake pedal's arm rests at its stop. Pressing the pedal moves the arm away from the switch.
+- **Brackets:** keep them rigid; a bracket that flexes could keep the switch pressed. If the bracket slips, though, the switch is released and the system turns OFF, which is the safe direction.
+- **Wiring:** run the chain wire along the existing harness, with a fuse right at the +12 V tap. Take +12 V from a wire that's live only with the ignition on (the brake light switch's feed, or the horn's), so the system is always OFF when the bike is off.
+- **To the ring:** the magnet's lead runs from the holder on the ring to the bar, with a loose loop of about 40 mm, because the ring turns with the throttle (about 100°). Tie it to the bar with a cable tie so it can't catch on anything at full lock.
 
 ## Bring-up
 
-1. **Before connecting the magnet:** ignition on. Check that the gate node is 8–10 V and drops below 0.5 V when you pull the front brake, press the rear brake, pull the clutch, and press S1.
-2. **Connect the magnet:** LED1 lights. Press a steel plate onto the magnet's face: it holds firmly. Pull the brake: it drops at once.
+1. **Without the magnet:** ignition on, and measure the chain's end with a multimeter. It should read 12 V. Then try the front brake, rear brake, clutch and S4 one at a time: each must drop it to 0 V.
+2. **Connect the magnet:** LED1 lights. Press the steel plate onto the magnet's face (with its Kapton tape): it holds firmly. Pull any lever: it drops at once.
 3. **On the bike, engine off:** press the button in to ON; it stays. Then try each release in turn, re-engaging between them:
    - front brake;
    - rear brake;
    - clutch;
-   - S1;
+   - S4;
    - ignition off.
-   
+
    Each time, the lever must snap back to OFF by itself.
 
 ## Pre-ride test (every ride, takes 10 seconds)

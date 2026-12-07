@@ -210,3 +210,52 @@ The lever's paddle still looked like a button: orange, with finger ridges. Both 
 - The must-collide checks are unchanged: `check_off_stop` 16.3, `check_on_stop` 132, `check_cam_bear` 0.67, `check_button_bear` 0.50, `check_on_pad_reach` 2.82 mm³.
 
 **Images and video** re-rendered (32 s, 768 frames).
+
+## Update 6 (2026-12-07): slimmer and stronger; a fail-safe switch chain (owner: "make it a lot smaller, specially slimmer and stronger", then "a better method than the electromagnet, slimmer? and if anything fails it should default to not work")
+
+**Concepts looked at and rejected:**
+- **A magnet brake ring** (magnets on the ring gripping a steel arc on the switch housing). A Ø20 magnet above a 34 mm grip needs its centre at r ≥ 28.5, so its face reaches r ≈ 40. A switch housing's flat face reaches only about 28–30, so most of each magnet would grip nothing.
+- **A "door" magnet near the pin.** The Ø20 plate can't come closer than about 13 mm to the pin (it would hit the pin and the bore) unless the magnet rises. Measured with `R_arm` 13 and `z_m_off` 9.5: 47.6 × 54.2 × 67.8 mm, so shorter and narrower but 6 mm taller. Not slimmer, so dropped.
+- **Other holders:**
+  - a solenoid latch: weaker for its size, and needs careful angles to stay fail-safe;
+  - shape-memory wire: has to stay hot, varies with weather;
+  - a motor or servo: stays put when power fails;
+  - a cable: fails to release.
+  The holding magnet stays.
+
+**What changed (slimmer, stronger):**
+- **Smaller stack:**
+  - force spring Ø8 × 1.1 × 8.5 (was Ø9 × 1.2 × 10), same 15 N/mm;
+  - bore 9.4 (was 11), head and follower Ø9, nose and pad Ø5;
+  - return spring Ø7 × 0.35.
+  - The plunger axis is at r 23.7 (was 24.5) and the lug's top at r 30.0 (was 31.6).
+- **Cam:** `cam_low` 3.2, `cam_rise` 3.0, so the slope at ON is 3.44 mm/rad and the contact stays on the Ø9 follower.
+  - Pad force is 29.8 N and hold 0.35 N·m (0.27–0.41 over `lug_gap` 2.8–2.0; the range was narrowed to 2.0–2.8).
+  - Release margin 1.13 mm/rad (at least 1.0 required). `cam_low` assert relaxed to 1.5 mm round the pin hole.
+- **Magnet:** `R_arm` 16.2 (was 17.5); `z_m_off` 4.2 (3.5 let the paddle's lower corner touch the grip by 0.3 mm³ at OFF). It now holds 6.3 N (rated 25 N).
+- **Button:** `rho_n` 9 (travel 6.9 mm, push up to 11.4 N); head Ø8 in an 8.4 mm bore (9.4 put the guide too close to the grip).
+- **Placement:** `lug_a` 90, no tilt. The button sits on the lug's front edge, facing forward.
+- **Strength:**
+  - `ring_wall` 4.0 (was 3.5);
+  - the hood's screws go into M2 heat-set inserts (3.2 × 3.5 holes in the lug's top) instead of self-tapping into plastic.
+- **Hood:**
+  - It follows the swing from −6° (the lever stops at about −4°) with `hood_clear` 0.8.
+  - Its flange's underside sits 0.5 mm into the lug, which is subtracted. Its top face used to coincide with the lug's top and left a zero-thickness fin.
+  - The spun swing shape (`rotate_extrude`) now ends inside its end caps: shared faces had made 2 bad edges.
+- **Paddle relief in the ring:** the thicker ring met the paddle's path.
+  - `ring_top` is now cut by `hood_swept(0.6)`, a smooth relief under the paddle.
+  - That replaced the stepped paddle hulls in `lever_sweep`, which met the ring's surface almost tangentially and left 4 bad edges.
+
+**Fail-safe electronics (WIRING.md rewritten):**
+- **No circuit board:** the magnet's power runs fuse → S1 front brake → S2 rear brake → S3 clutch → S4 optional NC OFF button → magnet. A READY LED sits across the magnet.
+- **Switches:** S1–S3 are roller micro-switches wired COM + NO, mounted so the lever or pedal at rest holds them pressed. Braking releases them.
+- **Faults:** a broken wire, a loose connector, a slipped bracket, a blown fuse, the ignition off or a dead coil all open the chain, which means OFF. Only a switch stuck closed keeps that one control from releasing it; the pre-ride test catches that.
+- **Kapton tape** on the magnet's face prevents leftover magnetism holding the plate.
+
+**Size:** X 2.3–52.6, Y −34.0 to 27.6, Z −21.0 to 41.5 mm, so about 50 × 62 × 63 mm (was 54 × 63 × 69 mm): about 18 % less bounding volume.
+
+**Printed weight:** about 45 g (was 49). Mesh checks: all 11 STLs are one shell with no bad edges.
+
+**Interference results** (all 18 ok, run in two batches):
+- empty or touch: `check_off`, `check_sweep`, `check_follower` (now empty), `check_plunger`, `check_bush`, `check_on_magnet` (touch), `check_magnet_fit`, `check_button` (touch), `check_hood` (touch), `check_hood_sweep` (now from −4°, the OFF stop; at −8° the lever can't get there), `check_grip`, `check_housing`, `check_brake`;
+- must collide, and do: `check_off_stop` 13.6, `check_on_stop` 122, `check_cam_bear` 0.61, `check_button_bear` 0.50, `check_on_pad_reach` 1.96 mm³.

@@ -2,11 +2,11 @@
 
 A printed friction throttle lock for any motorcycle, with electronic safeties. Press the button on the front of the grip and the throttle stays where you left it, so your right hand can rest on a long, open road. Touch either brake or the clutch and a hold-to-run magnet lets go, and the lever springs back to OFF by itself. Twist the grip and you override it at once. Nothing on the bike is drilled or replaced.
 
-**Bikes:** any motorcycle with a round throttle grip next to a switch housing (cable or ride-by-wire throttle), and a brake-light switch on the front brake. Every bike-specific size is a setting.
+**Bikes:** any motorcycle with a round throttle grip next to a switch housing (cable or ride-by-wire throttle). Three small switches are added at the brake lever, the brake pedal and the clutch lever. Every bike-specific size is a setting.
 **Revision:** 0.1 concept prototype.
 **CAD:** OpenSCAD 2021.01, millimetres: [`cruise_control.scad`](cruise_control.scad).
 **Wiring:** [`WIRING.md`](WIRING.md).
-**Cost:** about ₹750–1,720 in Mumbai ([`SHOPPING_LIST_INDIA.md`](SHOPPING_LIST_INDIA.md)).
+**Cost:** about ₹800–1,870 in Mumbai ([`SHOPPING_LIST_INDIA.md`](SHOPPING_LIST_INDIA.md)).
 **Website:** https://praneth2580.github.io/3D-Models/cruise_control_v0.1/ (3D viewer and free downloads). **License:** CC BY-NC-SA 4.0, see the root [`LICENSE.md`](../LICENSE.md).
 
 > **Prototype status:** this is a dimensioned concept model. It has not been fitted to a bike or tested on the road. Values marked **MEASURE**, **SELECT** or **PROVISIONAL** in the `.scad` file are placeholders. Read [Safety](#safety) before you fit it.
@@ -17,14 +17,15 @@ A printed friction throttle lock for any motorcycle, with electronic safeties. P
 
 - **It is a throttle lock.** It holds the throttle *opening*, not the speed. On a climb the bike slows down, and downhill it speeds up, just as if you held the grip still yourself. Holding a set speed would need engine electronics. This doesn't touch the engine at all.
 - **It never locks.** The hold comes from friction set by a spring, only a little stronger than the throttle's own return spring. You can always turn the grip by hand against it, either way.
-- **It lets go when you brake or pull the clutch**, like a car's cruise control. It also lets go if the ignition goes off or the electronics lose power for any reason.
+- **It lets go when you brake or pull the clutch**, like a car's cruise control.
+- **If anything fails, it switches OFF:** the magnet's power runs through a chain of switches that are held closed by your levers at rest. A broken wire, a loose connector, a slipped bracket, a blown fuse, the ignition off or a flat battery all open the chain. There is no electronics in between to fail the wrong way.
 
 ## How it works
 
 ![Section, ON](images/section_on.png)
 
 1. **A ring clamps onto the throttle grip**, right next to the switch housing. It is two halves held by two M3 screws, and it turns with the grip.
-2. **The stack:** a lug on the ring (on top, tilted 20° forward) holds, from the housing outward:
+2. **The stack:** a lug on top of the ring holds, from the housing outward:
    - the plunger, with a rubber (TPU) pad facing the housing's outboard face;
    - a stiff **force spring**;
    - a flat **follower**.
@@ -32,9 +33,9 @@ A printed friction throttle lock for any motorcycle, with electronic safeties. P
    - its cam pushes on the follower;
    - a **paddle**, with a steel plate in its face, swings onto a small 12 V **holding magnet** on top, behind the lug. You never touch the paddle: a printed **hood** covers it and the magnet;
    - a **nose** sticks out on the front side.
-4. **The push button** sits on the front of the ring, at your index finger. Its plunger pushes the lever's nose.
+4. **The push button** sits on the front edge of the lug, facing forward, where your index finger reaches. Its plunger pushes the lever's nose.
    - **OFF:** a light return spring keeps the pad 1 mm clear of the housing. The ring turns freely with the grip, and the button stands out.
-   - **ON:** press the button straight in, about 7.7 mm, until the lever clicks onto the magnet. The button stays in while it's ON. The cam pushes the follower about 3.2 mm, the pad lands on the housing, and the force spring presses it on with about 33 N. The pad's friction holds the grip where it is. The magnet holds the lever there.
+   - **ON:** press the button straight back, about 6.9 mm, until the lever clicks onto the magnet. The button stays in while it's ON. The cam pushes the follower about 2.8 mm, the pad lands on the housing, and the force spring presses it on with about 30 N. The pad's friction holds the grip where it is. The magnet holds the lever there.
    - **Release:** press either brake, pull the clutch, or switch off the ignition, and the magnet loses power. The force spring itself pushes the lever back to OFF and the pad lifts, and the lever's nose pushes the button back out. The throttle is then free; let go of it and it closes as normal.
 
 | OFF | ON |
@@ -46,36 +47,39 @@ A printed friction throttle lock for any motorcycle, with electronic safeties. P
 
 - **Friction against the switch housing.** The housing is the only part next to the grip that doesn't turn, and it's on every bike. So nothing has to be bolted to the bar or the bar end.
 - **The spring sets the force, not your thumb.** The pad always presses with the same force, so the hold is the same every time. You can't over-tighten it by accident and end up with a throttle you can't close.
-- **The cam is never "parked".** At ON the cam is still on a slope (3.9 mm of lift per radian), so the spring always pushes the lever back toward OFF. Only the magnet keeps it at ON. Without power it can't stay on.
-- **Friction can't hold it on either.** The CAD checks every angle on the way back where the pad is still pressing. It works out the spring's push on the lever, minus the cam's and the pin's friction (taken as 0.3, which is high for this). The push still wins, by 1.4 mm/rad (the CAD requires at least 1.0).
-- **Leverage for the magnet.** The paddle is 17.5 mm from the pin, so the magnet only has to hold about 7.3 N. Its rating is 25 N, so there is 3.4 times what's needed.
+- **The cam is never "parked".** At ON the cam is still on a slope (3.4 mm of lift per radian), so the spring always pushes the lever back toward OFF. Only the magnet keeps it at ON. Without power it can't stay on.
+- **Friction can't hold it on either.** The CAD checks every angle on the way back where the pad is still pressing. It works out the spring's push on the lever, minus the cam's and the pin's friction (taken as 0.3, which is high for this). The push still wins, by 1.1 mm/rad (the CAD requires at least 1.0).
+- **Leverage for the magnet.** The paddle is 16.2 mm from the pin, so the magnet only has to hold about 6.3 N. Its rating is 25 N, so there is almost four times what's needed.
 - **The magnet's face is parallel to the bar**, and the paddle swings straight onto it. The plate meets it flat, which is what a holding magnet needs.
 - **Only one thing to press:**
   - The paddle and the magnet sit under a hood, and the lever is the body's colour. The orange button is the only control you see.
   - The hood covers the paddle's whole swing and is open underneath, so rain drains out.
-  - It goes on last, with two M2 screws into the lug's top, and it also stops the lever's pin from walking out.
-- **Button at the front, magnet on top:**
-  - The front of the grip is where your index finger already is. But it is also where the brake lever comes back when you pull it.
-  - So only the small button goes there (it reaches 38 mm forward of the bar's centre). The bulky magnet stays on top, clear of the lever.
-  - The button pushes a nose on the lever 10 mm from the pin, so the push is about 13 N at the end of its travel, and less before that. The button stays in while the cruise control is ON, which shows you its state.
-- **Compact:**
-  - The magnet sits right beside the plunger's bore, and the stack is short.
+  - It goes on last, with two M2 screws into heat-set inserts in the lug's top, and it also stops the lever's pin from walking out.
+- **Button at the front, magnet behind:**
+  - The front is where your index finger already is. But it is also where the brake lever comes back when you pull it.
+  - So only the small button faces forward (it reaches 28 mm forward of the bar's centre). The bulky magnet sits behind the lug, clear of the lever.
+  - The button pushes a nose on the lever 9 mm from the pin, so the push is about 11 N at the end of its travel, and less before that. The button stays in while the cruise control is ON, which shows you its state.
+- **Slim and strong:**
+  - A smaller force spring (Ø8) keeps the bore at 9.4 mm, so the lug stands only 13 mm above the grip.
+  - The magnet sits right beside the bore, 16.2 mm from the pin, and the hood follows the paddle's swing closely.
   - The paddle and plate have their corners cut off, outside the magnet's round face, so the paddle clears the grip with the magnet sitting low.
-  - The whole unit, hood and button included, fits in about 54 × 63 × 69 mm. The clamp reaches 28 mm along the grip.
+  - The ring wall is 4 mm thick, and the hood is held by screws in heat-set inserts.
+  - The whole unit, hood and button included, fits in about 50 × 62 × 63 mm. The clamp reaches 26 mm along the grip.
+  - The big parts that set the size are the magnet (Ø20 × 15 mm), the paddle that covers its face, and the paddle's 50° swing. A smaller holding magnet strong enough isn't sold here.
 
 ### The numbers (default settings)
 
 | | |
 |---|---|
-| Pad position | 24.5 mm from the bar axis (Ø6 pad) |
-| Force spring | Ø9 mm, 1.2 mm wire, 10 mm free, about 15 N/mm |
-| Pad force at ON | about 33 N |
-| Hold torque | about 0.40 N·m with friction 0.5 (0.32–0.50 N·m over the fitting range) |
+| Pad position | 23.7 mm from the bar axis (Ø5 pad) |
+| Force spring | Ø8 mm, 1.1 mm wire, 8.5 mm free, about 15 N/mm |
+| Pad force at ON | about 30 N |
+| Hold torque | about 0.35 N·m with friction 0.5 (0.27–0.41 N·m over the fitting range) |
 | Throttle return torque (typical, MEASURE yours) | about 0.15–0.35 N·m |
-| Magnet load at ON | 7.3 N (rated 25 N) |
-| Button | 7.7 mm travel; push up to about 13 N (it rises toward the end of the travel) |
-| Size, hood and button included | about 54 × 63 × 69 mm; 28 mm along the grip; the button reaches 38 mm forward of the bar's centre |
-| Printed parts | about 49 g |
+| Magnet load at ON | 6.3 N (rated 25 N) |
+| Button | 6.9 mm travel; push up to about 11 N (it rises toward the end of the travel) |
+| Size, hood and button included | about 50 × 62 × 63 mm; 26 mm along the grip; the button reaches 28 mm forward of the bar's centre |
+| Printed parts | about 45 g |
 
 ## Safety
 
@@ -86,7 +90,7 @@ Please read all of this before fitting it.
 - **Check that the throttle still snaps shut** with the lever OFF, from full open, at every steering angle. Nothing may rub or pull on the magnet's lead.
 - **Check the brake lever.** Pull the front brake lever fully. It must not touch the button, the ring or the hood.
 - **Use it only on open, empty roads**, with both hands on the bars. It is a rest for your wrist, not a reason to let go. Never ride hands-off.
-- **It is not fail-safe for every fault.** A broken brake-light tap wire, or a shorted MOSFET, would stop the brakes from releasing it (see [`WIRING.md`](WIRING.md), *How it fails*). That is why the pre-ride test matters. You can still always roll the throttle closed by hand.
+- **The one fault that can keep it ON** is a switch stuck closed: its contacts welded, or its button jammed pressed. That control alone then no longer releases it; the others still do, and you can always roll the throttle closed by hand. The pre-ride test catches it (see [`WIRING.md`](WIRING.md)).
 - **Rain lowers the friction**, so it holds less. That's the safe direction, but expect it.
 - **Print it in PETG or ASA**, not PLA. PLA softens in the sun on a parked bike.
 - **Check the local rules** for aftermarket throttle locks where you ride.
@@ -123,10 +127,10 @@ Every bike-specific value is a setting at the top of `cruise_control.scad` (the 
 | Hood (over the magnet and the paddle) | `hood.stl` | PETG or ASA |
 | Pad | `pad.stl` | TPU 95A (or cut a Ø6 mm disc from 2 mm rubber sheet) |
 | Gap gauge (fitting tool) | `gap_gauge.stl` | anything |
-| Force spring, Ø9 × 1.2 × 10 mm (about 15 N/mm); return spring, Ø8 × 0.4 × 5 mm (light) | bought | steel |
+| Force spring, Ø8 × 1.1 × 8.5 mm (about 15 N/mm); return spring, Ø7 × 0.35 × 5 mm (light) | bought | steel |
 | 12 V holding magnet P20/15, and a 20 × 20 × 3 mm mild-steel plate with its corners cut off (5.5 mm at 45°) | bought | |
-| 3 × 12 mm steel dowel pin; 2 × M3 × 16 screws + nyloc nuts; 1 × M3 × 8 screw (for the magnet); 2 × M2 × 6 self-tapping screws (for the hood) | bought | steel |
-| The electronics | see [`WIRING.md`](WIRING.md) | |
+| 3 × 12 mm steel dowel pin; 2 × M3 × 16 screws + nyloc nuts; 1 × M3 × 8 screw (for the magnet); 2 × M2 × 5 screws + 2 M2 heat-set inserts (for the hood) | bought | steel |
+| The switch chain: fuse, 3 micro-switches, optional OFF button, READY LED, Kapton tape for the magnet's face | see [`WIRING.md`](WIRING.md) | |
 
 **Printing:**
 - The STLs are already in print orientation. The lever needs a little support under its cam plate, and the hood may want support under its roof.
@@ -150,14 +154,14 @@ Every bike-specific value is a setting at the top of `cruise_control.scad` (the 
 4. **Fit the button:** push the button, stem first, into its guide from the inside (from the lever's slot), so the stem comes out through the hole in the front wall. Glue the cap onto the stem with CA.
 5. **Fit the lever:** slide its cam in through the channel at the side of the lug, into the slot against the follower, with its nose in front of the button's head. Push the 3 mm pin down through the top of the lug, the lever, and into the blind hole below. A drop of CA at the top stops it walking out.
 6. **Check the lever:** pressing the button should swing it freely onto the magnet. With no power, press the button and let go: the lever springs back, and it pushes the button out.
-7. **Fit the hood** over the magnet and the paddle with the two M2 × 6 screws into the lug's top. It covers the pin's top too. Check that the button still swings the lever fully onto the magnet with the hood on.
+7. **Fit the hood:** press the two M2 heat-set inserts into the holes in the lug's top with a soldering iron, then screw the hood on over the magnet and the paddle with two M2 × 5 screws. It covers the pin's top too. Check that the button still swings the lever fully onto the magnet with the hood on.
 8. **Fit the ring:**
    - Put the gap gauge round the grip, flat against the switch housing.
    - Close the two ring halves round the grip, pushed up against the gauge, with the lug on top (throttle closed).
    - Tighten both M3 screws evenly until the ring can't turn on the grip.
    - Take the gauge out.
 9. **Wire it** ([`WIRING.md`](WIRING.md)) and do the bring-up and the pre-ride test.
-10. **Set the hold:** do the override check in [Safety](#safety). If it holds too little, refit the ring 0.5 mm closer to the housing (a smaller `lug_gap`, 2.0 mm minimum); if it's too tight, move it further (3.0 mm maximum). Each 1 mm changes the pad force by about 15 N (0.18 N·m). Also check that the pad stands 0.5–1.5 mm clear of the housing at OFF; the springs' real lengths set that.
+10. **Set the hold:** do the override check in [Safety](#safety). If it holds too little, refit the ring 0.5 mm closer to the housing (a smaller `lug_gap`, 2.0 mm minimum); if it's too tight, move it further (2.8 mm maximum). Each 1 mm changes the pad force by about 15 N (0.18 N·m). Also check that the pad stands 0.5–1.3 mm clear of the housing at OFF; the springs' real lengths set that.
 
 ## Known issues and next steps
 
@@ -170,7 +174,7 @@ Every bike-specific value is a setting at the top of `cruise_control.scad` (the 
 ## Files
 
 - `cruise_control.scad`: the CAD. `PART=` selects a part; `PART="none"` runs only the asserts.
-- `WIRING.md`: the circuit, the parts, where to tap in, bring-up and the pre-ride test.
+- `WIRING.md`: the switch chain, why every fault switches it off, fitting the switches, bring-up and the pre-ride test.
 - `tools/check.sh`: the interference checks; `tools/stl_check.py`, `tools/stl_volume.py`: mesh checks.
 - `images/make_images.py`: renders the pictures. `video/make_video.py`: renders `video/cruise_demo.mp4`.
 - `CAD_QA.md`: what was checked, and the log of every change.
