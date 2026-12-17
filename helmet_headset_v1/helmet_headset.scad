@@ -58,9 +58,10 @@
       (its underside curved to the shell: shell_rl, shell_rw, shell_bk: MEASURE) and never taken off. The unit drops
       onto it `slide` mm high (2 dovetail tongues under it into windows in the cradle's grooves), slides down (the
       tongues under the grooves' lips) and a springy tooth clicks up behind it; press the tooth and slide it up to
-      take it off. The contacts are 5-pin magnetic pogo connectors (2 for the pod, 1 for the back box): the males in
-      the units' bottom walls, the females potted in a ledge along each cradle's bottom side, all the helmet's wiring
-      (speakers, mic, the battery's lead) soldered to the females and leaving the ledge facing down.
+      take it off. The contacts are plain 2.54 mm PIN HEADERS (owner, 2026-11-27: "cant we do it without pogo pins and
+      all ??", chose pin headers): a female socket strip in each unit's bottom wall, a male pin strip potted in a ledge
+      along each cradle's bottom side, pins pointing up; sliding down plugs them in. All the helmet's wiring (speakers,
+      mic, the battery's lead) is soldered to the male strips and leaves the ledge facing down.
 
   Frames: the POD frame has its origin on the pod's underside (= its cradle's top) at its centre, x along the pod toward the helmet's
   BACK, y up, z out of the shell. The HELMET frame (the stand-in, for pictures only) has x forward, y to the
@@ -138,18 +139,20 @@ pod_edge = 3;            // SELECT: the pod's cradle sits this far above the she
 // and down), so the unit can slide down it. Two short DOVETAIL TONGUES under the unit drop into WINDOWS in the
 // cradle's 2 grooves, then the unit slides down `slide` mm: the tongues go under the grooves' lips (it can't come
 // away from the helmet), and a springy TOOTH in the cradle clicks up behind the unit's top side (it can't slide back
-// up). To take it off: press the tooth, slide the unit up, lift it off. The contacts are off-the-shelf 5-pin MAGNETIC
-// POGO CONNECTORS (2.54 mm): the male (spring pins) in the unit's bottom wall, the female (flat contacts) in a ledge
-// along the cradle's bottom side, facing up; sliding down brings their faces together (the magnets pull it home).
+// up). To take it off: press the tooth, slide the unit up, lift it off. The contacts are plain 2.54 mm PIN HEADERS
+// (owner, 2026-11-27: "cant we do it without pogo pins and all ??", chose pin headers over the magnetic pogo connectors
+// first used): a FEMALE socket strip in the unit's bottom wall (its holes facing down), a MALE pin strip in a ledge along
+// the cradle's bottom side, its pins pointing up; the last `hd_pin` mm of the slide push the pins into the sockets.
+// A unit off its cradle has only recessed socket holes (no pins to bend or short); the pins stay on the helmet.
 // All the wiring stays on the helmet with the cradles; the units come off clean.
-mag_l = 18;              // MEASURE: the 5-pin magnetic pogo connector's face: length (along its row of pins)
-mag_h = 5;               // MEASURE: ... height
-mag = [mag_l, mag_h];
-mag_m = 6;               // MEASURE: the male's body depth behind its face (its spring pins stand out of the face)
-mag_f = 4.5;             // MEASURE: the female's body depth
-mag_tail = 3.0;          // MEASURE: the solder tails behind each
+hd_h = 2.54;             // the header strips: their body's height (one row, 2.54 mm pitch)
+hd_f = 8.5;              // MEASURE: the female socket strip's body, from its face to its tails (8.5 is standard)
+hd_ft = 1.5;             // the female's tails, cut short (the wires are soldered to them)
+hd_m = 2.5;              // MEASURE: the male strip's plastic body
+hd_pin = 6;              // MEASURE: its pins out of the body (they go this far into the sockets)
+hd_mt = 3;               // its tails behind the body (the wires are soldered to them)
 cr_t = 2.4;              // the cradle at its middle (thicker toward its top and bottom, where the shell curves away)
-slide = 6;               // the unit drops in this far above home, then slides down this far
+slide = hd_pin + 1;      // the unit drops in this far above home (clear of the pins), then slides down this far
 dt_w = 5;                // the dovetail tongues: width at the root ...
 dt_d = 1.2;              // ... depth (they flare 35 degrees each side) ...
 dt_s = 5;                // ... and each segment's length (2 segments per tongue)
@@ -163,7 +166,7 @@ tooth = 1.0;             // the tooth's height (the arm bends down this far unde
 wall = 2.2;      // pod wall at the seam (thicker lower down: the sides curve in toward the top)
 side_in = 1.2;   // how far the sides curve in from the bottom to the seam
 fl = 1.6;        // floor (at the middle; thicker toward the ends, where the shell curves away)
-rc = 9;          // the pod's corner radius in plan (outside, at the bottom): its ends straight in the middle, for the cradle's rails
+rc = 11;         // the pod's corner radius in plan (outside, at the bottom): its ends straight in the middle (the socket strip)
 rr = 3.5;        // the lid's rolled edge, sideways (its height is the lid's)
 kp_t = 1.0;      // keypad sheet
 squeeze = 0.2;   // the keypad squeezed at the rim
@@ -180,19 +183,21 @@ rc_in = rc - wall0;                           // the cavity's corner radius
 pil_o = rc_in - (rc_in - 2.8) / sqrt(2);      // the pillars sit in the cavity's rounded corners
 in_pod = batt_at == "pod";
 cabs = in_pod ? cable_d : concat(cable_d, [bat_cable]);   // the cables out of the pod's bottom side: speakers, mic (, the battery's lead)
-mag_in = mag_m - 0.3 + mag_tail - wall0 + 0.3;      // the male connectors reach this far into the pod past its bottom wall
-pc_x = [-(mag[0]/2 + 0.6), mag[0]/2 + 0.6];          // the pod's 2 connectors, side by side in its bottom wall
-pc_z = 1.0;                                          // the connectors' bottom edge, above the units' underside (and the cradles' ledge)
+mag_in = hd_f - 0.3 + hd_ft - wall0 + 0.3;          // the socket strip reaches this far into the pod past its bottom wall
+pod_pins = in_pod ? 6 : 10;                          // the pod's pins: speakers 4, mic 2 (, the battery 2 x 2)
+pc_l = pod_pins * 2.54;                              // its header strips' length (in the middle of the bottom side)
+pc_z = 1.0;                                          // the strips' bottom edge, above the units' underside (and the cradles' ledge)
 Wi = max((in_pod ? batt[1] : nb_pcb[1]) + 2 * (0.3 + mag_in),     // inside width: the battery (or the board) clear of the connectors,
          nb_pcb[1] + 2 * (pil_o + pil_d/2 + 0.35),                         // the board between the pillars,
          usb[0] + 2 * (rc_in - sqrt(pow(rc_in - 0.15, 2) - pow(rc_in - usb_gap, 2))) + 0.1,   // the USB-C socket clear of the rounded back end,
-         2 * (rock_l/2 + hinge + 1 + rr + side_in + 0.1) - 2 * wall0);      // and the volume rocker on the lid's flat top
+         2 * (rock_l/2 + hinge + 1 + rr + side_in + 0.1) - 2 * wall0,      // the volume rocker on the lid's flat top,
+         2 * max(2*slide + dt_s/2, slide + dt_s/2 + 4) - 2 * wall0);       // and the dovetails' grooves (dt_y0 .. + 3 slide + dt_s, 1.5 + 0.5 from the sides: longer pins, a longer slide)
 room_end = pil_o + pil_d/2 + 0.3;             // at each end: a wide battery stays between the pillars
 batt_narrow = batt[1]/2 + 0.3 <= Wi/2 - pil_o - pil_d/2;   // a narrow battery passes between them: only the rounded ends limit it
 batt_dy = max(0, batt[1]/2 - (Wi/2 - rc_in));
 batt_end = batt_narrow ? rc_in - sqrt(pow(rc_in - 0.3, 2) - pow(batt_dy, 2)) + 0.05 : room_end;
 Li = max(usb_gap + usb_out + nb_pcb[0] + 1.5, in_pod ? batt[0] + 2 * batt_end : 0,   // inside length: the board (from the back wall), the battery,
-         2 * (pc_x[1] + mag[0]/2 + 0.1 + 0.3 + pil_d/2 + pil_o),            // the connectors between the pillars,
+         2 * (pc_l/2 + 0.1 + 0.3 + pil_d/2 + pil_o), pc_l + 0.8 + 2 * (rc - wall0),   // the strip between the pillars, on the straight side,
          2 * (max([for (x = key_x) abs(x)]) + 3 + 0.4 + max(room_end, rc_in)));   // and the switch board under the keys
 sw_l = 2 * min(Li/2 - room_end, Li/2 - rc_in) - 0.4;   // the switch perfboard's length: between the pillars, on the straight sides
 L = Li + 2 * wall0;
@@ -205,7 +210,7 @@ z_pcb0 = fl + (in_pod ? batt[2] + 0.3 : 0.3) + nb_under;   // the board lies on 
 z_pcb1 = z_pcb0 + nb_pcb[2];
 usb_zc = z_pcb1 + usb[1]/2;
 z_board = max(z_pcb1 + nb_over, z_pcb1 + usb[1]);
-z_sw = max(z_board + 0.4, pc_z + mag[1] + 1.8);   // the switch perfboard's underside (on ledges; over the connectors too)
+z_sw = max(z_board + 0.4, pc_z + hd_h + 1.8);   // the switch perfboard's underside (on ledges; over the connectors too)
 z_sw1 = z_sw + 1.6;
 z_seam = z_sw1 + tact_body + 0.6;            // the body's rim = the keypad's underside
 z_lid0 = z_seam + kp_t - squeeze;
@@ -260,10 +265,10 @@ assert(act_top >= z_seam + 0.8, "the tactile switches are too short to reach up 
 assert(!in_pod || batt_narrow || bat_x1 <= Li/2 - room_end + 0.01, "the battery runs into the pillars");
 assert(!in_pod || norm([max(0, bat_x1 - (Li/2 - rc_in)), max(0, batt[1]/2 - (Wi/2 - rc_in))]) <= rc_in - 0.3, "the battery's corners hit the pod's rounded ends");
 assert(batt_at == "pod" || batt_at == "back", "batt_at: \"pod\" or \"back\"");
-assert(pc_x[1] + mag[0]/2 + 0.3 <= Li/2 - rc_in, "the pod's connectors run off its bottom wall's straight part");
+assert(pc_l/2 + 0.3 <= Li/2 - rc_in + 0.01, "the pod's socket strip runs off its bottom wall's straight part");
 assert(-Wi/2 + mag_in <= -nb_pcb[1]/2 - 0.3, "the pod's connectors run into the neckband's board");
-assert(pc_z + mag[1] + 0.2 <= z_sw - 1.6, "the pod's connectors run into the switch board's ledges");
-assert(norm([max(0, pc_x[1] + mag[0]/2 + 0.1 - (Li/2 - pil_o)), max(0, -Wi/2 + mag_in - (-(Wi/2 - pil_o)))]) >= pil_d/2 + 0.3 || pc_x[1] + mag[0]/2 + 0.1 <= Li/2 - pil_o - pil_d/2 - 0.3, "the pod's connectors hit the lid's pillars");
+assert(pc_z + hd_h + 0.2 <= z_sw - 1.6, "the pod's socket strip runs into the switch board's ledges");
+assert(pc_l/2 + 0.1 <= Li/2 - pil_o - pil_d/2 - 0.3, "the pod's socket strip hits the lid's pillars");
 assert(norm([max(0, -pcb_x0 - (Li/2 - rc_in)), max(0, nb_pcb[1]/2 - (Wi/2 - rc_in))]) <= rc_in - 0.3, "the board's corners hit the pod's rounded front end");
 assert(norm([max(0, pcb_x1 + usb_out - (Li/2 - rc_in)), max(0, usb[0]/2 - (Wi/2 - rc_in))]) <= rc_in - 0.15, "the USB-C socket's corners hit the pod's rounded back end");
 assert(norm([max(0, pcb_x1 - (Li/2 - rc_in)), max(0, nb_pcb[1]/2 - (Wi/2 - rc_in))]) <= rc_in - 0.3, "the board's corners hit the pod's rounded back end");
@@ -306,9 +311,9 @@ module pod_body() union() {
     for (p = pil) translate([p[0], p[1], z_seam - 4.5]) cylinder(d = 3.2, h = 5);    // M2 inserts
     translate([Li/2 - 0.5, 0, usb_zc]) rotate([0, 90, 0]) linear_extrude(wall0 + 2)    // USB-C plug
       rotate(90) rrect(usb_hole, 2.5);
-    male_holes(W, pc_x);                                      // the 2 connectors, in its bottom wall
+    sock_hole(W, pc_l);                                       // the socket strip, in its bottom wall
   }
-  tongues(R_p, dt_x(L));                                      // under it: they run in the cradle's grooves
+  tongues(R_p, dt_x(L, rc));                                      // under it: they run in the cradle's grooves
 }
 
 module pod_lid() difference() {
@@ -392,10 +397,10 @@ ch_wing = 4;                                                  // the back box's 
 ch_taper = 8;                                                 // its lower end slopes down to the flanges
 ch_in = 3;                                                    // it starts this far inside its cradle's bottom side (cut to its outline)
 dt_w1 = dt_w + 2 * dt_d * tan(35);                            // the tongues' width at their tips
-function dt_x(Lu) = Lu/2 - 9;                                 // the tongues: this far either side of the middle
+function dt_x(Lu, rcu) = Lu/2 - max(9, rcu - 2);              // the tongues: this far either side of the middle (clear of round ends)
 dt_y0 = -(dt_s + 2*slide)/2 - 2;                              // segment 0 starts here (segment 1 at + 2 slide); windows at + slide
-function y_mate(Wu) = -Wu/2 - 0.3;                            // the connectors' faces meet here (the male stands 0.3 proud)
-function y_low(Wu, dc = mag_f) = y_mate(Wu) - dc - mag_tail - 1.2;   // the cradle's bottom side (the ledge's; dc: its connector's depth)
+function y_mate(Wu) = -Wu/2 - 0.3;                            // the strips' faces meet here (the socket stands 0.3 proud)
+function y_low(Wu) = y_mate(Wu) - hd_m - hd_mt - 1.2;         // the cradle's bottom side (the ledge's)
 function y_top(Wu) = Wu/2 + 0.3 + arm_w + 0.8 + 1.4;          // its top side (above the latch)
 function zsh(sh, x, y) = sh == 0 ? zb_at(x, y) : zb_bk(x, y);  // the shell under a cradle (0: the side, 1: the back), below its tape
 module iface(R) translate([0, 0, -R]) rotate([90, 0, 0]) cylinder(r = R, h = 400, center = true, $fn = 360);   // below the units
@@ -409,34 +414,34 @@ module grooves(R, dx) for (sx = [-1, 1]) at_x(sx * dx, R) {
   for (k = [0, 1]) along_y(dt_y0 + 2*slide*k + slide - 0.3, dt_y0 + 2*slide*k + slide + dt_s + 0.3)   // the windows
     translate([-dt_w1/2 - rcl - 0.211, -dt_d - rcl]) square([dt_w1 + 2*rcl + 0.422, dt_d + rcl + 2]);   // (0.211: off the cylinder's facet corners)
 }
-// The pod has the males (spring pins) and its cradle the females; the back box the other way round (owner's safety:
-// a battery box off its cradle shows only flat, recessed contacts, no sprung pins to short on a key). du / dc: the
-// unit's and the cradle's connector depths.
-module male_block(Wu, cx, du = mag_m) for (c = cx) translate([c - mag[0]/2, y_mate(Wu), pc_z]) cube([mag[0], du, mag[1]]);   // the unit's
-module female_block(Wu, cx, dc = mag_f) for (c = cx) translate([c - mag[0]/2, y_mate(Wu) - dc, pc_z]) cube([mag[0], dc, mag[1]]);   // the cradle's
-module male_holes(Wu, cx, du = mag_m) for (c = cx)           // through the bottom wall: the body, its tails behind
-  translate([c - mag[0]/2 - 0.1, y_mate(Wu) - 1, pc_z - 0.1]) cube([mag[0] + 0.2, du + mag_tail + 1.3, mag[1] + 0.2]);
-function ledge_x(cx) = [cx[0] - mag[0]/2 - 1.6, cx[len(cx) - 1] + mag[0]/2 + 1.6];
-module cradle_2d(Lu, Wu, rcu, cx, dc = mag_f) hull() {
-  translate([0, (y_top(Wu) - Wu/2 - 1.3)/2]) rrect([Lu, y_top(Wu) + Wu/2 + 1.3], min(rcu, 6));
-  let(lx = ledge_x(cx)) translate([(lx[0] + lx[1])/2, (y_low(Wu, dc) - Wu/2)/2]) rrect([lx[1] - lx[0], -Wu/2 - y_low(Wu, dc)], 2);
+// The units have the female socket strips, the cradles the male pin strips (cl: a strip's length, centred).
+module male_block(Wu, cl) translate([-cl/2, y_mate(Wu), pc_z]) cube([cl, hd_f, hd_h]);          // the unit's socket strip
+module female_block(Wu, cl) translate([-cl/2, y_mate(Wu) - hd_m, pc_z]) cube([cl, hd_m, hd_h]);  // the cradle's pin strip's body
+module hd_pins(Wu, cl) for (i = [0:round(cl/2.54) - 1])                                        // ... and its pins (0.64 mm square)
+  translate([-cl/2 + 2.54*(i + 0.5) - 0.32, y_mate(Wu) - 0.01, pc_z + hd_h/2 - 0.32]) cube([0.64, hd_pin + 0.01, 0.64]);
+module sock_hole(Wu, cl)                                      // through the bottom wall: the socket strip, its tails behind
+  translate([-cl/2 - 0.1, y_mate(Wu) - 1, pc_z - 0.1]) cube([cl + 0.2, hd_f + hd_ft + 1.3, hd_h + 0.2]);
+function ledge_x(cl) = [-cl/2 - 1.6, cl/2 + 1.6];
+module cradle_2d(Lu, Wu, rcu, cl) hull() {
+  translate([0, (y_top(Wu) - Wu/2 - 1.3)/2]) rrect([Lu, y_top(Wu) + Wu/2 + 1.3], rcu);
+  let(lx = ledge_x(cl)) translate([0, (y_low(Wu) - Wu/2)/2]) rrect([lx[1] - lx[0], -Wu/2 - y_low(Wu)], 2);
 }
-// The cradle: Lu, Wu, rcu = the unit's outline; R its cylinder; cx its connectors; cxs, cds its cables' x and widths;
+// The cradle: Lu, Wu, rcu = the unit's outline; R its cylinder; cl its pin strip's length; cxs, cds its cables' x and widths;
 // sh its shell (0 side, 1 back); pressed: the tooth pushed down (for the checks of putting the unit on)
-function z_cav(Wu, sh, dc = mag_f) = -cr_t + zsh(sh, 0, y_mate(Wu) - dc) + 0.8;   // the tails' cavity's floor (0.8 over the shell)
-module cradle(Lu, Wu, rcu, R, cx, cxs, cds, sh, pressed = false, dc = mag_f) {
-  lx = ledge_x(cx); ya = Wu/2 + 0.3; xt = latch_l/2;
+function z_cav(Wu, sh) = -cr_t + zsh(sh, 0, y_mate(Wu) - hd_m) + 0.8;   // the tails' cavity's floor (0.8 over the shell)
+module cradle(Lu, Wu, rcu, R, cl, cxs, cds, sh, pressed = false) {
+  lx = ledge_x(cl); ya = Wu/2 + 0.3; xt = latch_l/2;
   difference() {
     union() {
-      intersection() { translate([0, 0, -40]) linear_extrude(40) cradle_2d(Lu, Wu, rcu, cx, dc); iface(R); }
-      translate([lx[0], y_low(Wu, dc), -40]) cube([lx[1] - lx[0], y_mate(Wu) - y_low(Wu, dc), 40 + pc_z + mag[1]]);   // the ledge
+      intersection() { translate([0, 0, -40]) linear_extrude(40) cradle_2d(Lu, Wu, rcu, cl); iface(R); }
+      translate([lx[0], y_low(Wu), -40]) cube([lx[1] - lx[0], y_mate(Wu) - y_low(Wu), 40 + pc_z + hd_h]);   // the ledge
     }
     if (sh == 0) shell_cut(-cr_t); else bb_shell(-cr_t);    // its underside on the tape
-    grooves(R, dt_x(Lu));
-    for (c = cx) translate([c - mag[0]/2 - 0.1, y_mate(Wu) - dc - 0.1, pc_z - 0.1]) cube([mag[0] + 0.2, dc + 1, 20]);   // the connectors
-    translate([cx[0] - mag[0]/2 - 0.1, y_mate(Wu) - dc - mag_tail, z_cav(Wu, sh, dc)])   // their tails, potted (open on top)
-      cube([cx[len(cx) - 1] - cx[0] + mag[0] + 0.2, mag_tail + 0.2, 30]);
-    for (i = [0:len(cxs) - 1]) translate([cxs[i], y_mate(Wu) - dc - mag_tail + 0.5, z_cav(Wu, sh, dc) + cds[i]/2])
+    grooves(R, dt_x(Lu, rcu));
+    translate([-cl/2 - 0.1, y_mate(Wu) - hd_m - 0.1, pc_z - 0.1]) cube([cl + 0.2, hd_m + 1, 20]);   // the pin strip
+    translate([-cl/2 - 0.1, y_mate(Wu) - hd_m - hd_mt, z_cav(Wu, sh)])   // its tails, potted (open on top)
+      cube([cl + 0.2, hd_mt + 0.2, 30]);
+    for (i = [0:len(cxs) - 1]) translate([cxs[i], y_mate(Wu) - hd_m - hd_mt + 0.5, z_cav(Wu, sh) + cds[i]/2])
       rotate([90, 0, 0]) cylinder(d = cds[i], h = 4);       // the cables out of the bottom wall, facing down
     translate([0, 0, -40]) linear_extrude(45) difference() {   // the latch: a slot round the arm ...
       translate([-xt - 0.01, ya - 0.8]) square([2*xt + 0.8, arm_w + 1.6]);
@@ -450,7 +455,10 @@ module cradle(Lu, Wu, rcu, R, cx, cxs, cds, sh, pressed = false, dc = mag_f) {
   }
 }
 for (i = [0:len(cabs) - 2]) assert(cab_x[i + 1] - (cabs[i + 1] + 0.4)/2 - (cab_x[i] + (cabs[i] + 0.4)/2) >= 1.2, "the cables are too thick for the cradle's holes' spacing");
-assert(cab_x[len(cabs) - 1] + (cabs[len(cabs) - 1] + 0.4)/2 + 0.5 <= pc_x[1] + mag[0]/2 && cab_x[0] - (cabs[0] + 0.4)/2 - 0.5 >= pc_x[0] - mag[0]/2, "the cables don't fit the cradle's ledge");
+assert(cab_x[len(cabs) - 1] + (cabs[len(cabs) - 1] + 0.4)/2 + 0.5 <= pc_l/2 && cab_x[0] - (cabs[0] + 0.4)/2 - 0.5 >= -pc_l/2, "the cables don't fit the cradle's ledge");
+function in_rr(x, y, Lu, Wu, r, m) = let(ax = abs(x) - (Lu/2 - r), ay = abs(y) - (Wu/2 - r))   // (x, y) inside a rounded outline by m
+  (ax <= 0 && abs(y) <= Wu/2 - m) || (ay <= 0 && abs(x) <= Lu/2 - m) || norm([max(ax, 0), max(ay, 0)]) <= r - m;
+assert(in_rr(dt_x(L, rc) + dt_w1/2, dt_y0 + 2*slide + dt_s, L, W, rc, 1.5) && in_rr(dt_x(L, rc) + dt_w1/2, dt_y0, L, W, rc, 1.5), "the dovetails run off the pod's underside");
 assert(dt_y0 + 3*slide + dt_s + 0.5 <= W/2 - 1.5 && dt_y0 - 0.5 >= -W/2 + 1.5, "the dovetails don't fit under the pod");
 assert(-cr_t + zb_at(0, W/2 + 0.3) <= zs(latch_l/2, R_p) - arm_t - tooth - 0.3, "the cradle is too thin for its latch to bend");
 assert(cr_t - dt_d - rcl >= 0.8, "the cradle is too thin under its grooves");
@@ -480,20 +488,20 @@ bb_fl = 1.4;                                                  // the floor at it
 bb_cov = 1.0;                                                 // the cover's skirt
 bb_top_t = 1.2;                                               // ... and its top
 bb_skirt = 2.2;                                               // how far the skirt reaches down the base's walls
-bb_mag_in = mag_f - 0.3 + mag_tail - bb_wall + 0.3;           // its connector (a female: flat contacts) reaches this far in past its bottom wall
-bb_in = [max(batt[0], mag[0] + 1) + 2*bb_gap, max(batt[1] + 2*bb_gap + bb_mag_in, 2*(dt_y0 + 3*slide + dt_s + 2) - 2*bb_wall)];   // (tall enough for the dovetails)
+bb_mag_in = hd_f - 0.3 + hd_ft - bb_wall + 0.3;               // its socket strip reaches this far in past its bottom wall
+bb_l = 4 * 2.54;                                               // its 4 pins (the battery's 2 wires, each on 2 pins)
+bb_in = [max(batt[0], bb_l + 1) + 2*bb_gap, max(batt[1] + 2*bb_gap + bb_mag_in, 2*(dt_y0 + 3*slide + dt_s + 2) - 2*bb_wall)];   // (tall enough for the dovetails)
 bb_out = [bb_in[0] + 2*bb_wall, bb_in[1] + 2*bb_wall];
 bb_r = 4;                                                     // the base's corners in plan
 bb_bat_y = -bb_in[1]/2 + bb_mag_in + bb_gap;                  // the battery's lower side (above the connector)
 function zb_bk(x, y) = -(x*x/(2*shell_bk[0]) + y*y/(2*shell_bk[1]));
 R_b = shell_bk[0] + vhb_t + cr_t;                             // its cylinder (across the back)
 bb_low = zs(bb_out[0]/2 + 2, R_b) - 1;
-bb_z1 = max(bb_fl + batt[2] + 0.6, pc_z + mag[1] + 0.3 + bb_skirt);   // the base's rim (the cover's top presses it; its skirt clears the ledge)
+bb_z1 = max(bb_fl + batt[2] + 0.6, pc_z + hd_h + 0.3 + bb_skirt);   // the base's rim (the cover's top presses it; its skirt clears the ledge)
 bb_top = bb_z1 + bb_top_t;
 bb_bead = bb_z1 - 1.3;                                        // the cover's bead, in a groove round the walls
 BB_L = bb_out[0] + 2*bb_cov;
 BB_W = bb_out[1] + 2*bb_cov;
-bb_cx = [0];                                                  // its connector, in the middle of its bottom wall
 echo(str("BACK BOX: ", BB_L, " x ", BB_W, " mm, ", bb_top + cr_t, " mm above the tape at its middle (with its cradle)"));
 assert(dt_y0 + 3*slide + dt_s + 0.5 <= bb_out[1]/2 - 1.5 && dt_y0 - 0.5 >= -bb_out[1]/2 + 1.5, "the dovetails don't fit under the back box");
 assert(-cr_t + zb_bk(0, bb_out[1]/2 + 0.3) <= zs(latch_l/2, R_b) - arm_t - tooth - 0.3, "the back cradle is too thin for its latch to bend");
@@ -505,9 +513,9 @@ module bb_base() union() {
     translate([0, 0, bb_fl]) linear_extrude(bb_z1) rrect(bb_in, 0.8);   // the battery's room (small corners: the cell's are square)
     translate([0, 0, bb_bead - 0.45]) linear_extrude(0.9) difference() { bb_2d(-1); bb_2d(0.5); }   // the groove for the cover's bead
     iface(R_b);                                               // its underside: the cradle's cylinder
-    male_holes(bb_out[1], bb_cx, mag_f);
+    sock_hole(bb_out[1], bb_l);
   }
-  tongues(R_b, dt_x(bb_out[0]));
+  tongues(R_b, dt_x(bb_out[0], bb_r));
 }
 module bb_cover() difference() {                              // TPU: snaps over the base
   hull() {
@@ -519,10 +527,10 @@ module bb_cover() difference() {                              // TPU: snaps over
 }
 module bb_bead() translate([0, 0, bb_bead - 0.4]) linear_extrude(0.8) difference() { bb_2d(-0.1); bb_2d(0.4); }   // the cover's bead (part of it)
 module bb_cover_all() union() { bb_cover(); bb_bead(); }
-module bb_cradle(pressed = false) cradle(bb_out[0], bb_out[1], bb_r, R_b, bb_cx, [0], [bat_cable + 0.4], 1, pressed, mag_m);   // (the male on the cradle)
+module bb_cradle(pressed = false) cradle(bb_out[0], bb_out[1], bb_r, R_b, bb_l, [0], [bat_cable + 0.4], 1, pressed);
 // Its channel: one groove, straight down from the cradle's bottom side to the shell's lower edge (run_b).
 bk_u = [0]; bk_c = [bat_cable + 0.4];
-M_BK = [[1, 0, 0, 0], [0, 0, -1, y_low(bb_out[1], mag_m) + ch_in], [0, 1, 0, -cr_t + zb_bk(0, y_low(bb_out[1], mag_m))], [0, 0, 0, 1]];
+M_BK = [[1, 0, 0, 0], [0, 0, -1, y_low(bb_out[1]) + ch_in], [0, 1, 0, -cr_t + zb_bk(0, y_low(bb_out[1]))], [0, 0, 0, 1]];
 module bb_channel() difference() {
   multmatrix(M_BK) intersection() {
     linear_extrude(ch_in + run_b) run_2d(bk_u, bk_c);
@@ -531,32 +539,32 @@ module bb_channel() difference() {
       translate([-20, -1, ch_in + run_b]) cube([40, 2.2, 0.01]);
     }
   }
-  translate([0, 0, -20]) linear_extrude(40) offset(r = 0.3) cradle_2d(bb_out[0], bb_out[1], bb_r, bb_cx, mag_m);
+  translate([0, 0, -20]) linear_extrude(40) offset(r = 0.3) cradle_2d(bb_out[0], bb_out[1], bb_r, bb_l);
 }
 module bb_battery() color("#3d5f9e") translate([-batt[0]/2, bb_bat_y, bb_fl + 0.3]) cube(batt);
 module back_box(ex = 0) {                                     // the box (it comes off its cradle)
   color(C_POD) render() bb_base();
   color(C_TPU) translate([0, 0, 4*ex]) bb_cover_all();
   translate([0, 0, 2*ex]) bb_battery();
-  color(C_MAG) male_block(bb_out[1], bb_cx, mag_f);     // (its connector: the female, flat contacts)
+  color(C_HDR) male_block(bb_out[1], bb_l);              // (its socket strip)
 }
 module back_dock(off = [0, 0, 0]) {                          // the box on its cradle (off: the box moved, e.g. lifted off)
-  color(C_CRADLE) render() bb_cradle(); color(C_MAG) female_block(bb_out[1], bb_cx, mag_m);
+  color(C_CRADLE) render() bb_cradle(); color(C_HDR) female_block(bb_out[1], bb_l); color(C_PIN) hd_pins(bb_out[1], bb_l);
   translate(off) back_box();
 }
 
 module half_x() render() intersection() { children(); translate([key_x[1], -60, -30]) cube([200, 120, 80]); }
-C_POD = "#454a52"; C_TPU = "#1a1a1a"; C_HELMET = "#e9e9e6"; C_EPS = "#bdbdb5"; C_CRADLE = "#6b717a"; C_MAG = "#c9a640";
+C_POD = "#454a52"; C_TPU = "#1a1a1a"; C_HELMET = "#e9e9e6"; C_EPS = "#bdbdb5"; C_CRADLE = "#6b717a"; C_HDR = "#2a2a2e"; C_PIN = "#d8b04a";
 module pod_assembled(ex = 0) {
   color(C_POD) render() pod_body();
   color(C_TPU) translate([0, 0, 2.4*ex]) keypad();
   color(C_POD) translate([0, 0, 5*ex]) pod_lid();
   color(C_TPU) translate([1.5*ex, 0, 0]) usb_plug();
-  color(C_MAG) male_block(W, pc_x);
+  color(C_HDR) male_block(W, pc_l);
 }
-module pod_cradle(pressed = false) cradle(L, W, rc, R_p, pc_x, cab_x, [for (c = cabs) c + 0.4], 0, pressed);
+module pod_cradle(pressed = false) cradle(L, W, rc, R_p, pc_l, cab_x, [for (c = cabs) c + 0.4], 0, pressed);
 module pod_dock(off = [0, 0, 0]) {                           // the pod on its cradle (off: the pod moved)
-  color(C_CRADLE) render() pod_cradle(); color(C_MAG) female_block(W, pc_x);   // (render(): the preview drew its cuts wrongly)
+  color(C_CRADLE) render() pod_cradle(); color(C_HDR) female_block(W, pc_l); color(C_PIN) hd_pins(W, pc_l);   // (render(): the preview drew its cuts wrongly)
   translate(off) pod_assembled();
 }
 
@@ -635,7 +643,7 @@ BK_M = frame(BK_P + (vhb_t + cr_t) * BK_N, BK_N, [0, -1, 0]);         // box x t
 // The back box's channel on the stand-in: its centre line (box frame), each point pushed out radially onto the shell.
 function to_shell(p, M = POD_M) = let(q = M * [p[0], p[1], 0, 1], k = sqrt(pow(q[0]/H[0], 2) + pow(q[1]/H[1], 2) + pow(q[2]/H[2], 2)))
   [q[0], q[1], q[2]] / k;
-BK_ALL = [for (d = [-2:5:150]) to_shell([0, y_low(bb_out[1], mag_m) - d], BK_M)];
+BK_ALL = [for (d = [-2:5:150]) to_shell([0, y_low(bb_out[1]) - d], BK_M)];
 BK_CP = [for (q = BK_ALL) if (q[2] > h_low(q[0]) + 1.5) q];
 module bk_slab(i, part) let(t = BK_CP[min(i + 1, len(BK_CP) - 1)] - BK_CP[max(i - 1, 0)])
   multmatrix(frame(BK_CP[i], normal_at(BK_CP[i]), t)) multmatrix(M_A) linear_extrude(0.01, center = true)
@@ -693,7 +701,7 @@ module boom_mic() {
 if (PART == "assembly") { helmet_shell(); helmet_details(); multmatrix(POD_M) pod_dock(); back_on_helmet(); }
 else if (PART == "detached") { helmet_shell(); helmet_details(); multmatrix(POD_M) pod_dock([0, 30, 24]); back_on_helmet([0, 30, 18]); }   // view: both units off their cradles
 else if (PART == "dock_view") { pod_dock([0, slide, 16]); }        // view: the pod lifted off its cradle (at its drop-in place)
-else if (PART == "cradle_view") { color(C_CRADLE) render() pod_cradle(); color(C_MAG) female_block(W, pc_x); }   // view: the pod's cradle alone
+else if (PART == "cradle_view") { color(C_CRADLE) render() pod_cradle(); color(C_HDR) female_block(W, pc_l); color(C_PIN) hd_pins(W, pc_l); }   // view: the pod's cradle alone
 else if (PART == "back_view") { back_dock([0, slide, 12]); color(C_TPU) translate([0, -12, 0]) render() bb_channel(); }   // view: the back box lifted off its cradle, the channel pulled away
 else if (PART == "back_exploded") back_box(3);
 else if (PART == "bb_base") translate([0, 0, bb_z1]) rotate([180, 0, 0]) bb_base();                  // its rim down
@@ -705,13 +713,13 @@ else if (PART == "check_bb_fit") intersection() { bb_battery(); union() { bb_bas
 else if (PART == "check_bb_snap") intersection() { bb_cover_all(); bb_base(); }                         // must collide: the bead's snap and the rim's squeeze
 else if (PART == "check_bb_shell") intersection() { bb_cradle(); bb_shell(-cr_t - vhb_t); }             // empty: the tape's room
 else if (PART == "check_bb_dock") intersection() { bb_base(); bb_cradle(); }                            // touch only: on its cradle
-else if (PART == "check_bb_mate") intersection() { male_block(bb_out[1], bb_cx, mag_f); female_block(bb_out[1], bb_cx, mag_m); }   // touch only: the faces meet
-else if (PART == "check_bb_conn") intersection() { union() { male_block(bb_out[1], bb_cx, mag_f); bb_battery(); } union() { bb_base(); bb_cover_all(); } }   // empty
-else if (PART == "check_bb_female") intersection() { female_block(bb_out[1], bb_cx, mag_m); bb_cradle(); }     // empty
+else if (PART == "check_bb_mate") intersection() { male_block(bb_out[1], bb_l); female_block(bb_out[1], bb_l); }   // touch only: the faces meet
+else if (PART == "check_bb_conn") intersection() { union() { male_block(bb_out[1], bb_l); bb_battery(); hd_pins(bb_out[1], bb_l); } union() { bb_base(); bb_cover_all(); } }   // empty
+else if (PART == "check_bb_female") intersection() { union() { female_block(bb_out[1], bb_l); hd_pins(bb_out[1], bb_l); } bb_cradle(); }     // empty
 else if (PART == "check_bb_hold") intersection() { translate([0, 0, 0.5]) bb_base(); bb_cradle(); }     // must collide: the dovetails hold it on
 else if (PART == "check_bb_latch") intersection() { translate([0, 0.5, 0]) bb_base(); bb_cradle(); }   // must collide: the tooth stops it sliding up
-else if (PART == "check_bb_drop") intersection() { translate([0, slide, 0]) bb_base(); bb_cradle(true); }   // touch only: it drops in
-else if (PART == "check_bb_slide") intersection() { translate([0, slide/2, 0]) bb_base(); bb_cradle(true); }   // touch only: it slides home
+else if (PART == "check_bb_drop") intersection() { translate([0, slide, 0]) union() { bb_base(); male_block(bb_out[1], bb_l); } union() { bb_cradle(true); hd_pins(bb_out[1], bb_l); } }   // empty: it drops in clear of the pins
+else if (PART == "check_bb_slide") intersection() { translate([0, slide/2, 0]) bb_base(); bb_cradle(true); }   // empty: it slides home
 else if (PART == "check_bb_cover") intersection() { bb_cover_all(); bb_cradle(); }                      // empty
 else if (PART == "channel_part") color("#5a6068") rotate([0, 180, 0]) render() bb_channel();   // view: the channel turned over, its grooves up
 else if (PART == "pod") pod_assembled();
@@ -750,16 +758,16 @@ else if (PART == "check_pivot") intersection() { translate([0, 0, 0.05]) rocker_
 else if (PART == "check_rest") intersection() { switches(0); keypad(); }                    // empty: the switches aren't held down
 else if (PART == "check_shell") intersection() { pod_cradle(); shell_cut(-cr_t - vhb_t); }   // empty: the tape's room
 else if (PART == "check_dock") intersection() { pod_body(); pod_cradle(); }                 // touch only: on its cradle
-else if (PART == "check_mate") intersection() { male_block(W, pc_x); female_block(W, pc_x); }   // touch only: the faces meet
-else if (PART == "check_conn") intersection() { male_block(W, pc_x); union() { pod_body(); insides(); usb_plug(); } }   // empty
-else if (PART == "check_female") intersection() { female_block(W, pc_x); pod_cradle(); }   // empty
+else if (PART == "check_mate") intersection() { male_block(W, pc_l); female_block(W, pc_l); }   // touch only: the faces meet
+else if (PART == "check_conn") intersection() { union() { male_block(W, pc_l); hd_pins(W, pc_l); } union() { pod_body(); insides(); usb_plug(); } }   // empty (the pins in the socket strip's place)
+else if (PART == "check_female") intersection() { union() { female_block(W, pc_l); hd_pins(W, pc_l); } pod_cradle(); }   // empty
 else if (PART == "check_hold") intersection() { translate([0, 0, 0.5]) pod_body(); pod_cradle(); }   // must collide: the dovetails hold it on
 else if (PART == "check_latch") intersection() { translate([0, 0.5, 0]) pod_body(); pod_cradle(); }   // must collide: the tooth stops it sliding up
-else if (PART == "check_drop") intersection() { translate([0, slide, 0]) union() { pod_body(); usb_plug(); } pod_cradle(true); }   // touch only: it drops in
+else if (PART == "check_drop") intersection() { translate([0, slide, 0]) union() { pod_body(); usb_plug(); male_block(W, pc_l); } union() { pod_cradle(true); hd_pins(W, pc_l); } }   // empty: it drops in clear of the pins
 else if (PART == "check_slide") intersection() { translate([0, slide/2, 0]) union() { pod_body(); usb_plug(); } pod_cradle(true); }   // touch only: it slides home
 else if (PART == "check_plug_dock") intersection() { usb_plug(); pod_cradle(); }           // empty
 else if (PART == "check_cables") intersection() {                                          // empty: the cables pass the cradle's holes
-  for (i = [0:len(cabs) - 1]) translate([cab_x[i], y_mate(W) - mag_f - mag_tail + 0.3, z_cav(W, 0) + cabs[i]/2 + 0.2]) rotate([90, 0, 0]) cylinder(d = cabs[i], h = 4);
+  for (i = [0:len(cabs) - 1]) translate([cab_x[i], y_mate(W) - hd_m - hd_mt + 0.3, z_cav(W, 0) + cabs[i]/2 + 0.2]) rotate([90, 0, 0]) cylinder(d = cabs[i], h = 4);
   pod_cradle();
 }
 else if (PART == "none") { }

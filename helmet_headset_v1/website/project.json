@@ -1,7 +1,7 @@
 {
   "title": "Helmet Headset",
   "tagline": "A cheap Bluetooth neckband taken apart and rebuilt as a helmet headset",
-  "summary": "Music, calls and navigation voice in your helmet for about ₹2,650–4,100 instead of a ₹5,000+ communicator, using a cheap Bluetooth neckband's own parts: its board, battery, both speakers and its mic. Its board and buttons go in a slim pod on the outside of the shell on the left (about 59 × 34 mm and 19 mm proud, with room for most neckbands' parts; a round play/call button and a dedicated volume rocker for gloves, sealed, USB-C at the back); its battery goes in its own slim box on the back of the helmet (41 × 32 mm, 12 mm proud), which takes 6 mm off the side pod (or keep it in the pod). Both come off for cleaning: each clips onto a cradle stuck to the helmet with VHB tape (drop it on, slide it down, it clicks), and magnetic pogo connectors in the cradles carry all the wires, so nothing is unplugged. The earbuds' own 10 mm speakers go in printed pucks in the liner's ear pockets; its mic goes on a bendable boom held on the helmet's fixed part, so a modular helmet's chin bar flips up over it. No holes in the helmet: the pod sits along the shell's lower edge, so its wires go straight in under the edge trim (the back box's lead comes down a short grooved channel). General purpose: the helmet's curve is a setting, and the neckband's parts are too (a bigger neckband makes the pod grow).",
+  "summary": "Music, calls and navigation voice in your helmet for about ₹2,000–3,450 instead of a ₹5,000+ communicator, using a cheap Bluetooth neckband's own parts: its board, battery, both speakers and its mic. Its board and buttons go in a slim pod on the outside of the shell on the left (about 59 × 34 mm and 19 mm proud, with room for most neckbands' parts; a round play/call button and a dedicated volume rocker for gloves, sealed, USB-C at the back); its battery goes in its own slim box on the back of the helmet (41 × 35 mm, 12 mm proud), which takes 6 mm off the side pod (or keep it in the pod). Both come off for cleaning: each clips onto a cradle stuck to the helmet with VHB tape (drop it on, slide it down, it clicks), and plain pin headers in the cradles carry all the wires, so nothing is unplugged. The earbuds' own 10 mm speakers go in printed pucks in the liner's ear pockets; its mic goes on a bendable boom held on the helmet's fixed part, so a modular helmet's chin bar flips up over it. No holes in the helmet: the pod sits along the shell's lower edge, so its wires go straight in under the edge trim (the back box's lead comes down a short grooved channel). General purpose: the helmet's curve is a setting, and the neckband's parts are too (a bigger neckband makes the pod grow).",
   "status": "Designed and modelled (v1, checked in CAD, not printed or built yet). Designed first for a modular (flip-up) helmet. Both units clip onto cradles stuck to the helmet. By default the battery goes in a box on the back of the helmet and the side pod holds the board (up to 50 × 12 mm) and the keys; the battery has room up to 35 × 20 × 6 mm (300 mAh class). Most neckbands fit, not all; enter a bigger neckband's sizes and the parts grow.",
   "order": 5,
   "eyebrow": "Open-source &middot; 3D-printable &middot; parametric",
@@ -15,7 +15,7 @@
     },
     {
       "src": "images/hh_pod.png",
-      "caption": "The pod: about 59 × 34 mm; a round play/call button and the volume rocker in a screwed lid, USB-C at the back, its 2 magnetic connectors in its bottom side"
+      "caption": "The pod: about 59 × 34 mm; a round play/call button and the volume rocker in a screwed lid, USB-C at the back, its socket strip in its bottom side"
     },
     {
       "src": "images/hh_rocker.png",
@@ -23,11 +23,11 @@
     },
     {
       "src": "images/hh_dock.png",
-      "caption": "Taking it off: the pod lifted off its cradle, which stays stuck to the helmet with the connectors' other halves (magnetic pogo, 5 pins each) in its ledge. Drop it on, slide it down 6 mm, it clicks"
+      "caption": "Taking it off: the pod lifted off its cradle, which stays stuck to the helmet with the pin strip in its ledge (plain 2.54 mm pin headers). Drop it on, slide it down 7 mm, it clicks"
     },
     {
       "src": "images/hh_cradle.png",
-      "caption": "The pod's cradle: 2 dovetail grooves with drop-in windows, a springy tooth at the top (press it to slide the pod off), the connectors in the ledge at the bottom, 3 cable holes facing down"
+      "caption": "The pod's cradle: 2 dovetail grooves with drop-in windows, a springy tooth at the top (press it to slide the pod off), the pin strip in the ledge at the bottom, 3 cable holes facing down"
     },
     {
       "src": "images/hh_detached.png",
@@ -43,15 +43,15 @@
     },
     {
       "src": "images/hh_back.png",
-      "caption": "The back of the helmet: the battery's slim box (41 × 32 mm, 12 mm proud) on its cradle, its lead down a short grooved channel to the lower edge; the side pod low on the left"
+      "caption": "The back of the helmet: the battery's slim box (41 × 35 mm, 12 mm proud) on its cradle, its lead down a short grooved channel to the lower edge; the side pod low on the left"
     },
     {
       "src": "images/hh_backbox.png",
-      "caption": "The back box lifted off its cradle: the TPU cover (snaps on, no screws), the battery in the base, the cradle with its connector; the lead's channel pulled away"
+      "caption": "The back box lifted off its cradle: the TPU cover (snaps on, no screws), the battery in the base, the cradle with its pin strip; the lead's channel pulled away"
     },
     {
       "src": "images/hh_exploded.png",
-      "caption": "Opened up: the lid, the TPU keypad (also the gasket), the switch board, the neckband's board and the 2 connectors in the bottom wall"
+      "caption": "Opened up: the lid, the TPU keypad (also the gasket), the switch board, the neckband's board and the socket strip in the bottom wall"
     },
     {
       "src": "images/hh_inside.png",
@@ -116,7 +116,7 @@
   "parts": {
     "pod_body": {
       "name": "Pod body",
-      "what": "Holds the neckband's board (and its battery with batt_at = \"pod\") and the switch board. Its underside sits on the pod's cradle, with 2 short dovetail tongues under it; the 2 magnetic connectors (spring-pin halves) glued in its bottom wall; the USB-C hole at its back end; 4 pillars for M2 heat-set inserts",
+      "what": "Holds the neckband's board (and its battery with batt_at = \"pod\") and the switch board. Its underside sits on the pod's cradle, with 2 short dovetail tongues under it; the female socket strip (2.54 mm pin header) glued in its bottom wall; the USB-C hole at its back end; 4 pillars for M2 heat-set inserts",
       "qty": "1",
       "material": "PETG or ASA, a light colour if you can. Open side down"
     },
@@ -169,7 +169,7 @@
     },
     "bb_base": {
       "name": "Back box: base",
-      "what": "Holds the neckband's battery on the back of the helmet (batt_at = \"back\"): it sits on its cradle (2 dovetail tongues under it); its connector (the flat half: no live pins when it's off) in its bottom wall; a groove round its walls for the cover's bead",
+      "what": "Holds the neckband's battery on the back of the helmet (batt_at = \"back\"): it sits on its cradle (2 dovetail tongues under it); its socket strip (no pins: nothing live when it's off) in its bottom wall; a groove round its walls for the cover's bead",
       "qty": "1",
       "material": "PETG / ASA (light colour). Rim down"
     },
@@ -187,13 +187,13 @@
     },
     "pod_cradle": {
       "name": "Pod cradle",
-      "what": "Stays stuck to the shell with VHB tape (its underside curved to it): the pod drops on, slides down 6 mm under the grooves' lips and a springy tooth clicks up behind it. The connectors' flat halves in its ledge (pocket open on top, potted), the cables out of the ledge facing down",
+      "what": "Stays stuck to the shell with VHB tape (its underside curved to it): the pod drops on, slides down 7 mm under the grooves' lips and a springy tooth clicks up behind it. The male pin strip in its ledge, pins up (pocket open on top, potted), the cables out of the ledge facing down",
       "qty": "1",
       "material": "PETG / ASA. Top up, supports under it"
     },
     "bb_cradle": {
       "name": "Back box: cradle",
-      "what": "The back box's cradle (batt_at = \"back\"), stuck to the back of the shell: the same clip-on as the pod's; its connector (the spring-pin half) in its ledge, the battery's lead out of the bottom into the channel",
+      "what": "The back box's cradle (batt_at = \"back\"), stuck to the back of the shell: the same clip-on as the pod's; its pin strip in its ledge, the battery's lead out of the bottom into the channel",
       "qty": "1",
       "material": "PETG / ASA. Top up, supports under it"
     }
@@ -340,48 +340,33 @@
         ]
       },
       {
-        "label": "The magnetic connectors (measure yours)",
+        "label": "The pin headers (measure yours)",
         "params": [
           {
-            "name": "mag_l",
-            "label": "Connector face: length",
+            "name": "hd_f",
+            "label": "Socket strip: body height",
             "unit": "mm",
             "step": 0.5,
-            "min": 14,
-            "max": 22,
-            "help": "Along its row of 5 pins, magnets included."
+            "min": 5,
+            "max": 11,
+            "help": "The female strip, from its face to where its tails start (8.5 is standard)."
           },
           {
-            "name": "mag_h",
-            "label": "Connector face: height",
+            "name": "hd_m",
+            "label": "Pin strip: plastic",
             "unit": "mm",
-            "step": 0.5,
-            "min": 3.5,
-            "max": 6.5
+            "step": 0.1,
+            "min": 1.5,
+            "max": 3.5
           },
           {
-            "name": "mag_m",
-            "label": "Spring-pin half: depth behind its face",
+            "name": "hd_pin",
+            "label": "Pin strip: pins above the plastic",
             "unit": "mm",
             "step": 0.5,
-            "min": 3,
-            "max": 9
-          },
-          {
-            "name": "mag_f",
-            "label": "Flat half: depth behind its face",
-            "unit": "mm",
-            "step": 0.5,
-            "min": 2.5,
-            "max": 8
-          },
-          {
-            "name": "mag_tail",
-            "label": "Solder tails behind each",
-            "unit": "mm",
-            "step": 0.5,
-            "min": 1,
-            "max": 5
+            "min": 4,
+            "max": 8,
+            "help": "How far they go into the sockets; the unit drops in this far plus 1 mm above its place."
           }
         ]
       },

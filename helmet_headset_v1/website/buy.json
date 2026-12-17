@@ -1,6 +1,6 @@
 {
   "title": "What to buy",
-  "sub": "The neckband gives all the electronics and all the sound parts (board, battery, both speakers, mic). Besides it: 3 small magnetic connectors (so the pod and the back box clip off their cradles) and small hardware bits; the bigger speakers, a battery and a mic capsule are optional fallbacks. Exact items in COMPONENTS.md.",
+  "sub": "The neckband gives all the electronics and all the sound parts (board, battery, both speakers, mic). Besides it: small hardware bits, among them 2 pin header strips (so the pod and the back box clip off their cradles); the bigger speakers, a battery and a mic capsule are optional fallbacks. Exact items in COMPONENTS.md.",
   "groups": [
     {
       "label": "The neckband: everything electronic and everything you hear",
@@ -21,23 +21,18 @@
       "label": "Small bits for the pod and the cradles",
       "items": [
         {
-          "name": "5-pin magnetic pogo connector, 2.54 mm pitch (male + female pair)",
-          "for": "The contacts in the cradles, so the pod and the back box clip off for cleaning: 2 for the pod (speakers; mic and battery), 1 for the back box (battery). Measure yours and enter its size (mag_l, mag_h, mag_m, mag_f)",
-          "qty": 3,
-          "price": "₹239 each at Probots (checked 2026-11-27; size not published)",
-          "buy": [
-            {
-              "store": "Probots",
-              "url": "https://probots.co.in/5p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html",
-              "price": "₹239"
-            }
-          ],
-          "search": "5 pin magnetic pogo connector 2.54mm",
-          "stores": "components"
+          "name": "2.54 mm pin headers, single row, straight: a female socket strip (8.5 mm) and a male pin strip (11.5 mm), 40 pins each",
+          "for": "The contacts, so the pod and the back box clip off their cradles for cleaning: cut a 10-pin pair for the pod (6 with the battery in the pod) and a 4-pin pair for the back box. The sockets go in the units, the pins in the cradles. Gold-plated ones last longer",
+          "qty": "1 + 1",
+          "price": "₹20–60 (est.)",
+          "fits": true,
+          "search": "2.54mm female header strip 40 pin",
+          "stores": "components",
+          "local": "Lamington Road"
         },
         {
           "name": "5-minute epoxy (or more neutral-cure silicone)",
-          "for": "Gluing the connectors in, and potting the cradles' connector pockets over the solder tails",
+          "for": "Gluing the pin strips in, and potting the cradles' pockets over the solder tails",
           "qty": 1,
           "price": "₹80–200 (est.)",
           "search": "5 minute epoxy",
@@ -238,8 +233,8 @@
   "totals": [
     [
       "Everything, with printing",
-      "about ₹2,650–4,100 (est.), most of it the neckband and the 3 connectors (₹717)"
+      "about ₹2,000–3,450 (est.), most of it the neckband"
     ]
   ],
-  "note": "All prices here are estimates (not checked on listings), except the magnetic connectors (Probots, checked 2026-11-27)."
+  "note": "All prices here are estimates (not checked on listings)."
 }

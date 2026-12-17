@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27",
+ "generated": "2026-12-17",
  "note": "Made by site/param_deps.py: which customizer settings change each part. Regenerate after CAD changes.",
  "defaults": {
   "batt_at": "back",
@@ -16,11 +16,9 @@
   "batt_t": 6,
   "spk_d": 10,
   "spk_t": 4,
-  "mag_l": 18,
-  "mag_h": 5,
-  "mag_m": 6,
-  "mag_f": 4.5,
-  "mag_tail": 3.0,
+  "hd_f": 8.5,
+  "hd_m": 2.5,
+  "hd_pin": 6,
   "tact_h": 7,
   "boom_d": 5
  },
@@ -36,10 +34,8 @@
    "batt_l",
    "batt_w",
    "batt_t",
-   "mag_l",
-   "mag_h",
-   "mag_m",
-   "mag_tail"
+   "hd_f",
+   "hd_pin"
   ],
   "pod_lid": [
    "batt_at",
@@ -51,10 +47,8 @@
    "batt_l",
    "batt_w",
    "batt_t",
-   "mag_l",
-   "mag_h",
-   "mag_m",
-   "mag_tail"
+   "hd_f",
+   "hd_pin"
   ],
   "rocker_post": [],
   "keypad": [
@@ -67,10 +61,8 @@
    "batt_l",
    "batt_w",
    "batt_t",
-   "mag_l",
-   "mag_h",
-   "mag_m",
-   "mag_tail",
+   "hd_f",
+   "hd_pin",
    "tact_h"
   ],
   "usb_plug": [
@@ -81,9 +73,7 @@
    "nb_under",
    "nb_over",
    "batt_l",
-   "batt_t",
-   "mag_l",
-   "mag_h"
+   "batt_t"
   ],
   "speaker_puck": [
    "spk_d",
@@ -99,27 +89,23 @@
    "batt_l",
    "batt_w",
    "batt_t",
-   "mag_l",
-   "mag_h",
-   "mag_f",
-   "mag_tail"
+   "hd_f",
+   "hd_pin"
   ],
   "bb_cover": [
    "batt_l",
    "batt_w",
    "batt_t",
-   "mag_h",
-   "mag_f",
-   "mag_tail"
+   "hd_f",
+   "hd_pin"
   ],
   "bb_channel": [
    "run_b",
    "batt_l",
    "batt_w",
-   "mag_l",
-   "mag_m",
-   "mag_f",
-   "mag_tail"
+   "hd_f",
+   "hd_m",
+   "hd_pin"
   ],
   "pod_cradle": [
    "batt_at",
@@ -129,20 +115,16 @@
    "nb_w",
    "batt_l",
    "batt_w",
-   "mag_l",
-   "mag_h",
-   "mag_m",
-   "mag_f",
-   "mag_tail"
+   "hd_f",
+   "hd_m",
+   "hd_pin"
   ],
   "bb_cradle": [
    "batt_l",
    "batt_w",
-   "mag_l",
-   "mag_h",
-   "mag_m",
-   "mag_f",
-   "mag_tail"
+   "hd_f",
+   "hd_m",
+   "hd_pin"
   ]
  }
 }

@@ -1,6 +1,6 @@
 # Components: what the headset is built (and modelled) around
 
-**The neckband gives all the electronics and sound parts: its board, battery, both speakers and its mic.** Besides it you only buy 3 small magnetic connectors (so the pod and the back box clip off their cradles for cleaning) and small hardware bits. The printed parts are modelled around the items marked "Model fits this". By default the pod has room for a board up to 50 × 12 mm and a battery up to 35 × 20 × 6 mm (300 mAh class) or a long thin one up to 12 × 50 mm, stacked: that fits most cheap neckbands, not all (no maker publishes the insides, so these are estimates). If yours is bigger, open it, measure its board and battery and set them in `helmet_headset.scad` (the MEASURE lines): the pod grows. Always measure the speakers.
+**The neckband gives all the electronics and sound parts: its board, battery, both speakers and its mic.** Besides it you only buy small hardware bits, among them 2 pin header strips (so the pod and the back box clip off their cradles for cleaning). The printed parts are modelled around the items marked "Model fits this". By default the pod has room for a board up to 50 × 12 mm and a battery up to 35 × 20 × 6 mm (300 mAh class) or a long thin one up to 12 × 50 mm, stacked: that fits most cheap neckbands, not all (no maker publishes the insides, so these are estimates). If yours is bigger, open it, measure its board and battery and set them in `helmet_headset.scad` (the MEASURE lines): the pod grows. Always measure the speakers.
 
 **Prices:** estimates (not checked on a listing), marked (est.). Where to buy each item, with search links at the Indian stores: the project's page on the website ("What to buy").
 
@@ -14,8 +14,8 @@
 
 | Part | Exact item | Model fits this? | Price |
 |---|---|---|---|
-| **Connectors** | **3 × 5-pin magnetic pogo connector, 2.54 mm pitch** (a male + female pair each; spring pins, magnets that mate one way only; 5 V 1 A per pin): 2 for the pod, 1 for the back box (2 with the battery in the pod). [Probots](https://probots.co.in/5p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html) ₹239 each (checked 2026-11-27); the same item is common at other Indian stores | **Yes, once measured**: the size isn't published (`mag_l` 18, `mag_h` 5, `mag_m` 6, `mag_f` 4.5, `mag_tail` 3: MEASURE) | ₹717 |
-| **Epoxy** | 5-minute epoxy (or neutral-cure silicone): glues the connectors in, pots the cradles' pockets over the solder tails | No | ₹80–200 (est.) |
+| **Connectors** | **2.54 mm pin headers, single row, straight**: one **female socket strip** (8.5 mm tall, the standard one) and one **male pin strip** (2.5 mm plastic, 6 mm pins above it, 3 mm below: the standard 11.5 mm one), 40 pins each, cut to a 10-pin and a 4-pin pair. Gold-plated ones last longer. (The magnetic pogo connectors used first were dropped: owner, 2026-11-27, "cant we do it without pogo pins and all ??") | **Yes** (`hd_f` 8.5, `hd_m` 2.5, `hd_pin` 6: MEASURE yours) | ₹20–60 (est.) |
+| **Epoxy** | 5-minute epoxy (or neutral-cure silicone): glues the strips in, pots the cradles' pockets over the solder tails | No | ₹80–200 (est.) |
 | **Switches** | **3 tactile switches, 6 × 6 × 7 mm** (through-hole, round actuator; the height matters), wired across the neckband's own buttons: one under the play/call button, two under the volume rocker | **Yes** | ₹10–30 (est.) |
 | **Switch board** | perfboard, a piece about 27 × 30 mm | **Yes** | (from a ₹50–100 sheet) |
 | **Foam** | thin double-sided foam tape and a scrap of soft foam: pack the board and the battery so they don't rattle, and shim the board so its USB-C lines up with the hole | No | ₹50–150 (est.) |
@@ -39,8 +39,8 @@
 
 ## Printing
 
-About 46 g of PETG or ASA and 7 g of TPU with the back box and the 2 cradles (the keypad, the USB plug, the back box's cover and its channel are TPU; the rocker's pivot post is a tiny PETG part): about ₹270–550 (est.) from a print service.
+About 45 g of PETG or ASA and 7 g of TPU with the back box and the 2 cradles (the keypad, the USB plug, the back box's cover and its channel are TPU; the rocker's pivot post is a tiny PETG part): about ₹270–550 (est.) from a print service.
 
 ## Total
 
-About **₹2,650–4,100** (est.) with printing, the back box and the cradles, most of it the neckband and the 3 connectors (₹717).
+About **₹2,000–3,450** (est.) with printing, the back box and the cradles, most of it the neckband.
