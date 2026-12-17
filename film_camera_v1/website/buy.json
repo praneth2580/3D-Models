@@ -1,6 +1,6 @@
 {
   "title": "What to buy",
-  "sub": "Everything besides the printed parts: the lens, springs, screws, a nut, a rod, light seals and paint, and film. No electronics.",
+  "sub": "Everything besides the printed parts: the lens, 2 springs, screws, a nut, a rod, light seals and paint, and film. No electronics.",
   "groups": [
     {
       "label": "Lens",
@@ -20,18 +20,18 @@
       "label": "Springs and hardware",
       "items": [
         {
-          "name": "Small spring assortment (extension and compression)",
-          "for": "Blades: 2 extension springs about 4 mm OD, 18–22 mm free, stretched to 51 mm. Cocking slider: 1 extension about 3 mm OD, about 20 mm free. Levers: 2 compression about 4 mm OD, about 7 mm. Stop pawl: 1 compression about 2 mm OD, about 9 mm",
+          "name": "Small extension spring assortment",
+          "for": "The 2 blade springs only: about 4 mm OD, 18–22 mm free, stretched to 51 mm. (The other springs are printed into their parts.)",
           "qty": "1 box",
-          "price": "₹300–600 (est.)",
-          "search": "small spring assortment extension compression",
+          "price": "₹200–450 (est.)",
+          "search": "small extension spring assortment",
           "stores": "hardware",
           "local": "Lamington Road"
         },
         {
-          "name": "M2 screws, 6–14 mm (self-tapping into plastic)",
-          "for": "Pivots (M2 × 14 and M2 × 10), 3 gate clamps, 2 spring anchors, 8 cover and bottom screws, the wind knob",
-          "qty": "about 20",
+          "name": "M2 screws, 6–20 mm (self-tapping into plastic)",
+          "for": "Pivots (M2 × 14, M2 × 10, and M2 × 20 from the front for the cocking lever), 3 gate clamps, 2 spring anchors, 8 cover and bottom screws, the wind knob",
+          "qty": "about 21",
           "price": "₹200–400 (est.)",
           "search": "M2 screw assortment self tapping",
           "stores": "hardware",
@@ -72,7 +72,7 @@
       "items": [
         {
           "name": "Black self-adhesive felt sheet",
-          "for": "Under the cover's slots (slit for the stems), round the release's stem, in the door's groove",
+          "for": "Under the cover's speed slot (slit for the stem), round the release's stem, in the door's groove",
           "qty": "1 sheet",
           "price": "₹100–250 (est.)",
           "search": "black self adhesive felt sheet",

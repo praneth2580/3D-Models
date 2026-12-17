@@ -90,3 +90,59 @@ Derived: blade stroke 22.5. Dog x [12.40, 15.45, 29.02, 32.9]; trip travel [1.0,
 - the springs' real forces;
 - the shutter's speeds (calibrate);
 - the canister's real sizes (MEASURE).
+
+## Update 2 (2026-12-17): smaller, winding cocks it, printed springs
+
+Owner: "could you make it smaller and there are too many springs could you reduce that too??", then chose **"Winding cocks it"**.
+
+**What changed:**
+- **Cocking by the wind.** The cocking slider, its knob, its slot and its return spring are gone.
+  - A 24-tooth gear (module 0.5; 0.6 hit the door's light trap) under the sprocket drives a 12-tooth crank gear: the crank makes one turn per frame.
+  - The crank's pin (r 2.8) runs in the **slider**'s yoke: a scotch yoke, 5.6 mm stroke. The slider's pin runs in a radial slot in the upright **cocking lever** (M2 × 20 pivot from the front). The lever's arms (31.9 / 7.3 mm) multiply that to the 22.9 mm blade 1 must go back; its beak-shaped nose pushes blade 1's lug.
+  - At the wind's stop the crank is at a dead centre, so play in the stop pawl doesn't move the lever. The crank brings the lever back, so it needs no spring.
+  - The drive goes in from below through a well in front of the shutter. The bottom plate's block closes the well, holds the crank's stub and carries a rail under the slider.
+- **Printed springs.** The trip lever, the seesaw and the stop pawl each have a 0.7 mm printed leaf with a bump (`leaf_y`). Preload 0.8 mm (seesaw 0.6), strain ≤ 1 % (assert). The 3 small coil springs and their pockets in the cover are gone. **Only the 2 blade springs remain.**
+- **Smaller:** 145.6 × 67 × 32.5 mm (was 151.8 × 68).
+  - The blade's overlap went to 1.3 and its run margin to 1.5, so the stroke `S` is 21.4.
+  - Other changes: take-up `tu_r` 12.0, wall 1.8, a lower deck (`y_dk` 31), the canister moved in.
+  - The blade's notch is now placed from its end (`n_end`): with the narrower blade the notch cut into the head's chamfer and split the blade into 2 bodies.
+- **Trip lever fix (an old latent bug).** At B the lever rose 7.2°, and the bar's far end went about 9 mm up into the top cover.
+  - The dog's dip now varies with the speed (`dip_at`).
+  - The bar under the carriage is sloped (`bar_k`), and the carriage's bore is sheared to match, so the carriage stays level.
+  - The lever now turns at most about 2.6°.
+  - The B pad sits below the bar's level, and the plunger's front block lands on it. The plunger's wedge joins its body through a thin web, so the plunger is one body.
+  - `pl_stroke` is now 2.2.
+
+**Checks (all as expected):**
+
+| Check | Result |
+|---|---|
+| chk_light_cocked, _ot, _cocking, _end, _bounce | EMPTY: the frame is covered |
+| chk_light_open | zero-volume: the frame fully open |
+| chk_hold1, chk_hold2 | MUST COLLIDE |
+| chk_rest, chk_release, chk_trip_after, chk_dog_cocked, chk_dog_end, chk_run | EMPTY |
+| chk_trip_before (4 speeds) | MUST COLLIDE (4 bodies) |
+| chk_dog_ride | TOUCH |
+| chk_B_stop | TOUCH; chk_B_clear EMPTY |
+| chk_press, chk_body_press | TOUCH / EMPTY |
+| chk_release_stop, chk_detent | MUST COLLIDE |
+| chk_pawl_free, chk_pawl_stop, chk_pawl_guide | EMPTY |
+| chk_pawl_hold, chk_pawl_ramp | MUST COLLIDE |
+| chk_cock (crank at 150 … 0 deg vs the shutter, gate plate, divider) | EMPTY |
+| chk_cock_push (blade 1 0.05 into the nose, 5 crank angles) | MUST COLLIDE (5 bodies): the nose is on the lug all the way |
+| chk_cock_b2 | TOUCH: blade 1's finger pushes blade 2 |
+| chk_drive, chk_drive_lever, chk_drive_plate, chk_gears | EMPTY |
+| chk_cock_rest (the drive at rest vs the running blades and the bay's parts, 4 speeds × 5 positions) | EMPTY |
+| chk_gears_turn (sprocket 4° past the crank's position) | MUST COLLIDE: the gears mesh |
+| chk_leaf_trip, chk_leaf_seesaw, chk_leaf_pawl | MUST COLLIDE: each leaf's bump is preloaded on its seat |
+| chk_leaves (the leaves vs everything else, at rest and cocking) | EMPTY |
+| chk_carriage_bar, chk_channels, chk_cover_mech, chk_cover_knobs, chk_rewind | EMPTY |
+| chk_body_cocked, _end, _cock, _parts | EMPTY |
+| chk_body_cassette, chk_cover_body, chk_door, chk_bottom, chk_plate_body | TOUCH |
+
+**Mesh check:** all 24 printed parts are watertight single bodies with no bad edges. The crank, slider and cock lever are new; cock_slider and cock_knob are gone. `camera_assembled` (view only) has 17 bodies.
+
+**Not modelled or checked yet:**
+- the printed leaves' real force (if one is weak, raise `lf_t`);
+- the gears' strength at module 0.5 (resin, or a 0.25 mm nozzle);
+- the cocking torque at the wind knob (highest at the start of each frame).
