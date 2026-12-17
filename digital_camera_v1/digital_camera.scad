@@ -11,16 +11,15 @@
   open the camera's page on your phone (live view, shoot, download). A generic, original design.
 
   How it is laid out (plain words), seen from behind:
-    - left: the 2000 mAh LiPo (103450) standing on its long edge, and behind it the small charge/boost board
-      (IP5306, USB-C through the left end);
-    - right: the Pi Zero 2 W, screwed to the back cover with its parts facing forward; its microSD card comes out
-      through the right end;
-    - in front of the Pi's left part: the camera module, screwed to the inside of the front wall; its lens looks
-      out through a short lens barrel;
+    - left end: the small charge/boost board (IP5306, USB-C through the left end) against the back cover, and in
+      front of it the camera module, screwed to the inside of the front wall; its lens looks out through a short
+      lens barrel;
+    - the rest: the Pi Zero 2 W, screwed to the back cover with its parts facing forward (its microSD card comes out
+      through the right end), and in front of it the 2000 mAh LiPo (103450) standing on its long edge;
     - under the top: a strip of perfboard with the power button, a status LED, five EV LEDs, the EV dial (a rotary
       encoder) and the shutter button.
   The camera module's cable runs from its top edge over the module, down behind it, takes one flat 45-degree fold
-  and runs left to the Pi's camera socket. (A flat cable can only bend across its width; the Pi's socket and the
+  and runs right, past the charge board's front, then steps back (a gentle S) into the Pi's camera socket. (A flat cable can only bend across its width; the Pi's socket and the
   module's socket are at right angles, so one fold is needed. It's the usual way: fold once, firmly, and leave it.)
 
   Frame: x to the right as you hold the camera (seen from behind), y forward (toward the subject), z up. Right-handed,
@@ -86,12 +85,12 @@ nut_af = 11.11; nut_t = 5.56;   // 1/4"-20 hex nut
 // ------------------------- BODY -------------------------
 wall = 2.0;             // body walls
 back_t = 2.0;           // back cover
-D_in = 16;              // inside depth (back cover to the front wall)
-D = back_t + D_in + wall;   // 20
-y_fi = back_t + D_in;   // front wall's inside face (18)
+D_in = 17.2;            // inside depth (back cover to the front wall): the Pi, then the battery in front of it
+D = back_t + D_in + wall;   // 21.2
+y_fi = back_t + D_in;   // front wall's inside face (19.2)
 z_fl = wall;            // floor's top
-z_ti = 44.0;            // top wall's underside
-H = z_ti + wall;        // 46
+z_ti = 45.0;            // top wall's underside (the battery stands under the top deck)
+H = z_ti + wall;        // 47
 r_body = 5;             // rounded ends (seen from behind)
 
 // Pi: posts on the back cover hold it 2.6 off the cover (the microSD socket hangs under it)
@@ -99,20 +98,27 @@ post_h = 2.6;
 y_pb = back_t + post_h;          // board back
 y_pf = y_pb + pi_t;              // board front (component side)
 z_p0 = z_fl + 1.0;               // its USB edge 1 mm above the floor
-// Battery
-y_bt0 = back_t + 5.9;            // battery's back face (the charge board and its USB-C are behind it)
-z_bt0 = 8.5;                     // on a shelf (the tripod nut is under it)
-x_bt0 = wall + 0.5;
-x_bt1 = x_bt0 + batt[0];
-// Pi along x: left of the Pi leaves room for the cable's turn
-x_p0 = x_bt1 + 3.5;
+// Battery: in front of the Pi, standing on its long edge on the floor (stuck to the front wall's inside with thin tape)
+y_bt0 = y_pf + pi_top + 0.4;     // battery's back face: just in front of the Pi's parts
+z_bt0 = z_fl + 0.3;
+// Along x, seen from behind: the charge board at the left end (the camera module in front of it), the cable's S-bend,
+// then the Pi (the battery in front of it). (Before 2026-12-17 the battery stood beside the Pi: 125.3 mm long.)
+rib_w = 16; rib_t = 0.3;         // the camera cable
+x_ip0 = wall + 0.2;              // charge board's left edge (its USB-C through the left end)
+x_s0 = x_ip0 + ip[0] + 0.2;      // the cable's S-bend into the Pi's socket, from here ...
+x_s1 = x_s0 + 3.6;               // ... to here
+x_p0 = x_s1 + 1.0;
 W = x_p0 + pi_l + 0.3 + wall;
+// Tripod nut: in the floor under the lens; its pocket's top
+z_nb = z_fl + 0.4 + nut_t + 0.4;
 // Camera module: its board's front 3 mm behind the front wall (on 4 bosses); socket at the TOP edge
 boss_h = 3.0;
 y_mf = y_fi - boss_h;            // module board's front face
 function y_mb(s) = y_mf - cm_t(s);
-x_l = x_bt1 + 0.5 + cm_h / 2;    // lens centre: as far left as the battery allows (the module is clear of it)
-z_mtop = 29.5;                   // module's top edge (the cable's socket): the cable turns over it below the top deck
+x_l = x_s0 - rib_w / 2;          // lens centre: as far right as the cable allows (it comes down behind the module, left of the S-bend)
+z_mtop = z_nb + 0.5 + cm_w;      // module's top edge (the cable's socket): the module sits just above the tripod nut
+x_bt0 = x_l + cm_h / 2 + 1.8;    // battery, right of the module (a rib between)
+x_bt1 = x_bt0 + batt[0];
 z_l = z_mtop - cm_lens;          // lens centre height
 z_mbot = z_mtop - cm_w;
 function lens_y(s) = y_mb(s) + cm_top(s);
@@ -144,22 +150,22 @@ flange = 1.0;                    // the caps' flange outside the hole
 fl_t = 0.8;
 pb_boss_x = x_stat + 4.5;
 
-// Charge board: upright behind the battery, its parts facing the back cover, USB-C out of the left end
-x_ip0 = wall + 0.2;
+// Charge board: upright at the left end behind the camera module, its parts facing the back cover, USB-C out of the
+// left end
 z_ip0 = 9.0;
 y_ipb = back_t + ip_usb[1];      // board's back face (USB-C touches the cover)
 y_ipf = y_ipb + ip[2];
 z_usb = z_ip0 + ip[1] / 2;
 y_usb = back_t + ip_usb[1] / 2;
-// Tripod nut: under the battery
-x_nut = 41;
+// Tripod nut: under the lens
+x_nut = x_l;
 // Cover screws (into corner bosses) and the right end's hooks
-scr = [[wall + 3, z_fl + 3], [wall + 3, z_ti - 3], [x_bt1 + 1.5, z_ti - 4]];
-boss_d = 5.0; boss_y1 = y_bt0 - 0.4;
+scr = [[wall + 3, z_fl + 3], [wall + 3, z_ti - 3], [x_p0 - 3.0, z_ti - 4]];   // the third above the cable's S-bend, clear of the power button's flange
+boss_d = 5.0; boss_y1 = y_bt0 + 1.0;
 hook_z = [[5, 11], [27, 35]];
 hook_l = 1.1; hook_slot = [0.9, 3.0];
-// Cold shoe (over the battery): standard slot 18.6 wide, 2 high
-x_shoe = 28;
+// Cold shoe (over the lens): standard slot 18.6 wide, 2 high
+x_shoe = x_l - 1;
 shoe = [24, 18.5, 4.2];          // block: width, depth, height
 shoe_slot = [18.7, 2.1];
 shoe_throat = 12.6;
@@ -174,7 +180,7 @@ z_fb = H + shoe[2] + 4.3;        // frame's inner bottom edge
 function z_eye(s) = z_fb + f_frame(s)[1] / 2;
 
 // Grip and thumb rest; the line round the body and the front panel
-z_line = 37.5;
+z_line = H - 9.5;
 panel_x = [4.5, W - 27];
 grip_x = [W - 25, W - 1.5];
 grip_t = 5.5;
@@ -182,15 +188,18 @@ thumb_x = [W - 21, W - 4];
 
 // ------------------------- CHECKS ON THE NUMBERS -------------------------
 assert(cm_hx[1] - cm_w + cm_lens > -0.2, "lens and holes from the drawing");
-assert(x_l - cm_h / 2 >= x_bt1 + 0.4, "camera module clear of the battery");
-assert(y_mb("cm3") - cm_back >= y_pf + pi_top + 2.5, "room for the cable between the Pi and the module");
-assert(z_mtop + 4.2 <= z_pbb - 1.5, "the cable turns over the module below the perfboard's pins");
+assert(x_bt0 - 1.4 >= x_l + cm_h / 2 + 0.1, "camera module clear of the battery's rib");
+assert(x_l - cm_h / 2 >= wall + 0.5, "camera module inside the left end");
+assert(x_bt1 + 1.4 <= W - wall - 0.5, "battery and its stop inside the right end");
+assert(y_mb("cm3") - cm_back >= y_r2 + 2.0, "room for the cable between the charge board and the module");
+assert(z_mtop + 1.5 + (y_r1 - y_r2) / 2 + 0.5 <= z_ti, "the cable turns over the module under the top");
+assert(x_l + rib_w / 2 <= x_s0 && pb_x[0] >= x_s1, "the cable's turn is clear of the S-bend; the perfboard starts past it");
 assert(z_p0 + pi_w <= z_pbb - 1.5, "Pi under the perfboard's pins");
-assert(z_bt0 + batt[1] <= z_ti - 0.5, "battery under the top");
-assert(y_bt0 + batt[2] <= y_fi - 0.1, "battery in front of the charge board");
-assert(y_ipf <= y_bt0 - 0.3, "charge board behind the battery");
+assert(z_bt0 + batt[1] <= z_pbb - 0.4, "battery under the perfboard");
+assert(y_bt0 + batt[2] <= y_fi - 0.1, "battery in front of the Pi, behind the front wall");
+assert(z_ip0 >= z_nb + 0.4, "charge board above the tripod nut");
 assert(z_ip0 + ip[1] <= scr[1][1] - boss_d / 2 - 0.3 && z_ip0 >= scr[0][1] + boss_d / 2 + 0.3, "charge board between the cover screws");
-assert(z_mbot >= z_fl + 1, "module above the floor");
+assert(z_mbot >= z_nb + 0.4, "module above the tripod nut");
 assert(x_enc + knob_d / 2 + 0.8 <= x_sh - sh_d / 2 - 2.0, "dial clear of the shutter button's collar");
 assert(x_ev(ev_n - 1) + led_d / 2 + 0.8 <= x_enc - enc_body[0] / 2, "EV LEDs clear of the encoder");
 assert(enc_body[1] <= D_in - 0.6, "encoder fits the depth");
@@ -198,7 +207,7 @@ assert(x_sh + tact[0] / 2 <= pb_x[1], "shutter switch on the perfboard");
 assert(z_pbt + tact[2] <= z_ti - 0.3, "switches below the top wall");
 assert(win_r < bar_r - 1.5, "lens window inside the barrel");
 assert(bore_r > cm_blk("cm3") / sqrt(2) + 0.3, "barrel bore takes the CM3 block");
-assert((W - 2 * wall - 0.3) * (1 - cos(10)) >= hook_l + 0.4, "the cover tilts in past its hooks");
+assert((W - 2 * wall - 0.3) * (1 - cos(12)) >= hook_l + 0.4, "the cover tilts in (12 degrees) past its hooks");
 
 // ------------------------- HELPERS -------------------------
 module box(a, b) translate(a) cube(b - a);
@@ -259,10 +268,10 @@ module usb_plug() {   // a USB-C plug pushed home: metal shell into the socket, 
 }
 module tripod_nut() translate([x_nut, y_ctl, z_fl + 0.4]) rotate([0, 0, 30]) cylinder(d = nut_af / cos(30), h = nut_t, $fn = 6);
 
-// the camera cable: over the module's top, down behind it, one flat fold, left to the Pi, round into its socket
-rib_w = 16; rib_t = 0.3;
+// the camera cable: over the module's top, down behind it, one flat fold, right past the charge board, an S-bend back
+// into the Pi's socket
 y_r1 = y_mf + 1.3;               // leaves the socket
-y_r2 = y_pf + pi_top + 1.6;      // behind the module
+y_r2 = y_ipf + 1.6;              // behind the module (in front of the charge board's pins)
 y_r3 = y_pf + 0.9;               // into the Pi's socket
 z_band = [z_p0 + pi_w / 2 - rib_w / 2, z_p0 + pi_w / 2 + rib_w / 2];
 module ribbon() {
@@ -274,13 +283,15 @@ module ribbon() {
         difference() { intersection() { circle(r = r1 + rib_t / 2); translate([-r1 - 1, -r1 - 1]) square([r1 + 1, 2 * r1 + 2]); } circle(r = r1 - rib_t / 2); }
     // down behind the module
     translate([x_l - rib_w / 2, y_r2 - rib_t / 2, z_band[1]]) cube([rib_w, rib_t, z_mtop + 1.5 - z_band[1]]);
-    // the fold, then left (one layer further back)
-    translate([x_p0 - 1.0, y_r2 - 1.5 * rib_t, z_band[0]]) cube([x_l + rib_w / 2 - x_p0 + 1.0, rib_t, rib_w]);
-    // round into the Pi's socket (a half turn about z)
-    r2 = (y_r2 - rib_t - y_r3) / 2;
-    translate([x_p0 - 1.0, (y_r2 - rib_t + y_r3) / 2, z_band[0]]) linear_extrude(rib_w)
-        difference() { intersection() { circle(r = r2 + rib_t / 2); translate([-r2 - 1, -r2 - 1]) square([r2 + 1, 2 * r2 + 2]); } circle(r = r2 - rib_t / 2); }
-    translate([x_p0 - 1.0, y_r3 - rib_t / 2, z_band[0]]) cube([1.0 + csi_d - 0.5, rib_t, rib_w]);
+    // the fold, then right (one layer further back), past the charge board
+    y_run = y_r2 - rib_t;
+    translate([x_l - rib_w / 2, y_run - rib_t / 2, z_band[0]]) cube([x_s0 - (x_l - rib_w / 2), rib_t, rib_w]);
+    // the S-bend back to the socket's level (drawn straight)
+    hull() {
+        translate([x_s0 - eps, y_run - rib_t / 2, z_band[0]]) cube([eps, rib_t, rib_w]);
+        translate([x_s1, y_r3 - rib_t / 2, z_band[0]]) cube([eps, rib_t, rib_w]);
+    }
+    translate([x_s1, y_r3 - rib_t / 2, z_band[0]]) cube([x_p0 + csi_d - 0.5 - x_s1, rib_t, rib_w]);
 }
 
 // top deck: perfboard, encoder, switches, LEDs
@@ -357,11 +368,10 @@ module body() {
             for (dx = [-cm_hs / 2, cm_hs / 2], z = cm_hx) ycyl(x_l + dx, z_mbot + z, y_mf, y_fi + 0.5, 2.2, 32);
             // perfboard's boss
             zcyl(pb_boss_x, y_ctl, z_pbt, z_ti + 0.5, 2.4, 32);
-            // tripod nut boss = the battery's shelf; another rib under the battery's left end
-            box([x_nut - 8, back_t + 0.4, z_fl - 0.5], [x_nut + 8, y_fi + 0.5, z_bt0]);
-            box([wall + 6, y_bt0, z_fl - 0.5], [wall + 9, y_fi + 0.5, z_bt0]);
-            // battery's right-end stop (in front of the cable's turn)
-            box([x_bt1 + 0.2, y_bt0 + 0.5, z_band[1] + 1], [x_bt1 + 1.4, y_mb("cm3") - cm_back - 0.3, z_ti + 0.5]);   // hangs from the top: above the cable, behind the module
+            // tripod nut boss under the lens
+            box([x_nut - 8, back_t + 0.4, z_fl - 0.5], [x_nut + 8, y_fi + 0.5, z_nb]);
+            // battery's end stops: ribs from the front wall, in front of the Pi
+            for (x = [x_bt0 - 1.4, x_bt1 + 0.2]) box([x, y_bt0 + 0.5, z_fl - 0.5], [x + 1.2, y_fi + 0.5, z_bt0 + batt[1] - 4]);
         }
         // lens: the module's block through the front wall, the bore, the window
         translate([x_l - 6.1, y_fi - 0.5, z_l - 6.1]) cube([12.2, D - y_fi + 1, 12.2]);
@@ -400,7 +410,7 @@ module body() {
         // the cover's hooks' slots in the right end
         for (h = hook_z) box([W - wall - 0.5, hook_slot[0], h[0] - 0.3], [W - wall + hook_l + 0.2, hook_slot[1], h[1] + 0.3]);
         // tripod: the nut drops into its pocket from inside, the screw comes up through the floor
-        translate([x_nut, y_ctl, z_fl + 0.4]) rotate([0, 0, 30]) cylinder(d = (nut_af + 0.35) / cos(30), h = z_bt0, $fn = 6);
+        translate([x_nut, y_ctl, z_fl + 0.4]) rotate([0, 0, 30]) cylinder(d = (nut_af + 0.35) / cos(30), h = z_nb + 1, $fn = 6);   // the charge board and the module above keep it in
         zcyl(x_nut, y_ctl, -1, z_fl + 1, 3.4, 32);
     }
 }
@@ -575,7 +585,7 @@ else if (PART == "chk_finder") intersection() { body(); finder(); }             
 else if (PART == "chk_finder_click") intersection() { body(); translate([0, -2, 0]) finder(); }               // MUST COLLIDE: the click holds it in
 else if (PART == "chk_finder_cm3") intersection() { body(); finder("cm3"); }                                    // TOUCH
 else if (PART == "chk_cap") intersection() { body(); lens_cap(); }                                              // MUST COLLIDE (3 bodies): the ribs grip the barrel
-else if (PART == "chk_nut") intersection() { tripod_nut(); union() { body(); battery(); } }                    // EMPTY
+else if (PART == "chk_nut") intersection() { tripod_nut(); union() { body(); battery(); ip_board(); cam_module(); cam_module("cm3"); ribbon(); } }   // EMPTY / TOUCH
 
 echo(str("DIGICAM: body ", W, " x ", H, " x ", D, " (+ lens barrel ", y_bar - D, ", grip ", grip_t, "); lens at x ", x_l, " z ", z_l,
     "; window r ", win_r, "; finder frame ", f_frame(sensor), "; knob height ", knob_h));

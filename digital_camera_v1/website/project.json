@@ -7,7 +7,7 @@
   "eyebrow": "Open-source &middot; 3D-printable &middot; Raspberry Pi",
   "cover": "images/dc_front.png",
   "see_title": "How it fits together",
-  "see_sub": "The battery stands on edge at the left with the charge board behind it, the Pi Zero 2 W lies against the back cover on the right, and the camera module is screwed behind the lens. The camera cable runs over the module, folds once behind it and goes into the Pi. 125.3 × 46 × 20 mm, plus a 7 mm lens barrel.",
+  "see_sub": "The charge board sits at the left end with the camera module in front of it; the Pi Zero 2 W lies against the back cover with the battery standing on edge in front of it. The camera cable runs over the module, folds once behind it and steps into the Pi's socket. 99 × 47 × 21 mm, plus a 7 mm lens barrel.",
   "gallery": [
     {
       "src": "images/dc_front.png",
@@ -19,7 +19,7 @@
     },
     {
       "src": "images/dc_inside.png",
-      "caption": "The back cover off: battery on edge, the charge board's USB-C in the left end, the camera module with its cable folded once behind it, the Pi Zero 2 W, the top deck's perfboard"
+      "caption": "The back cover off: the charge board at the left end (USB-C in the end), the camera cable folded once behind the module and stepping into the Pi's socket, the Pi Zero 2 W with the battery in front of it, the top deck's perfboard"
     },
     {
       "src": "images/dc_exploded.png",
@@ -86,7 +86,7 @@
     },
     "body": {
       "name": "Body",
-      "what": "One piece: walls, front with the lens barrel and grip, the top with the controls' holes and the EV scale, the cold shoe, strap lugs, the tripod nut's pocket, the module's and battery's mounts. Print standing on its bottom",
+      "what": "One piece: walls, front with the lens barrel and grip, the top with the controls' holes and the EV scale, the cold shoe, strap lugs, the tripod nut's pocket, the module's bosses, the battery's end ribs. Print standing on its bottom",
       "qty": 1,
       "material": "PETG (black)",
       "note": "battery, charge board and module sizes are MEASURE"

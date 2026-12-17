@@ -234,19 +234,20 @@ Owner: "make one which is digital, compact and take good quality images too". **
 
 **CAD `digital_camera.scad`** (OpenSCAD 2021.01, asserts, `PART=`):
 - **Frame:** x right as held (seen from behind), y forward, z up. It is right-handed, so there is no mirroring.
-- **Size:** 125.3 × 46 × 20 (+ 7 mm barrel, 5.5 grip).
+- **Size:** 99.3 × 47 × 21.2 (+ 7 mm barrel, 5.5 grip). Update 2 (owner: "make it width less longer") moved the
+  battery from beside the Pi (125.3 long) to in front of it.
 - **Inside:**
-  - Pi Zero 2 W, parts forward, on 4 posts of the `back_cover`;
-  - 103450 LiPo standing on edge, left, on a shelf over the 1/4"-20 nut;
-  - IP5306 USB-C charge/boost board behind it (USB-C in the left end; its level LEDs show through the cover's CHG
-    window);
+  - left end: IP5306 USB-C charge/boost board on the back cover (USB-C in the left end; its level LEDs show
+    through the cover's CHG window), the camera module in front of it, the 1/4"-20 nut in the floor under the lens;
+  - then the Pi Zero 2 W, parts forward, on 4 posts of the `back_cover`, and the 103450 LiPo on edge in front of it
+    (0.4 mm from the Pi's parts: Kapton on its back; end ribs, taped to the front wall);
   - top-deck perfboard: EC11 encoder (EV dial), 2 tactiles (shutter, power), 5 EV LEDs plus a status LED.
-- **The cable:** module mounted socket UP; the cable goes over it, down behind it, one 45° fold, left into the Pi's
-  CSI. `CAM_FLIP=1` in the app turns the picture back. Rejected: a crease near the module (a 51 mm tall body), a
+- **The cable:** module mounted socket UP; the cable goes over it, down behind it, one 45° fold, right in front of
+  the charge board, a 1.5 mm S-bend (`x_s0`..`x_s1`) into the Pi's CSI. About 45 mm: buy a 60 mm cable. `CAM_FLIP=1` in the app turns the picture back. Rejected: a crease near the module (a 51 mm tall body), a
   portrait module (portrait pictures).
 - **Window:** radius from a 37.5° + 2.5° cone (`chk_fov` both sensors).
 - **Cover:** 3 M2 screws plus 2 hooks into the right end's slots (no room for bosses beside the Pi); it goes in
-  tilted 10° (assert).
+  tilted 12° (assert).
 - **Finder:** clicks into the shoe with a springy strip and a notch in the shoe's wall. A bump under the foot can't
   work: the shoe allows 0.15 mm of lift.
 - **Power:** one button through 2 BAT43 diodes to the IP5306's KEY (on) and GPIO3 (gpio-shutdown overlay, off).

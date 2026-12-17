@@ -101,3 +101,41 @@ run on a Pi yet.
 - the battery life (estimated);
 - the IMX219 module's real lens depth (`cm_top("imx219")`, 8.0, MEASURE): the window would need to grow if it sits
   deeper.
+
+## Update 2 (2026-12-17): 26 mm shorter
+
+Owner: "make it width less longer", meaning shorter from end to end. It was 125.3 mm long because the battery
+(52 mm) stood beside the Pi (65 mm).
+
+**What changed:**
+- **New layout, seen from behind:**
+  - **Left end:** the charge board against the back cover, with the camera module in front of it.
+  - **Next:** the cable's S-bend.
+  - **The rest:** the Pi on the back cover, with the battery standing on its long edge on the floor in front of it.
+- **Size:** 125.3 × 46 × 20 → **99.3 × 47 × 21.2 mm**. Same 2000 mAh battery.
+  - The body is 1.2 mm deeper (`D_in` 16 → 17.2), so the battery fits in front of the Pi's parts (`y_bt0` =
+    Pi front + `pi_top` + 0.4).
+  - It is 1 mm taller (`z_ti` 44 → 45), so the battery fits under the perfboard.
+- **Camera cable:** it now runs right, flat in front of the charge board (`y_r2` = charge board front + 1.6), then
+  drops 1.5 mm in a gentle S-bend (`x_s0`..`x_s1`, 3.6 mm) into the Pi's socket. That replaces the half turn.
+  The path needs about 45 mm, so the shopping list now says a 60 mm cable, not 60–150 mm.
+- **Lens:** `x_l` = `x_s0` − 8, as far right as the cable's down-run allows: x 19.4.
+- **Tripod nut:** now under the lens (`x_nut` = `x_l`). Its pocket ends at `z_nb`. The charge board (`z_ip0` 9) and
+  the module (`z_mtop` = `z_nb` + 0.5 + board) keep it in, so the lens centre rises to z 23.3, about the middle of
+  the height.
+- **Cold shoe:** over the lens (`x_shoe` = `x_l` − 1), so the finder sits closer to the lens's axis (less
+  parallax).
+- **Battery:** held by 2 ribs from the front wall at its ends (`x_bt0` = module + 1.8) and thin tape on the front
+  wall. A Kapton layer on its back faces the Pi, 0.4 mm away (README, known issues).
+- **Cover:** the third screw moved above the S-bend (`x_p0` − 3.0; at −1.7 its boss met the power button's
+  flange: `chk_caps` 0.7 mm³). It now tilts 12° to clear its hooks, since a shorter cover needs more tilt.
+- **Front panel:** the line round the body follows the height (`z_line` = H − 9.5).
+
+**Checks:** asserts pass. Every `chk_*` gives the same result as in Update 1, with two changes:
+- `chk_battery` is now EMPTY: the battery stands 0.3 mm over the floor.
+- `chk_nut` is TOUCH, with no faces: the nut tested against the body, battery, charge board, both modules and the
+  cable.
+
+`chk_pi`, `chk_parts`, `chk_fov` and `chk_ribbon` also pass with `sensor="cm3"`.
+
+**Mesh:** all 7 printed parts are watertight single bodies with no bad edges (body 28.8 cm³, cover 9.0 cm³).

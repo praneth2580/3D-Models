@@ -54,22 +54,23 @@ Pi pin 5 (GPIO3) ─────────────────────
   they draw about 2–3 mA each, which is plenty behind a printed hole. Use 1 kΩ if they're too bright.
 - **Wire to the Pi's pads directly**: no header pins (the Pi is 1 mm from the cover). Use thin wire (30 AWG
   wire-wrap or strands of a ribbon cable) from the perfboard down to the Pi's top edge: it's about 10 mm.
-- **Perfboard:** a strip about 63 × 14 mm. Lay it out from left to right as on the top: the power button, the status
-  LED, the 5 EV LEDs at 4.2 mm, the encoder, the shutter button. Hold it under the top to mark the positions before
-  soldering (the CAD's `deck()` has the exact positions). The encoder holds the right end (its nut on the top), and
+- **Perfboard:** a strip about 63 × 15 mm. Lay it out from left to right as on the top: the power button, the status
+  LED, the 5 EV LEDs at 4.0 mm, the encoder, the shutter button. It sits over the Pi and the battery.
+  Hold it under the top to mark the positions before soldering (the CAD's `deck()` has the exact positions). The encoder holds the right end (its nut on the top), and
   an M2 × 5 screw into the boss holds the left end.
 - **LED height:** solder each LED with its dome just level with the top's outer face (push the board up into place,
   then solder).
 
 ## Camera cable
 
-- Use a **Pi Zero camera cable** (22-pin to 15-pin): it's 45 mm at the least, and 60–150 mm is fine (the extra is
-  folded flat in front of the Pi).
+- Use a **Pi Zero camera cable** (22-pin to 15-pin), about **60 mm** long. The path needs about 45 mm; the extra
+  folds flat behind the module. Don't use a 150 mm one: there's no room for that much.
 - The 15-pin end goes into the camera module's socket, contacts toward the board. The module is mounted with its
   socket at the **top**.
 - **The path:** up out of the module's socket, over its top edge, down behind the module, then **one firm 45° fold**
-  so the cable runs to the left, a half turn round into the Pi's socket. Fold it once, crease it with a fingernail,
-  and don't unfold it again. Fold any extra flat in front of the Pi, to the right of the module.
+  so the cable runs to the right, flat in front of the charge board, then a gentle S-bend back into the Pi's socket
+  (the Pi's camera-socket end faces the charge board). Fold it once, crease it with a fingernail, and don't unfold it
+  again. Fold any extra flat behind the module (there's about 5 mm between the module and the cable's run).
 - Since the module is upside down, the app flips the picture (`CAM_FLIP=1`).
 
 ## Bring-up (before closing the camera)
