@@ -8,12 +8,13 @@
 
   How it works (plain words):
     - The lens screws into the front. Focus and aperture are set on the lens itself (scale focusing: read the
-      distance off the lens); a frame finder on top shows roughly what's in the picture.
+      distance off the lens); a tunnel finder built into the top (a keyhole-shaped eyepiece at the back, a framed
+      window at the front) shows roughly what's in the picture.
     - SHUTTER: two identical printed blades slide sideways just in front of the film, each pulled by its own small
       spring. When cocked, blade 1 covers the frame and blade 2 waits beside it. Press the release: blade 1 runs
       off the frame (opening it); after it has run a set distance it lifts the TRIP LEVER, which lets blade 2 go,
       and blade 2 runs across and covers the frame again. Both blades move exactly alike, so every point of the
-      frame is open for the same time: the time blade 1 took to reach the trip. The SPEED SLIDER on top moves the
+      frame is open for the same time: the time blade 1 took to reach the trip. The SPEED SLIDER's tab on top moves the
       trip along blade 1's path: further = longer. B: the release button holds the trip lever down while you hold
       it; let go and the frame closes.
     - COCKING: a slider on top pushes blade 1 back, and blade 1's long top (the "finger") pushes blade 2 back with
@@ -142,7 +143,16 @@ dk_t = 2.0;
 bp_t = 2.0;
 door_t = 2.5;
 boss_r = 27;
-fin_x = [-38, -15];     // finder on the top cover
+fin_x = [-39.5, -17.5]; // the finder's housing on the top cover (x): far enough from the lens that a 58 mm lens stays out of its view
+fin_wall = 1.6;         // its walls
+fin_r = 3.5;            // its top corners' radius
+cv_r = 1.2;             // the top cover's and the bottom plate's rounded outer edge
+btn_r = 4.4;            // the release button (one part with the plunger), in a bore in the cover
+btn_up = 2.4;           // ... standing this far above the cover at rest
+st_l = 5.0;             // the speed slider's tab (one part with the carriage): length along the slot
+st_w = 2.6;             // ... its width
+st_up = 1.8;            // ... standing this far above the cover
+pp_gap = 0.0;           // PROVISIONAL: the door's pressure pad sits this far behind the film's back (0: it touches the film; sand it if the film drags)
 
 $fn = 48;
 
@@ -375,10 +385,12 @@ module carriage_body(xd) {   // the speed carriage: a sleeve sliding on the trip
             translate([xd, 0, 5.4]) linear_extrude(car_z[0] - 5.4 + 1.0)
                 polygon([[xd - xd, car_y[0] + 0.01], [0, y_ht], [cd, y_ht - cd], [car_w, y_ht - cd], [car_w, car_y[0] + 0.01]]);
             translate([xd + car_w - 0.01, pad_y[0], pad_z[0]]) cube([pad_reach - car_w + 0.01, pad_y[1] - pad_y[0], pad_z[1] - pad_z[0]]);   // B pad arm (below the bar's level: the bar rises toward its pivot)
-            translate([xd + car_w / 2, car_y[1] - 0.01, 10.4]) rotate([-90, 0, 0]) cylinder(d = 2.6, h = y_dk + dk_t + 2.5 - car_y[1], $fn = 20);   // stem to the knob
+            translate([xd + car_w / 2 - st_l / 2, car_y[1] - 0.01, spd_z - st_w / 2]) cube([st_l, spd_y + st_up - car_y[1] + 0.01, st_w]);   // the tab: up through the cover's slot (no knob to glue on)
         }
         translate([xd, 0, 0]) shear_y(bar_k) translate([-1, bar_y[0] - 0.2, bar_z[0] - 0.2]) cube([car_w + 2, bar_y[1] - bar_y[0] + 0.4, bar_z[1] - bar_z[0] + 0.4]);   // the sloped bar's bore
         for (yy = [det_y[0] - 0.4, det_y[1]]) translate([xd - 0.01, yy, bar_z[1] + 0.19]) cube([det_l + 0.01, 0.4, 1.4]);   // slits: a springy tongue in the front wall
+        for (k = [-1, 1]) translate([xd + car_w / 2 + k * 1.3 - 0.3, spd_y + st_up - 0.5, spd_z - st_w / 2 - 1]) cube([0.6, 1, st_w + 2]);   // grip grooves across the tab's top
+        translate([xd + car_w / 2 - 0.2, spd_y + st_up - 0.3, spd_z - st_w / 2 - 1]) cube([0.4, 1, st_w + 2]);                            // ... and its index line
     }
     translate([xd + det_bx, det_y[0] + 0.1, bar_z[1] + 0.2 + det_r - det_in]) rotate([-90, 0, 0]) cylinder(r = det_r, h = det_y[1] - det_y[0] - 0.2, $fn = 16);   // its bump
 }
@@ -404,8 +416,13 @@ module seesaw(tooth_up = 0) {   // blade 1's latch; tooth_up = how far its tooth
 pl_zr = [1.6, 7.2];               // plunger's rear block (its foot presses the seesaw)
 pl_zf = [7.2, 12.2];              // front block (B finger)
 pl_zw = [12.2, 15.2];             // wedge (frees the stop pawl)
-pl_top = y_dk + dk_t + 4.5;       // the button's top at rest
-module plunger(p = 0) {           // the release; p = how far it's pressed
+btn_x = (pl_x[0] + pl_x[1]) / 2;  // the button's axis
+btn_z = z_bw + btn_r + 0.3;       // ... in front of the bay's back wall: pressed, the button's lower end goes 2.2 into the bay
+pl_top = y_dk + dk_t + btn_up;    // the button's top at rest
+// THE RELEASE: plunger and button in one part. It goes in from below before the top cover: the button rises through a round
+// bore in the cover, the blocks stop under the cover (the up stop), and its rear block lands on a rib in the body at the
+// full stroke (the down stop). (It was 2 parts glued together, the cover's collar was the stop.)
+module release(p = 0) {           // p = how far it's pressed
     translate([0, -p, 0]) {
         box([pl_x[0], seesaw_y[1] + 0.2, pl_zr[0]], [pl_x[1], y_dk - 0.2, pl_zr[1]]);
         box([pl_x[0], pad_y[1] + car_u(x_B) + g_B, pl_zf[0] - 0.01], [pl_x[1], y_dk - 0.2, pad_z[1]]);   // front block: its bottom lands on the carriage's pad at B
@@ -414,7 +431,13 @@ module plunger(p = 0) {           // the release; p = how far it's pressed
             box([pl_x[0] + 1.0, y_ws0, pl_zw[0] - 0.01], [pl_x[1], y_dk - 0.2, pl_zw[0]]);
             box([pl_x[0] + 1.0, y_ws0 + (pl_zw[1] - pl_zw[0]), pl_zw[1] - 0.01], [pl_x[1], y_dk - 0.2, pl_zw[1]]);
         }
-        box([pl_x[0] + 0.3, y_dk - 0.21, 1.9], [pl_x[1] - 0.3, pl_top - 1.0 + 1.6, 4.3]);   // stem through the cover, glued into the button
+        translate([btn_x, 0, btn_z]) rotate([-90, 0, 0]) difference() {   // the button: up through the cover's bore (local z = y)
+            union() {
+                translate([0, 0, y_dk - 0.21]) cylinder(r = btn_r, h = pl_top - 0.6 - (y_dk - 0.21), $fn = 48);
+                translate([0, 0, pl_top - 0.61]) cylinder(r1 = btn_r, r2 = btn_r - 0.6, h = 0.61, $fn = 48);   // chamfered top edge
+            }
+            translate([0, 0, pl_top + 9.6]) sphere(r = 10, $fn = 48);                              // a shallow dish for the finger (0.4 deep)
+        }
     }
 }
 
@@ -617,11 +640,15 @@ module takeup_spool() {
             ycyl(x_tc, z_tc, -tu_fl - 1.2, tu_fl + 1.2, tu_core, 48);
             for (sg = [-1, 1]) ycyl(x_tc, z_tc, sg > 0 ? tu_fl : -tu_fl - 1.2, sg > 0 ? tu_fl + 1.2 : -tu_fl, tu_core + 4.2, 48);   // flanges
             ycyl(x_tc, z_tc, y_tf - 1.5, -tu_fl - 1.19, 2.0, 24);              // bottom pivot (in the chamber floor's bearing)
-            ycyl(x_tc, z_tc, tu_fl + 1.19, y_dk + dk_t + 1.5, 2.5, 24);        // shaft up through the cover
+            ycyl(x_tc, z_tc, tu_fl + 1.19, kn_y0 + kn_sock - 0.2 - 0.6, 2.5, 24);   // shaft up through the cover into the knob
+            translate([x_tc, kn_y0 + kn_sock - 0.8 - 0.01, z_tc]) rotate([-90, 0, 0]) cylinder(r1 = 2.5, r2 = 1.9, h = 0.61, $fn = 24);   // its top chamfer (it spreads the knob's fingers)
         }
         translate([x_tc - 0.5, -film_w / 2 + 3, z_tc - tu_core - 1]) cube([1.0, film_w - 6, 2 * tu_core + 2]);   // slit for the film's leader
-        ycyl(x_tc, z_tc, y_dk - 6, y_dk + dk_t + 2, 0.8, 12);                 // M2 screw from the knob
-        translate([x_tc - 3, y_dk + dk_t + 0.4, z_tc - 3]) cube([6, 2, 0.8 + 3 - 3]);
+        difference() {                                                         // the groove the knob's fingers click into
+            ycyl(x_tc, z_tc, kn_y0 - 0.05, kn_y0 + kn_lip + 0.1, 3, 24);
+            ycyl(x_tc, z_tc, kn_y0 - 1, kn_y0 + kn_lip + 1, kn_r_lip - 0.05, 24);
+        }
+        translate([x_tc - 3, kn_y0 + kn_root + 0.1, z_tc - 0.45]) cube([6, 5, 0.9]);   // the key slot (the knob's key bar turns the spool)
     }
 }
 module knob(r, hgt, knurl = 24) {
@@ -633,11 +660,32 @@ module knob(r, hgt, knurl = 24) {
         for (i = [0:knurl - 1]) rotate(360 * i / knurl + 7.5) translate([r + 0.3, 0, 1.2]) cylinder(r = 0.9, h = hgt, $fn = 8);
     }
 }
-module wind_knob() translate([x_tc, y_dk + dk_t + 0.3, z_tc]) rotate([-90, 0, 0]) rotate([0, 0, 0]) difference() {
-    rotate([180, 0, 0]) translate([0, 0, -9]) knob(10.5, 9);
-    translate([0, 0, -1]) cylinder(r = 2.6, h = 5.5, $fn = 24);
-    translate([0, 0, -1]) cylinder(r = 1.1, h = 20, $fn = 12);
-    translate([0, 0, 6.5]) cylinder(r = 2.2, h = 5, $fn = 16);
+// The wind knob clicks onto the spool's shaft (no screw): 4 springy fingers round its socket, each with a lip that snaps into a
+// groove in the shaft just above the cover. A bar across the socket's top sits in a slot in the shaft's end and turns it.
+kn_h = 8;               // the knob's height
+kn_y0 = y_dk + dk_t + 0.3;   // its underside
+kn_sock = 6.6;          // the socket's depth
+kn_root = 5.0;          // the fingers' length (from the knob's underside)
+kn_lip = 0.6;           // the lip's height
+kn_r_lip = 2.1;         // the lip's inner radius (the shaft is 2.5: the fingers spread 0.4 going on)
+kn_t = 0.9;             // the fingers' thickness
+assert(1.5 * kn_t * (2.5 - kn_r_lip) / pow(kn_root, 2) <= 0.025, "the knob's fingers bend too far going on");
+module wind_knob(up = 0) translate([x_tc, kn_y0 + up, z_tc]) rotate([-90, 0, 0]) {   // local z = y, from the knob's underside
+    difference() {
+        rotate([180, 0, 0]) translate([0, 0, -kn_h]) knob(10.5, kn_h);
+        translate([0, 0, -1]) cylinder(r = 2.55, h = kn_sock + 1, $fn = 32);                          // the socket
+        difference() {                                                                                    // the relief round the fingers
+            translate([0, 0, -1]) cylinder(r = 2.55 + kn_t + 0.9, h = kn_root + 1, $fn = 32);
+            translate([0, 0, -2]) cylinder(r = 2.55 + kn_t, h = kn_root + 3, $fn = 32);
+        }
+        for (a = [45:90:359]) rotate(a) translate([0, -0.3, -1]) cube([4.0, 0.6, kn_root + 1]);         // the slits between them
+    }
+    difference() {                                                                                        // the lips
+        cylinder(r = 2.6, h = kn_lip, $fn = 32);
+        translate([0, 0, -1]) cylinder(r = kn_r_lip, h = 3, $fn = 32);
+        for (a = [45:90:359]) rotate(a) translate([0, -0.3, -1]) cube([5, 0.6, 3]);
+    }
+    translate([-2.6, -0.35, kn_root + 0.2]) cube([5.2, 0.7, kn_sock - kn_root - 0.2 + 0.01]);           // the key bar
 }
 module rewind(up = 0) {   // knob + fork in one part; pull it up to load
     translate([x_cc, up, z_cc]) {
@@ -735,6 +783,8 @@ module body() {
             box([x_s + pw_x[0] - 1.5, cam_y[0], z_s + cam_r + 0.3], [x_s + pw_x[0] - 0.2, cam_y[1] - 0.3, pwl_z[0] - 0.4]);
             box([x_s + pw_x[0] - 1.5, cam_y[1] - 0.31, 14.3 + pawl_for(pl_stroke) + 0.4], [x_s + pw_x[0] - 0.2, cam_y[1] + 0.61, 19.5]);
             box([x_s + pw_x[1] + 0.2, cam_y[0], z_s + cam_r + 0.3], [x_s + pw_x[1] + 1.5, cam_y[1] + 0.61, pwl_z[0] - 0.4]);
+            // the release's down stop: a rib under its rear block (it lands here at the full stroke)
+            box([pl_x[0] + 0.2, cam_y[1] + 1.9, z_bw - 0.01], [pl_x[1] - 0.2, seesaw_y[1] + 0.2 - pl_stroke, seesaw_z[0] - 0.4]);
         }
         tunnel();
         translate([0, 0, z_ms - 1]) cylinder(r = 17.5, h = 3, $fn = 96);
@@ -814,75 +864,94 @@ module mount_ring() {
 spd_y = y_dk + dk_t;
 module cover_outline() body_outline_xz();
 spd_z = 10.4;
+// a plate on the body's outline from y0 to y1, its outer edge rounded (radius r) on the y1 side (top = true) or the y0 side
+module rounded_plate(y0, y1, r, top = true) hull() {
+    n = 5;
+    for (i = [1:n]) let(a = 90 * i / n, yy = r * (1 - sin(a)), inset = r * (1 - cos(a)))   // yy: down from the rounded face
+        if (top) xz_extrude(y1 - yy - 0.01, y1 - yy) offset(delta = -inset) cover_outline();
+        else xz_extrude(y0 + yy, y0 + yy + 0.01) offset(delta = -inset) cover_outline();
+    if (top) xz_extrude(y0, y1 - r) cover_outline(); else xz_extrude(y0 + r, y1) cover_outline();
+}
+st_x = [car_x(dog_xs[0]) + car_w / 2, car_x(dog_xs[3]) + car_w / 2 + 1.3];   // the tab's middle at 1/250 and at B (+ its lean when the trip lever is up)
 module top_cover() {
     difference() {
         union() {
-            xz_extrude(y_dk, y_dk + dk_t) cover_outline();
-            finder();
-            // the release's collar on top: it guides the stem and stops the button at the full stroke
-            box([pl_x[0] - 0.9, spd_y - 0.01, 1.0], [pl_x[1] + 0.9, pl_top - 1.0 - pl_stroke, 5.2]);
+            rounded_plate(y_dk, y_dk + dk_t, cv_r);
+            finder_housing();
         }
+        finder_cuts();
         // holes and slots
         ycyl(x_cc, z_cc, y_dk - 1, spd_y + 1, 2.7, 24);                       // rewind shaft
         ycyl(x_tc, z_tc, y_dk - 1, spd_y + 1, 2.8, 24);                       // wind shaft
-        box([pl_x[0] + 0.15, y_dk - 4, 1.75], [pl_x[1] - 0.15, pl_top, 4.45]);   // the release's stem
-        // speed slot: the stem leans toward +x when the trip lever lifts, so the slot runs on past B
-        hull() for (x = [car_x(dog_xs[0]) + car_w / 2, car_x(dog_xs[3]) + car_w / 2 + 1.3]) ycyl(x, spd_z, y_dk - 1, spd_y + 1, 1.6, 16);
+        ycyl(btn_x, btn_z, y_dk - 1, spd_y + 1, btn_r + 0.2, 48);             // the release button's bore
+        // the speed slot: the tab leans toward +x when the trip lever lifts, so the slot runs on past B
+        translate([(st_x[0] + st_x[1]) / 2, y_dk - 1, spd_z]) rotate([-90, 0, 0]) linear_extrude(dk_t + 2)
+            rrect([st_x[1] - st_x[0] + st_l + 0.6, st_w + 0.6], 0.4);
         for (p = cover_screws()) { ycyl(p[0], p[1], y_dk - 1, spd_y + 1, 1.1, 12); ycyl(p[0], p[1], spd_y - 1.2, spd_y + 1, 2.1, 12); }
         // speed marks
-        for (i = [0:3]) translate([car_x(dog_xs[i]) + car_w / 2, spd_y - 0.5, spd_z - 4.6]) rotate([-90, 0, 0]) mirror([0, 1, 0])
+        for (i = [0:3]) translate([car_x(dog_xs[i]) + car_w / 2, spd_y - 0.5, spd_z - 3.4]) rotate([-90, 0, 0]) mirror([0, 1, 0])
             linear_extrude(1) text(spd_labels[i], size = 2.4, halign = "center", valign = "top", font = "Liberation Sans:style=Bold");
     }
 }
-// frame finder: a peep at the back and frames at the front (58 mm lens: the inner frame; 35 mm: the outer edge)
-fin_D = z_fr - 1 - (z_bk + 1);   // peep to frame
+// THE FINDER: a closed tunnel built into the top cover. Look through the peep in the keyhole-shaped eyepiece at the back;
+// the window at the front is the picture's frame for a 35 mm lens, the inner frame (on 4 thin spokes) for a 58 mm lens.
+// The peep fixes where your eye is, so the frames stay true: put your eye right at it.
+fin_D = (z_fr - 0.6) - (z_bk + 0.8);   // peep to frame
 fin_c = (fin_x[0] + fin_x[1]) / 2;
-fin_y = spd_y + 14;
 function fr(f) = [frame_w * fin_D / f, frame_h * fin_D / f];
-module finder() {
-    o35 = fr(35); i58 = fr(58);
-    // front frame
-    translate([fin_c, 0, z_fr - 2.5]) difference() {
-        union() {
-            hull() { translate([-o35[0] / 2 - 2.2, spd_y - 0.01, 0]) cube([o35[0] + 4.4, 0.01, 2]);
-                     translate([-o35[0] / 2 - 2.2, fin_y - o35[1] / 2 - 2.2, 0]) cube([o35[0] + 4.4, o35[1] + 4.4, 2]); }
-        }
-        translate([0, fin_y, -1]) linear_extrude(4) difference() {
-            square(o35, center = true);
-            difference() { square(i58 + [1.6, 1.6], center = true); square(i58, center = true); }   // the 58 mm frame
-            for (a = [0, 90, 180, 270]) rotate(a) translate([0, -0.4]) square([40, 0.8]);            // its spokes
-        }
-    }
-    // rear sight (peep)
-    translate([fin_c, 0, z_bk + 0.5]) difference() {
-        hull() { translate([-5, spd_y - 0.01, 0]) cube([10, 0.01, 2.5]); translate([-4, fin_y - 4, 0]) cube([8, 8, 2.5]); }
-        translate([0, fin_y, -1]) cylinder(d = 2.4, h = 5, $fn = 24);
-    }
+fin_o = fr(35); fin_i = fr(58);
+fin_y = spd_y + fin_wall + 1.4 + fin_o[1] / 2;       // the window's middle (raised 1 mm more so a 58 mm lens's barrel stays out of the view)
+fin_top = fin_y + fin_o[1] / 2 + fin_wall;
+assert(fin_x[1] - fin_x[0] >= fin_o[0] + 2 * fin_wall + 1.0, "the finder's housing must be wider than its window");
+module fin_profile(d) hull() {   // the housing's cross-section (x, y), inset d
+    for (x = [fin_x[0] + fin_r, fin_x[1] - fin_r]) translate([x, fin_top - fin_r]) circle(r = fin_r - d, $fn = 32);
+    translate([fin_x[0] + d, spd_y - 0.6]) square([fin_x[1] - fin_x[0] - 2 * d, 0.6]);
 }
-module speed_knob(i = 1) {
-    translate([car_x(dog_xs[i]) + car_w / 2, spd_y + 0.2 + car_u(dog_xs[i]), spd_z]) rotate([-90, 0, 0]) difference() {
-        union() {
-            hull() { cylinder(r = 3.2, h = 4.5, $fn = 32); translate([3.2, 0, 0]) cylinder(r = 2.0, h = 4.5, $fn = 24); }
-        }
-        translate([0, 0, -1]) cylinder(d = 2.9, h = 4.5, $fn = 20);             // the carriage's stem
-    }
+module finder_housing() hull() {
+    translate([0, 0, z_bk + 0.8]) linear_extrude(z_fr - z_bk - 1.6) fin_profile(0);
+    translate([0, 0, z_bk]) linear_extrude(z_fr - z_bk) fin_profile(0.8);   // chamfered ends
 }
-module release_button(p = 0) translate([(pl_x[0] + pl_x[1]) / 2, pl_top - 1.0 - p, 3.1]) rotate([-90, 0, 0]) difference() {
-    cylinder(r = 4.5, h = 2.6, $fn = 40);
-    translate([-1.3, -1.3, -0.01]) cube([2.6, 2.6, 1.8]);   // the stem's socket
+module keyhole_2d() {            // the eyepiece's outline: a round head round the peep, a flared slot under it
+    circle(d = 6.4, $fn = 40);
+    polygon([[-1.2, -2], [1.2, -2], [2.4, -8.2], [-2.4, -8.2]]);
+}
+module finder_cuts() {
+    // the tunnel: from just inside the front window back to the peep (it prints as short bridges across its top)
+    hull() {
+        translate([fin_c, fin_y, z_fr - 1.2]) linear_extrude(0.01) rrect(fin_o + [0.6, 0.6], 0.8);
+        translate([fin_c, fin_y, z_bk + 1.6]) linear_extrude(0.01) square([3, 3], center = true);
+    }
+    // the front window, its frames 0.4 back from the face
+    translate([fin_c, fin_y, z_fr - 1.21]) difference() {
+        linear_extrude(2) rrect(fin_o, 0.8);
+        translate([0, 0, -0.01]) linear_extrude(0.82) union() {
+            difference() { square(fin_i + [1.6, 1.6], center = true); square(fin_i, center = true); }   // the 58 mm frame
+            for (a = [0, 90, 180, 270]) rotate(a) translate([(a % 180 == 0 ? fin_i[0] : fin_i[1]) / 2, -0.3]) square([40, 0.6]);   // its 4 spokes (the middle stays clear)
+        }
+    }
+    translate([fin_c, fin_y, z_fr - 0.4]) linear_extrude(1) offset(0.6) rrect(fin_o, 0.8);           // a shallow bezel round the window
+    // the eyepiece: a keyhole sunk 0.8 into the back face, the peep (2.4 mm) through its round head
+    translate([fin_c, fin_y, z_bk - 1]) linear_extrude(1.8) keyhole_2d();
+    translate([fin_c, fin_y, z_bk - 1]) cylinder(d = 2.4, h = 3.0, $fn = 24);
+}
+// the view through the finder for a lens of focal length f, out to d in front of the window: checked against the lens
+module finder_view(f, d = 80, k = 1) hull() {   // k: scale (0.97: just inside the window's edge, which IS the frame)
+    translate([fin_c, fin_y, z_bk + 0.8]) cube(0.02, center = true);
+    translate([fin_c, fin_y, z_fr - 0.6 + d]) linear_extrude(0.01) square(k * fr(f) * (fin_D + d) / fin_D, center = true);
 }
 
-// ========================= BOTTOM PLATE, DOOR, PRESSURE PLATE =========================
+// ========================= BOTTOM PLATE, DOOR (with its pressure pad) =========================
 module bottom_plate() {
     difference() {
         union() {
-            xz_extrude(y_bot - bp_t, y_bot) body_outline_xz();
+            rounded_plate(y_bot - bp_t, y_bot, cv_r, top = false);
             well_block();
         }
         ycyl(0, z_tri, y_bot - bp_t - 1, y_bot + 1, 3.6, 24);                   // the tripod screw (its nut is in the body)
         for (p = cover_screws()) { ycyl(p[0], p[1], y_bot - bp_t - 1, y_bot + 1, 1.1, 12); ycyl(p[0], p[1], y_bot - bp_t - 1, y_bot - bp_t + 1.2, 2.1, 12); }
     }
 }
+pp_x = [-27, 27];   // the door's pressure pad: it holds the film flat on the gate plate
 module door() {
     difference() {
         union() {
@@ -893,8 +962,8 @@ module door() {
             translate([x_R + 0.05, -8, z_bk - door_t]) cube([1.6, 16, -z_bk + door_t + 1.1]);
             translate([x_R - 0.75, -8, -0.1]) cube([0.85, 16, 1.0]);
             translate([x_R + 1.6, -8, z_bk - door_t]) cube([1.6, 16, 2.0]);   // grip
-            // pins for the pressure plate, film guide at the sprocket
-            for (x = [-22, 22]) zcyl(x, 0, z_bk - 0.01, -1.7, 1.2, 16);
+            // the pressure pad (one part with the door: no pins, no glue) and the film guide at the sprocket
+            box([pp_x[0], -film_w / 2 + 0.2, z_bk - 0.01], [pp_x[1], film_w / 2 - 0.2, -film_t - pp_gap]);
             box([x_s - 3, -film_w / 2 - 0.5, z_bk - 0.01], [x_s + 3, film_w / 2 + 0.5, -0.5]);
         }
         translate([x_s, 0, z_s]) rotate([90, 0, 0]) cylinder(r = r_p + 0.35, h = 60, center = true, $fn = 64);   // the film's path round the sprocket
@@ -908,13 +977,6 @@ module door() {
 module door_outline() offset(-0.01) hull() {
     translate([x_L + 1.5, y_bot + 1.5]) circle(1.5); translate([x_R - 1.5, y_bot + 1.5]) circle(1.5);
     translate([x_L + 1.5, y_dk - 1.5]) circle(1.5); translate([x_R - 1.5, y_dk - 1.5]) circle(1.5);
-}
-pp_x = [-27, 27];
-module pressure_plate() {
-    difference() {
-        box([pp_x[0], -film_w / 2 + 0.2, -film_t - 1.2], [pp_x[1], film_w / 2 - 0.2, -film_t]);
-        for (x = [-22, 22]) hull() for (dx = [-0.6, 0.6]) zcyl(x + dx, 0, -3, 1, 1.45, 16);
-    }
 }
 
 // ========================= STAND-INS (pictures only) =========================
@@ -957,8 +1019,8 @@ module lens_standin() color("#202224") translate([0, 0, FFD]) {
 S1 = 0; S2 = 0; SPD = 1; PRESS = 0; COCK = 180; DOOR = 105;   // COCK: the crank's angle (180 rest, 0 fully cocked)
 module door_open(a) translate([x_L + 1.2, 0, z_bk - 2.2]) rotate([0, a, 0]) translate([-(x_L + 1.2), 0, -(z_bk - 2.2)]) children();
 // ========================= ASSEMBLY =========================
-C_BODY = "#2b2d31"; C_COVER = "#3a3d42"; C_BLADE1 = "#b8bec6"; C_BLADE2 = "#8f969f"; C_MECH = "#c46a2b";
-C_LEVER = "#d9a035"; C_SPR = "#5f8f5f"; C_KNOB = "#55585e"; C_RING = "#9aa0a8";
+C_BODY = "#2b2d31"; C_COVER = "#b8bcc2"; C_BLADE1 = "#b8bec6"; C_BLADE2 = "#8f969f"; C_MECH = "#c46a2b";
+C_LEVER = "#d9a035"; C_SPR = "#5f8f5f"; C_KNOB = "#55585e"; C_RING = "#9aa0a8"; C_ACCENT = "#e8742c";
 
 // state: s1, s2 blade travels; spd = speed index (0..3); press = release travel; cock = slider travel
 module carriage_at(xd, ang) translate([x_P, y_P, 0]) rotate([0, 0, -ang]) translate([-x_P, -y_P, 0]) carriage(xd);
@@ -971,7 +1033,7 @@ module mechanism(s1 = 0, s2 = 0, spd = 1, press = 0, cock = 180, ang = -1) {   /
     color(C_LEVER) trip_lever(a);
     color(C_MECH) carriage_at(xd, a);
     color(C_MECH) seesaw(tooth_for(press));
-    color(C_KNOB) plunger(press);
+    color(C_ACCENT) release(press);
     color(C_MECH) cock_drive(cock);
     color(C_MECH) stop_pawl(pawl_for(press));
 }
@@ -979,7 +1041,7 @@ module mechanism(s1 = 0, s2 = 0, spd = 1, press = 0, cock = 180, ang = -1) {   /
 module gate_prism() translate([-g, -h, 0.05]) cube([frame_w, frame_h, z_fw]);
 module shadow(s1, s2) translate([0, 0, -1]) linear_extrude(z_fw + 2) projection() { blade1(s1); blade2(s2); }
 module others(spd, press = 0, cock = 180, ang = 0, tooth = -1) {   // everything in the bay except the blades
-    trip_lever(ang); carriage_at(dog_xs[spd], ang); seesaw(tooth >= 0 ? tooth : tooth_for(press)); plunger(press);
+    trip_lever(ang); carriage_at(dog_xs[spd], ang); seesaw(tooth >= 0 ? tooth : tooth_for(press)); release(press);
     cock_drive(cock); stop_pawl(pawl_for(press));
 }
 module sprocket_at(th = 180) translate([x_s, 0, z_s]) rotate([0, -(180 - th) / 2, 0]) translate([-x_s, 0, -z_s]) sprocket();   // the sprocket as the crank turns (winding)
@@ -995,11 +1057,10 @@ module assembled(lens = true, cover = true, door_open = false) {
     color(C_RING) mount_ring();
     if (cover) {
         color(C_COVER) top_cover();
-        color(C_KNOB) { wind_knob(); rewind(); speed_knob(1); release_button(); }
+        color(C_KNOB) { wind_knob(); rewind(); }
     }
     color(C_BODY) bottom_plate();
     color(C_BODY) door();
-    color("#40444a") pressure_plate();
     if (lens) lens_standin();
 }
 
@@ -1022,8 +1083,8 @@ else if (PART == "view_mech") { mechanism(S1, S2, SPD, PRESS, COCK); springs(S1,
 else if (PART == "view_top") { color(C_BODY) body(); color("#24262a") { gate_plate(); divider(); } mechanism(S1, S2, SPD, PRESS, COCK);
     springs(S1, S2); color(C_MECH) { sprocket_at(COCK); takeup_spool(); } canister(); film(); color(C_RING) mount_ring(); lens_standin(); }
 else if (PART == "view_back") { color(C_BODY) body(); color("#24262a") gate_plate(); color(C_MECH) { sprocket(); takeup_spool(); } canister(); film();
-    color(C_RING) mount_ring(); lens_standin(); color(C_COVER) top_cover(); color(C_KNOB) { wind_knob(); rewind(); speed_knob(1); release_button(); }
-    color(C_BODY) bottom_plate(); door_open(DOOR) { color(C_BODY) door(); color("#40444a") pressure_plate(); } }
+    color(C_RING) mount_ring(); lens_standin(); color(C_COVER) top_cover(); color(C_KNOB) { wind_knob(); rewind(); } color(C_ACCENT) release(0);
+    color(C_MECH) carriage_at(dog_xs[SPD], 0); color(C_COVER) bottom_plate(); door_open(DOOR) color(C_BODY) door(); }
 else if (PART == "mech") { mechanism(); color("#24262a", 0.5) gate_plate(); color("#24262a", 0.5) divider(); color(C_MECH) sprocket(); }
 else if (PART == "body") body();
 else if (PART == "gate_plate") gate_plate();
@@ -1033,7 +1094,7 @@ else if (PART == "blade2") blade(2);
 else if (PART == "trip_lever") trip_lever();
 else if (PART == "carriage") carriage_body(0);
 else if (PART == "seesaw") seesaw();
-else if (PART == "plunger") plunger();
+else if (PART == "release") release();
 else if (PART == "crank") crank();
 else if (PART == "slider") slider();
 else if (PART == "cock_lever") cock_lever(0);
@@ -1046,9 +1107,6 @@ else if (PART == "mount_ring") mount_ring();
 else if (PART == "top_cover") top_cover();
 else if (PART == "bottom_plate") bottom_plate();
 else if (PART == "door") door();
-else if (PART == "pressure_plate") pressure_plate();
-else if (PART == "speed_knob") speed_knob(0);
-else if (PART == "release_button") release_button();
 // --- light: the blades over the gate ---
 else if (PART == "chk_light_cocked") difference() { gate_prism(); shadow(0, 0); }                 // EMPTY: cocked, the frame covered
 else if (PART == "chk_light_ot") difference() { gate_prism(); shadow(-ot, -ot); }                 // EMPTY: at the end of cocking
@@ -1071,32 +1129,40 @@ else if (PART == "chk_dog_ride") for (i = [0:3], s1 = [1, 4, 10, 17, S]) interse
 else if (PART == "chk_body_cocked") for (i = [0, 3]) intersection() { body(); union() { $bump = false; blade1(0); blade2(0); others(i); } }   // EMPTY
 else if (PART == "chk_body_end") for (i = [0, 3]) intersection() { body(); union() { $bump = false; blade1(S); blade2(S); others(i, 0, 180, lever_for(S, dog_xs[i])); } }   // EMPTY
 else if (PART == "chk_body_cock") for (th = [180, 150, 120, 90, 60, 30, 0, -60, -120]) intersection() { body(); union() { cock_drive(th); sprocket_at(th); blade1(ck_s(th)); blade2(ck_s(th)); } }   // EMPTY: the drive turns clear of the body
-else if (PART == "chk_body_press") intersection() { body(); union() { $bump = false; plunger(pl_stroke); seesaw(tooth_for(pl_stroke)); stop_pawl(pawl_for(pl_stroke)); } }   // EMPTY
+else if (PART == "chk_body_press") intersection() { body(); union() { $bump = false; release(pl_stroke); seesaw(tooth_for(pl_stroke)); stop_pawl(pawl_for(pl_stroke)); } }   // TOUCH: the release on its stop rib
 else if (PART == "chk_body_parts") intersection() { body(); union() { sprocket(); takeup_spool(); mount_ring(); canister(); } }   // EMPTY
 else if (PART == "chk_body_cassette") intersection() { body(); union() { gate_plate(); divider(); } }   // TOUCH: the cassette in its pocket
-else if (PART == "chk_cover_mech") for (i = [0:3]) intersection() { top_cover(); union() { carriage_at(dog_xs[i], 0); carriage_at(dog_xs[i], lever_for(S, dog_xs[i])); plunger(0); plunger(pl_stroke); $bump = false; trip_lever(0); seesaw(0); $leaf = false; trip_lever(lever_for(S, dog_xs[i])); seesaw(tooth_for(pl_stroke)); } }   // TOUCH: only the plunger's stop under the cover (the leaves without their bumps)
+else if (PART == "chk_cover_mech") for (i = [0:3]) intersection() { top_cover(); union() { carriage_at(dog_xs[i], 0); carriage_at(dog_xs[i], lever_for(S, dog_xs[i])); release(0); release(pl_stroke); $bump = false; trip_lever(0); seesaw(0); $leaf = false; trip_lever(lever_for(S, dog_xs[i])); seesaw(tooth_for(pl_stroke)); } }   // EMPTY: the release's blocks stop 0.2 under the cover, the button and the tab clear their holes (the leaves without their bumps)
 else if (PART == "chk_cover_body") intersection() { top_cover(); body(); }   // TOUCH
-else if (PART == "chk_cover_knobs") intersection() { top_cover(); union() { wind_knob(); rewind(); takeup_spool(); for (i = [0:3]) speed_knob(i); release_button(); } }   // TOUCH
+else if (PART == "chk_cover_knobs") intersection() { top_cover(); union() { wind_knob(); rewind(); takeup_spool(); } }   // EMPTY
 else if (PART == "chk_carriage_bar") for (i = [0:3]) intersection() { trip_lever(0); carriage(dog_xs[i]); }   // EMPTY: the bump sits in its notch
 else if (PART == "chk_detent") intersection() { trip_lever(0); carriage((dog_xs[0] + dog_xs[1]) / 2); }   // MUST COLLIDE: between settings the bump presses on the bar
-else if (PART == "chk_release_stop") intersection() { top_cover(); release_button(pl_stroke + 0.05); }   // MUST COLLIDE: the collar stops the button at the full stroke
+else if (PART == "chk_release_stop") intersection() { body(); release(pl_stroke + 0.05); }   // MUST COLLIDE: the rib stops the release at the full stroke
+else if (PART == "chk_release_up") intersection() { top_cover(); release(-0.25); }   // MUST COLLIDE: the cover stops it at rest (its blocks 0.2 under the cover)
+else if (PART == "chk_knob") intersection() { wind_knob(); takeup_spool(); }   // EMPTY: the knob sits on the shaft, its lips in the groove
+else if (PART == "chk_knob_hold") intersection() { wind_knob(0.2); takeup_spool(); }   // MUST COLLIDE: pulled up, its lips catch in the groove
+else if (PART == "chk_knob_turn") intersection() { translate([x_tc, 0, z_tc]) rotate([0, 8, 0]) translate([-x_tc, 0, -z_tc]) wind_knob(); takeup_spool(); }   // MUST COLLIDE: its key bar turns the shaft
+else if (PART == "chk_finder_35") intersection() { finder_view(35, k = 0.97); union() { difference() { top_cover(); translate([fin_c, fin_y, z_fr - 1.3]) linear_extrude(2) rrect(fin_o, 0.8); } mount_ring(); rewind(); wind_knob(); } }   // EMPTY: the tunnel and the knobs clear the 35 mm view (the inner frame left out; a 35 mm lens's barrel shows in its corner nearest the lens: README)
+else if (PART == "chk_finder_58") intersection() { finder_view(58, k = 0.97); union() { top_cover(); lens_standin(); mount_ring(); rewind(); } }   // EMPTY: nothing in the 58 mm view, the Helios-size lens stand-in included
+else if (PART == "chk_tab") for (i = [0:3], a = [0, 1]) intersection() { top_cover(); carriage_at(dog_xs[i], a * lever_for(S, dog_xs[i])); }   // EMPTY: the tab clears its slot at every setting, lever down and up
 else if (PART == "chk_pawl_guide") for (o = [0, pawl_for(pl_stroke)]) intersection() { body(); $bump = false; stop_pawl(o); }   // EMPTY (its leaf without the bump)
 else if (PART == "chk_rewind") intersection() { rewind(); union() { canister(); body(); } }   // EMPTY
-else if (PART == "chk_door") intersection() { union() { door(); pressure_plate(); } union() { body(); gate_plate(); sprocket(); takeup_spool(); canister(); } }   // TOUCH: the door on the body
+else if (PART == "chk_door") intersection() { door(); union() { body(); gate_plate(); sprocket(); takeup_spool(); canister(); } }   // TOUCH: the door on the body
+else if (PART == "chk_pad_film") intersection() { door(); translate([-30, -film_w / 2, -film_t - 0.02]) cube([60, film_w, film_t + 0.02]); }   // MUST COLLIDE (0.02 deep): the pad reaches the film's back
 else if (PART == "chk_bottom") intersection() { bottom_plate(); union() { body(); blade1(0); blade2(0); blade1(S); blade2(S); } }   // TOUCH
 else if (PART == "dbg_ride") intersection() { blade1(DS); carriage_at(dog_xs[DI], lever_for(DS, dog_xs[DI])); }
 else if (PART == "chk_run") for (i = [0:3], s = [2, 8, 15, S]) intersection() { union() { blade1(S); blade2(s); } others(i, 0, 180, lever_for(S, dog_xs[i]), 0); }   // EMPTY: blade 2 runs under everything
 // --- B and the release ---
-else if (PART == "chk_B_stop") intersection() { plunger(g_B); carriage(dog_xs[3]); }               // TOUCH: at B the release lands on the pad
-else if (PART == "chk_B_clear") for (i = [0:2]) intersection() { plunger(pl_stroke); carriage(dog_xs[i]); }   // EMPTY: timed speeds: the full stroke
-else if (PART == "chk_press") for (p = [0.6, 1.2, g_B, pl_stroke]) intersection() { plunger(p); union() { seesaw(tooth_for(p)); stop_pawl(pawl_for(p)); trip_lever(0); carriage(dog_xs[2]); cock_drive(180); } }   // TOUCH
+else if (PART == "chk_B_stop") intersection() { release(g_B); carriage(dog_xs[3]); }               // TOUCH: at B the release lands on the pad
+else if (PART == "chk_B_clear") for (i = [0:2]) intersection() { release(pl_stroke); carriage(dog_xs[i]); }   // EMPTY: timed speeds: the full stroke
+else if (PART == "chk_press") for (p = [0.6, 1.2, g_B, pl_stroke]) intersection() { release(p); union() { seesaw(tooth_for(p)); stop_pawl(pawl_for(p)); trip_lever(0); carriage(dog_xs[2]); cock_drive(180); } }   // TOUCH
 else if (PART == "chk_pawl_free") intersection() { stop_pawl(pawl_for(g_B)); ycyl(x_s, z_s, cam_y[0] - 1, cam_y[1] + 1, cam_r + 0.05, 64); }   // EMPTY: pressed, the pawl clears the whole cam
 else if (PART == "chk_pawl_stop") intersection() { stop_pawl(0); sprocket(); }                     // EMPTY: engaged in a notch
 else if (PART == "chk_pawl_hold") intersection() { stop_pawl(0); translate([x_s, 0, z_s]) rotate([0, -4, 0]) translate([-x_s, 0, -z_s]) sprocket(); }   // MUST COLLIDE: winding on is stopped
 else if (PART == "chk_pawl_ramp") intersection() { stop_pawl(0); translate([x_s, 0, z_s]) rotate([0, 12, 0]) translate([-x_s, 0, -z_s]) sprocket(); }   // MUST COLLIDE: rewinding meets the ramp (it pushes the pawl out)
 // --- cocking ---
-else if (PART == "chk_cock") for (th = [150, 120, 90, 60, 30, 0]) intersection() { cock_drive(th); union() { trip_lever(lever_for(ck_s(th), dog_xs[0])); carriage_at(dog_xs[0], lever_for(ck_s(th), dog_xs[0])); seesaw(2.5); plunger(0); stop_pawl(0); blade2(ck_s(th)); gate_plate(); divider(); } }   // EMPTY: the drive clears the shutter's other parts while cocking
-else if (PART == "chk_cock_rest") for (i = [0:3], s = [0, 2, 8, 15, S]) intersection() { cock_drive(180); union() { blade1(s); blade2(min(s, 3)); trip_lever(lever_for(s, dog_xs[i])); carriage_at(dog_xs[i], lever_for(s, dog_xs[i])); seesaw(tooth_for(0)); plunger(0); stop_pawl(pawl_for(0)); } }   // EMPTY: at rest the drive is clear of the running blades and the bay's parts (others() would include the drive itself)
+else if (PART == "chk_cock") for (th = [150, 120, 90, 60, 30, 0]) intersection() { cock_drive(th); union() { trip_lever(lever_for(ck_s(th), dog_xs[0])); carriage_at(dog_xs[0], lever_for(ck_s(th), dog_xs[0])); seesaw(2.5); release(0); stop_pawl(0); blade2(ck_s(th)); gate_plate(); divider(); } }   // EMPTY: the drive clears the shutter's other parts while cocking
+else if (PART == "chk_cock_rest") for (i = [0:3], s = [0, 2, 8, 15, S]) intersection() { cock_drive(180); union() { blade1(s); blade2(min(s, 3)); trip_lever(lever_for(s, dog_xs[i])); carriage_at(dog_xs[i], lever_for(s, dog_xs[i])); seesaw(tooth_for(0)); release(0); stop_pawl(pawl_for(0)); } }   // EMPTY: at rest the drive is clear of the running blades and the bay's parts (others() would include the drive itself)
 else if (PART == "chk_cock_push") for (th = [120, 90, 60, 30, 0]) intersection() { cock_lever(lv_phi(th)); blade1(ck_s(th) + 0.05); }   // MUST COLLIDE (5 bodies): the nose is on blade 1's lug (0.05 further would overlap)
 else if (PART == "chk_cock_b2") for (th = [120, 90, 60, 30, 0]) intersection() { blade1(ck_s(th)); blade2(ck_s(th)); }   // TOUCH: blade 1's finger pushes blade 2
 else if (PART == "chk_drive") for (th = [180, 150, 120, 90, 60, 30, 0, -45, -90, -135]) translate([0, 30 * floor((th + 135) / 45), 0]) intersection() { crank(180 - th); union() { slider(th); cock_lever(lv_phi(th)); } }   // EMPTY: the crank's pin runs in the slider's slot
@@ -1108,7 +1174,7 @@ else if (PART == "chk_plate_body") intersection() { bottom_plate(); body(); }   
 else if (PART == "chk_leaf_trip") for (a = [0, lever_for(S, dog_xs[3])]) intersection() { top_cover(); trip_lever(a); }   // MUST COLLIDE: the trip lever's leaf pressed on the cover
 else if (PART == "chk_leaf_seesaw") for (p = [0, pl_stroke]) intersection() { top_cover(); seesaw(tooth_for(p)); }   // MUST COLLIDE
 else if (PART == "chk_leaf_pawl") for (o = [0, pawl_for(pl_stroke)]) intersection() { body(); stop_pawl(o); }   // MUST COLLIDE: the pawl's leaf pressed on the bay's front wall
-else if (PART == "chk_leaves") intersection() { union() { $bump = false; trip_lever(0); seesaw(0); stop_pawl(pawl_for(pl_stroke)); } union() { body(); top_cover(); carriage_at(dog_xs[0], 0); plunger(0); cock_drive(0); cock_drive(180); } }   // EMPTY: the leaves clear everything (at rest; tilted, their bumps hold their free ends down: the roots are asserted)
+else if (PART == "chk_leaves") intersection() { union() { $bump = false; trip_lever(0); seesaw(0); stop_pawl(pawl_for(pl_stroke)); } union() { body(); top_cover(); carriage_at(dog_xs[0], 0); release(0); cock_drive(0); cock_drive(180); } }   // EMPTY: the leaves clear everything (at rest; tilted, their bumps hold their free ends down: the roots are asserted)
 // --- blades in their channels ---
 else if (PART == "chk_channels") for (s = [-ot, 0, 10, S]) intersection() { union() { blade1(s); blade2(s); } union() { gate_plate(); divider(); } }   // EMPTY
 }

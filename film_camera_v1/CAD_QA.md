@@ -146,3 +146,53 @@ Owner: "could you make it smaller and there are too many springs could you reduc
 - the printed leaves' real force (if one is weak, raise `lf_t`);
 - the gears' strength at module 0.5 (resin, or a 0.25 mm nozzle);
 - the cocking torque at the wind knob (highest at the start of each frame).
+
+## Update 3 (2026-12-17): fewer parts, compliant snaps, a modern look, a keyhole finder
+
+Owner: "in the film camera reduce the part count, use complaint mechanism, and make it look modern and add a keyhole like thing to look through to take photos".
+
+**What changed:**
+- **21 printed parts (was 24), no glued joints.**
+  - **`release`** = the plunger and its button in one part. The button (`btn_r` 4.4) rises through a round bore in the cover; the cover is lowered over it.
+    - Up stop: its blocks 0.2 under the cover.
+    - Down stop at the full stroke: a new rib in the body under its rear block (the cover's collar is gone).
+    - The button sits at `btn_z` = z_bw + btn_r + 0.3. At the old z 3.1, its lower end would have gone into the bay's back wall when pressed.
+  - **Speed tab:** the carriage's stem is a flat tab (`st_l` 5 × `st_w` 2.6, `st_up` 1.8 above the cover) with grip grooves and an index line. There is no speed knob. The slot is a rounded rectangle long enough for the tab at 1/250 and at B (+1.3 for the lever's lean). The first round-ended slot clipped the tab's corners.
+  - **Pressure pad** printed on the door (`pp_gap`, PROVISIONAL 0). The 2 pins and the glued plate are gone.
+- **Compliant: the wind knob snaps on.** 4 fingers (`kn_t` 0.9, 5 mm long) round its socket, each with a 0.6 lip that clicks into a groove in the spool's shaft just above the cover. A key bar in the socket sits in a slot in the shaft's end. The M2 screw is gone. Assembly strain 1.5 × t × 0.4 / L² = 2.2 % (assert ≤ 2.5 %, once).
+- **Not changed, on purpose:**
+  - The trip lever's pivot stays an M2 pin. Blade 1 lifts that lever as it runs; a printed hinge in the room there (a cartwheel about 8 mm across) would need about 2 N at the dog and would change every speed.
+  - The seesaw's pivot stays a pin: it swings 6.9°, too far for the hinge length that fits (strain over 1 %).
+  - A latch merging the trip lever and the seesaw on flexures was also worked through: its levers sit in different z layers and could not be printed without supports touching the flexures.
+  - The blade springs stay steel: a printed spring creeps while the shutter sits cocked.
+- **Finder:** the open frames are replaced by a closed tunnel in the top cover (`finder_housing`, `finder_cuts`).
+  - **Eyepiece:** a keyhole sunk 0.8 into the back face, with a 2.4 mm peep through its round head.
+  - **Front window:** the 35 mm frame (`fin_o` 14.7 × 19.6 at `fin_D` 28.6), with the 58 mm frame inside on 4 spokes. The spokes now stop at the inner frame, so its middle is clear.
+  - **Position:** `fin_x` -39.5 … -17.5; the window's middle 1.4 above the minimum. That leaves 0.4 mm between the 58 mm view and a Helios-size lens (worked out at each ring of the stand-in, then `chk_finder_58`).
+  - The 35 mm view's corner nearest the lens is always crossed by the barrel: no position on top avoids it (in the README).
+  - The housing stands 24.2 mm above the cover; the old frames stood 25.8.
+- **Look:** `rounded_plate()` rounds the cover's top edge and the bottom plate's bottom edge (`cv_r` 1.2). The renders use a light grey top and bottom and an orange release; printing them grey is optional (paint the undersides black).
+
+**New checks:**
+
+| Check | Result |
+|---|---|
+| chk_release_stop (pressed 2.25 vs the body's rib) | MUST COLLIDE (0.3 mm³) |
+| chk_release_up (lifted 0.25 vs the cover) | MUST COLLIDE (0.5 mm³, 3 bodies) |
+| chk_body_press | EMPTY (the rib and the block share a face at the full stroke) |
+| chk_tab (4 settings × lever down and up vs the cover) | EMPTY |
+| chk_knob | EMPTY: the knob sits on the shaft |
+| chk_knob_hold (knob lifted 0.2) | MUST COLLIDE (4 bodies: every lip catches) |
+| chk_knob_turn (knob turned 8°) | MUST COLLIDE: the key bar drives the shaft |
+| chk_pad_film (a 0.02 slab at the film's back) | MUST COLLIDE (37 mm³ = the pad's area) |
+| chk_finder_58 (the view, 97 % of the frame, out 80 mm, vs the cover, the lens stand-in, the mount ring, the rewind knob) | EMPTY |
+| chk_finder_35 (the same vs the cover without its inner frame, the mount ring and both knobs) | TOUCH only |
+
+**All earlier checks were rerun:** every result is as in Update 2. chk_cover_mech and chk_cover_knobs are now EMPTY: the release stops 0.2 under the cover, and the knobs no longer sit on a collar.
+
+**Mesh check:** all 21 printed parts are watertight single bodies with no bad edges (body, carriage, release, takeup_spool, wind_knob, top_cover, bottom_plate and door re-exported). `plunger`, `release_button`, `speed_knob` and `pressure_plate` are gone. `camera_assembled` (view only) has 14 bodies.
+
+**Not modelled or checked yet:**
+- the felt ring under the release's bore;
+- the knob's snap force (if it's loose, lower `kn_r_lip` by 0.1);
+- the film's drag on the fixed pad (sand it if needed).

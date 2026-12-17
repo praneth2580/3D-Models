@@ -2,7 +2,9 @@
 
 A fully mechanical 35 mm camera you can print: no battery and no electronics. It takes any old **M42 screw-mount SLR lens** (Helios, Pentax Takumar, Zenit and many more) and ordinary **135 film** cassettes. It shoots **half frames, 18 × 24 mm, upright**, so a 36-exposure roll gives about 72 pictures.
 
-The shutter is a printed focal-plane shutter with two blades. Its speeds are **1/250, 1/125, 1/60 and B** (nominal: calibrate them, see below). You wind with a knob: **winding also cocks the shutter**, and the film stops after every frame. Only the 2 blade springs are bought springs; every other spring is a thin arm printed into its part. A frame finder on top has frames for a 58 mm and a 35 mm lens. You focus with the lens's own distance scale.
+The shutter is a printed focal-plane shutter with two blades. Its speeds are **1/250, 1/125, 1/60 and B** (nominal: calibrate them, see below). You wind with a knob: **winding also cocks the shutter**, and the film stops after every frame. Only the 2 blade springs are bought springs; every other spring is a thin arm printed into its part. A **tunnel finder** is built into the top: you look through a peep in a **keyhole-shaped eyepiece** at the back, and the window at the front shows the picture's frame for a 35 mm lens, with an inner frame for a 58 mm lens. You focus with the lens's own distance scale.
+
+**Update 3 (fewer parts, a modern look):** 21 printed parts (was 24) and no glued joints. The release button and its plunger are one part; the speed slider's tab is part of its carriage (no knob); the pressure pad is part of the back door; the wind knob clicks onto its spool with springy fingers (no screw). The open wire-frame finder became the closed tunnel finder, and the top has a rounded edge, a flush round release button and a slider tab. See "Printed springs and snaps" below for which mechanisms are printed flexures and why the shutter's two pivots stay as pins.
 
 **Status:** designed and modelled (v1). Every part has been checked in CAD: assembly, every shutter state, every speed, light paths. Nothing has been printed or built yet. The shutter speeds come from a nominal blade acceleration and **must be calibrated** on the real camera. The canister's sizes are placeholders: **measure** a real one first.
 
@@ -10,13 +12,13 @@ The shutter is a printed focal-plane shutter with two blades. Its speeds are **1
 
 ## How it works (in plain words)
 
-**Light path.** The lens screws into a printed **mount ring**. A thin shim under the ring sets the exact lens-to-film distance (45.46 mm for M42), which is what makes infinity sharp. The light goes through a tunnel to the **gate**, an 18 × 24 mm window. The film lies flat behind the gate, pressed onto its rails by a **pressure plate** on the back door.
+**Light path.** The lens screws into a printed **mount ring**. A thin shim under the ring sets the exact lens-to-film distance (45.46 mm for M42), which is what makes infinity sharp. The light goes through a tunnel to the **gate**, an 18 × 24 mm window. The film lies flat behind the gate, pressed onto it by a **pressure pad** printed on the back door.
 
 **The shutter: two blades, one after the other.** Two flat printed blades run sideways in two thin channels just in front of the film. Each blade is pulled to the right by its own small extension spring.
 - **Cocked:** both blades are pulled back to the left and latched. Blade 1 (nearest the film) covers the frame, and blade 2 sits beside it, overlapping it so no light gets past.
 - **Release:** the release button tips a small seesaw. Its tooth lifts out of a notch in blade 1's head, and blade 1 runs to the right. Now the frame is open.
 - **Trip:** blade 1's head lifts a small "dog" hanging from the **trip lever**. The lever's hook lets go of blade 2, which follows and covers the frame again.
-- **Speed:** how far blade 1 has run when it lifts the dog sets the delay. The **speed knob** slides the dog along the lever (a printed detent clicks it into 4 positions). Near the start gives 1/250, further on 1/125, then 1/60. Both blades start from rest with the same spring, so they move the same way. Every point of the frame is therefore uncovered for the same time: the delay.
+- **Speed:** how far blade 1 has run when it lifts the dog sets the delay. The **speed tab** on top (part of the dog's carriage) slides the dog along the lever (a printed detent clicks it into 4 positions). Near the start gives 1/250, further on 1/125, then 1/60. Both blades start from rest with the same spring, so they move the same way. Every point of the frame is therefore uncovered for the same time: the delay.
 - **B:** at B the release has a short stop. It lands on a pad on the dog's carriage and holds the lever up while you press. Let go, and blade 2 runs.
 
 **Cocking: the wind does it.** There is no cocking knob. Under the sprocket sits a small gear (24 teeth) that turns a **crank** gear (12 teeth) twice as fast, so the crank makes one full turn per frame.
@@ -26,7 +28,20 @@ The shutter is a printed focal-plane shutter with two blades. Its speeds are **1
 - When the stop pawl stops the wind, the crank is at a dead centre (the lever fully right). A little play in the stop doesn't move the lever at all.
 - Winding gets a little stiffer while it cocks (about the first quarter of each frame).
 
-**Springs.** The 2 blade springs are the only bought springs. The trip lever, the latch seesaw and the stop pawl each have a thin printed arm (a "leaf", 0.7 mm thick) with a bump that presses on the cover or the bay's front wall. They bend at most about 1 %, which PETG takes for many thousands of shots. If one feels weak, print that part with a thicker leaf (`lf_t`).
+**Springs.** The 2 blade springs are the only bought springs (a printed spring would creep while the shutter sits cocked, and the speeds would drift). The trip lever, the latch seesaw and the stop pawl each have a thin printed arm (a "leaf", 0.7 mm thick) with a bump that presses on the cover or the bay's front wall. They bend at most about 1 %, which PETG takes for many thousands of shots. If one feels weak, print that part with a thicker leaf (`lf_t`).
+
+**Printed springs and snaps (compliant parts).** Where a part only has to bend a little, the camera uses the plastic's own springiness instead of a separate spring, pin or screw:
+
+| Where | What bends | Replaces |
+|---|---|---|
+| Trip lever, seesaw, stop pawl | A 0.7 mm leaf with a bump | 3 coil springs |
+| Speed carriage | A tongue with a bump that clicks into 4 notches | A detent spring and ball |
+| Back door | Its latch tab, hooked round the body's end | A catch |
+| Wind knob | 4 fingers round its socket clicking into a groove on the spool | The M2 screw (new in Update 3) |
+
+**Why the shutter's two pivots stay as pins:** the trip lever is lifted by the running blade 1. A printed hinge is a spring as well, and with the room there is, it would need about 2 N to bend, close to the blade's own spring. That would slow blade 1 and change every speed. A screw pivot turns with almost no force. The seesaw swings about 7°, more than a printed hinge of the length that fits there can bend without wearing out.
+
+**The finder.** The finder is a closed tunnel in the top cover. At the back, a **keyhole** shape is sunk into the face, and its round head has a 2.4 mm peep through it. Put your eye right at the peep; the keyhole's slot is only a guide for your eye. The window at the front is the frame for a **35 mm** lens; the inner frame, on 4 thin spokes, is for a **58 mm** lens (the Helios 44). The peep fixes where your eye is, so the frames show the same view every time. Like any finder beside the lens, it is a little off at close distances: below about 2 m, aim slightly down and toward the lens.
 
 ![The shutter, step by step](images/fc_shutter.png)
 
@@ -47,34 +62,36 @@ Print everything in **black** PETG (or ASA): it must be opaque.
 | Part | Qty | Notes |
 |---|---|---|
 | `body` | 1 | The main block: film chambers, gate pocket, shutter bay, spring bay, lens boss, hinge, tripod nut pocket |
-| `top_cover` | 1 | Deck with the frame finder, the speed slot and marks, the release's collar |
+| `top_cover` | 1 | Deck with the tunnel finder (keyhole eyepiece, framed window), the speed slot and marks, the release button's bore |
 | `bottom_plate` | 1 | Closes the spring bay; holds the tripod nut in; its block fills the cocking drive's well and carries the crank |
-| `door` | 1 | Back door with a light-trap tongue, hinge knuckles, a springy latch and the film guide at the sprocket |
-| `pressure_plate` | 1 | Glued onto the door's 2 pins |
+| `door` | 1 | Back door with the pressure pad, a light-trap tongue, hinge knuckles, a springy latch and the film guide at the sprocket |
 | `mount_ring` | 1 | M42 × 1 female thread + the aperture pin pusher (`pin_push`) |
 | `gate_plate` | 1 | The gate (18 × 24) and blade 1's channel; film runs on its back |
 | `divider` | 1 | Between the 2 blade channels |
 | `blade1`, `blade2` | 1 each | 0.8 mm blades with heads; print flat, as smooth as possible |
 | `trip_lever` | 1 | With the hook for blade 2, the detent notches and its printed leaf spring |
-| `carriage` | 1 | The speed carriage: slides on the trip lever, with the dog and the B pad |
+| `carriage` | 1 | The speed carriage: slides on the trip lever, with the dog, the B pad and the speed tab that comes up through the cover |
 | `seesaw` | 1 | Blade 1's latch, with its printed leaf spring |
-| `plunger` | 1 | The release: tips the seesaw, stops on the B pad, pushes the stop pawl out |
+| `release` | 1 | The release button and plunger in one: tips the seesaw, stops on the B pad, pushes the stop pawl out |
 | `crank` | 1 | 12-tooth gear + disc + pin (module 0.5 gear: see the print notes) |
 | `slider` | 1 | The yoke round the crank's pin, with the pin for the lever |
 | `cock_lever` | 1 | Upright lever in front of the shutter; its nose cocks blade 1 |
 | `sprocket` | 1 | 8 teeth, 2-notch stop cam on top, the 24-tooth cocking gear underneath |
 | `stop_pawl` | 1 | Slides in 2 rails in front of the cam; printed leaf spring |
 | `takeup_spool` | 1 | With a slit for the film's leader |
-| `wind_knob`, `rewind` | 1 each | The rewind knob and its fork are one part |
-| `speed_knob`, `release_button` | 1 each | Glued onto their stems |
+| `wind_knob`, `rewind` | 1 each | The wind knob clicks onto the spool; the rewind knob and its fork are one part |
 
-All parts together are 204 cm³ solid (259 g). With normal walls and infill, expect about **140–190 g**, roughly **₹900–2,000** at a print service (est.). The body is most of it.
+All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, expect about **150–200 g**, roughly **₹1,000–2,000** at a print service (est.). The body is most of it.
 
 **Print notes:**
 - **Blades:** print flat, at 0.1–0.12 mm layers, black. Hold each one up to a phone torch: no light may come through. If any does, paint it matte black.
 - **Gears** (`sprocket`'s gear and `crank`): module 0.5, so the teeth are small. Ask the service for a resin (SLA) print of the crank, or FDM with a 0.25 mm nozzle; the sprocket can be resin too. Leaves: print the trip lever, seesaw and stop pawl flat as they lie in the model, so each leaf is printed along its length.
 - **Mount ring:** print it first, with its thread axis vertical. Screw a lens in (see "Adjust it" below).
-- **Inside:** paint every inside surface matte black, or use flocking: the bay, the tunnel, the chambers. It stops reflections and leaks.
+- **Inside:** paint every inside surface matte black, or use flocking: the bay, the lens tunnel, the chambers. It stops reflections and leaks.
+- **Two-tone (optional):** the pictures show the top cover and the bottom plate in light grey. If you print them in grey or silver PETG, paint their undersides and the finder's tunnel matte black: 2 mm of a light colour may let light through. All black works the same.
+- **Top cover:** print it the right way up, standing on its flat underside, so the finder stands up. Its tunnel's roof prints as short bridges; no support is needed inside it.
+- **Release:** print it lying on its side (the long blocks flat on the bed), with a little support under the button.
+- **Wind knob:** print it top down, so its 4 fingers stand up.
 
 ## What to buy
 
@@ -82,7 +99,7 @@ All parts together are 204 cm³ solid (259 g). With normal walls and infill, exp
 |---|---|---|---|
 | An M42 lens: Helios 44-2 58 mm f/2 (or any M42 lens) | The lens | 1 | ₹2,500–5,000 used (est.; OLX, camera shops) |
 | Small extension springs (assortment) | The 2 blade springs only: about 4 mm OD, 18–22 mm free, stretched to 51 mm | 1 box | ₹200–450 (est.) |
-| M2 screw assortment (6–20 mm, self-tapping into plastic) | 3 pivots (M2 × 14 for the trip lever, M2 × 10 for the seesaw, M2 × 20 from the front for the cocking lever), 3 gate clamps, 2 spring anchors, 4 + 4 cover and bottom screws, the wind knob (M2 × 10) | 1 box | ₹200–400 (est.) |
+| M2 screw assortment (6–20 mm, self-tapping into plastic) | 3 pivots (M2 × 14 for the trip lever, M2 × 10 for the seesaw, M2 × 20 from the front for the cocking lever), 3 gate clamps, 2 spring anchors, 4 + 4 cover and bottom screws | 1 box | ₹200–400 (est.) |
 | M2.5 × 8 countersunk screws + M2.5 heat-set inserts (3.5 OD) | The mount ring | 4 + 4 | ₹150–300 (est.) |
 | 1/4"-20 hex nut | Tripod socket | 1 | ₹10–30 (est.) |
 | 2 mm steel rod, 60 mm | The door's hinge pin | 1 | ₹30–80 (est.) |
@@ -90,7 +107,7 @@ All parts together are 204 cm³ solid (259 g). With normal walls and infill, exp
 | Matte black paint or flocking sheet | The insides | 1 | ₹150–400 (est.) |
 | 35 mm film (Kodak Gold 200, 36 exp.) | Shooting | 1+ | ₹1,299–2,330 a roll |
 
-**Total without the lens and the film: about ₹2,000–4,000 (est.).** That covers the printing (₹900–2,000) and the hardware (about ₹950–2,000). Buy the screws and nuts on Nagdevi Street, and look on Lamington Road for felt and springs. The website's "What to buy" section has search links for every item.
+**Total without the lens and the film: about ₹2,000–4,000 (est.).** That covers the printing (₹1,000–2,000) and the hardware (about ₹950–2,000). Buy the screws and nuts on Nagdevi Street, and look on Lamington Road for felt and springs. The website's "What to buy" section has search links for every item.
 
 ## Build order
 
@@ -100,16 +117,16 @@ All parts together are 204 cm³ solid (259 g). With normal walls and infill, exp
 4. **Blade springs.** Hook each spring between its blade's lug and an anchor screw in the bottom bay (2 holes each: the second gives more tension).
 5. **Top bay.**
    - **Seesaw:** M2 × 10 pivot.
-   - **Trip lever:** M2 × 14 pivot, with the **carriage** slid on before.
-   - **Plunger:** in its place, with its stem up through the cover.
+   - **Trip lever:** M2 × 14 pivot, with the **carriage** slid on before (its tab up).
+   - **Release:** in its place on the seesaw's right end, its button up.
    - **Stop pawl:** between its 2 rails, its leaf's bump against the bay's front wall.
    - The trip lever's and the seesaw's leaves press on the cover's underside once the cover is on.
-6. **Film transport.** Put in the sprocket (its shaft in the body's bearings) and the take-up spool. Screw the cover on with 4 M2 screws.
-7. **Cocking drive (from below).** Push the cocking lever up the well in front of the shutter and screw its M2 × 20 pivot in from the camera's front. Slide the slider in so its pin enters the lever's slot. Turn the wind knob until the stop pawl stops it, then push the crank up into the slider's slot with its pin on the cassette's side of its axle (the slider then sits fully toward the cassette): that is its rest position. Wind once by hand and check that the lever pushes the blades fully back and returns.
-8. **Knobs.** Glue the speed and release knobs onto their stems. Screw the wind knob to the take-up shaft (M2 × 10). Push the rewind's shaft down through the cover.
+6. **Film transport.** Put in the sprocket (its shaft in the body's bearings) and the take-up spool. Lower the cover so the release button and the speed tab come up through their bore and slot, and screw it on with 4 M2 screws.
+7. **Cocking drive (from below).** Push the cocking lever up the well in front of the shutter and screw its M2 × 20 pivot in from the camera's front. Slide the slider in so its pin enters the lever's slot. Turn the take-up spool's shaft until the stop pawl stops it, then push the crank up into the slider's slot with its pin on the cassette's side of its axle (the slider then sits fully toward the cassette): that is its rest position. Wind once by hand and check that the lever pushes the blades fully back and returns.
+8. **Knobs.** Press the wind knob down onto the take-up spool's shaft, turning it until its key bar drops into the shaft's slot, then push until its fingers click into the groove. Push the rewind's shaft down through the cover. (The release button and the speed tab came up through the cover when it went on.)
 9. **Bottom.** Drop the 1/4"-20 nut into its pocket and screw the bottom plate on: its block closes the well and holds the crank.
-10. **Door.** Hang the door on the 2 mm rod and glue the pressure plate to its pins.
-11. **Light seals.** Stick black felt with a slit under each slot in the cover, and a felt washer round the release's stem.
+10. **Door.** Hang the door on the 2 mm rod. Its pressure pad is printed on it: if the film drags when you wind, sand the pad's face lightly.
+11. **Light seals.** Stick black felt with a slit under the speed slot, and a felt ring (a 9.5 mm hole) under the release's bore. The release's blocks press on it at rest.
 
 **Test without film:**
 - Wind (it cocks), fire at each speed, and watch the gate from the back with the door open.
@@ -144,13 +161,14 @@ All parts together are 204 cm³ solid (259 g). With normal walls and infill, exp
 2. **Blank frames:** fire and wind 3 times to pass the fogged leader.
 3. **Each picture:**
    - Set the speed and the lens's aperture and distance.
-   - Compose in the finder (58 mm lens: the inner frame; 35 mm: the outer edge), and press the release.
+   - Put your eye right at the peep in the keyhole and compose (58 mm lens: the inner frame; 35 mm: the whole window), then press the release.
    - Press the release again, start winding, let go at once, and wind until it stops: that also cocks the shutter for the next picture.
 4. **At the end of the roll:** turn the rewind knob (use its crank pin) until the film comes off the sprocket, then a few more turns. Open the door and take the cassette out.
 
 ## Known issues and next steps
 
 - **The cover's slots open into the shutter bay**, which joins the film's chamber at the sprocket. The felt seals under the slots are **not optional**. Test for light leaks with a roll you don't mind losing.
+- **The finder with a 35 mm lens:** a lens's barrel is wide, so with a 35 mm lens on, it shows in the window's lower corner nearest the lens. Any finder on top would see it; the 58 mm frame is clear of a Helios-size lens (checked in CAD).
 - **No frame counter yet.** Count the winds, or mark the wind knob (one frame = half a turn of the sprocket; the take-up turns less as it fills).
 - **Printed blades:** a smooth, flat print matters. If a blade drags, sand its faces lightly and use a little dry graphite. Aluminium or carbon-fibre blades (cut to the same outline) would be a later upgrade.
 - **Size:** 145.6 × 67 × 32.5 mm (was 151.8 × 68). The cassette, the gate and the shutter's run, the sprocket and the take-up still sit side by side; a much smaller body needs a different kind of shutter.
