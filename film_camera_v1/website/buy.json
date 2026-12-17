@@ -1,6 +1,6 @@
 {
   "title": "What to buy",
-  "sub": "Everything besides the printed parts: the lens, 2 springs, screws, a nut, a rod, light seals and paint, and film. No electronics.",
+  "sub": "Everything besides the printed parts: the lens, the finder's 2 small lenses, 2 springs, screws, a nut, a rod, light seals and paint, and film. No electronics.",
   "groups": [
     {
       "label": "Lens",
@@ -30,8 +30,8 @@
         },
         {
           "name": "M2 screws, 6–20 mm (self-tapping into plastic)",
-          "for": "Pivots (M2 × 14, M2 × 10, and M2 × 20 from the front for the cocking lever), 3 gate clamps, 2 spring anchors, 8 cover and bottom screws",
-          "qty": "about 20",
+          "for": "Pivots (M2 × 14, M2 × 10, and M2 × 20 from the front for the cocking lever), 3 gate clamps, 2 spring anchors, 8 cover and bottom screws (2 of them M2 × 8), 2 countersunk M2 × 6 for the finder's window frame",
+          "qty": "about 22",
           "price": "₹200–400 (est.)",
           "search": "M2 screw assortment self tapping",
           "stores": "hardware",
@@ -63,6 +63,29 @@
           "search": "2mm steel rod",
           "stores": "hardware",
           "local": "Nagdevi Street"
+        }
+      ]
+    },
+    {
+      "label": "Finder lenses",
+      "items": [
+        {
+          "name": "Double-concave lens, 25 mm diameter, −25 mm focal length (the finder's front lens)",
+          "for": "The finder's front lens. Any small concave lens can be used: set ob_f, ob_d and ob_t in film_camera.scad and reprint the top cover",
+          "qty": 1,
+          "price": "₹1,300–4,000 (est.)",
+          "search": "double concave lens 25mm",
+          "stores": "general",
+          "where": "Edmund Optics India (edmundoptics.in), IndiaMART optics sellers (ask for the focal length); or the small concave lens from a used single-use camera's finder"
+        },
+        {
+          "name": "Double-convex lens, 25 mm diameter, 45 mm focal length (a Google Cardboard VR lens)",
+          "for": "The finder's eyepiece (set ep_f, ep_d, ep_te, ep_tc if yours differs)",
+          "qty": "1 (sold in pairs)",
+          "price": "₹150–400 a pair (est.)",
+          "search": "google cardboard lens 25mm 45mm",
+          "stores": "general",
+          "where": "Flipkart / Amazon.in (for example DOMO nHance LNS25S), IndiaMART"
         }
       ]
     },

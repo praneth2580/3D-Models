@@ -43,7 +43,7 @@ FRONT = (-190, -260, 150, -5, -15, 0)
 BACK = (170, 260, 140, -5, 0, -2)
 TOP = (-20, -120, 250, 0, -12, 10)
 MECH = (20, -175, 45, -12, -3, 0)
-FINDER = (70, 150, 95, 22, 0, 36)
+FINDER = (85, 125, 75, 34, 6, 44)   # the eyepiece and its eyecup, from behind
 SPEED = (-25, 55, 95, -25, -2, 33)   # from behind and above, as you hold it: the marks read the right way
 
 # film_camera.scad's ck_s(th) every 10 deg from 0 to 180 (echoed): where the cocking lever's nose has pushed blade 1
@@ -65,7 +65,7 @@ def s_orbit(u):
 
 def s_finder(u):
     cam = mix(BACK, FINDER, ease(u * 1.6))
-    return cam, {}, "Look through the keyhole: a tunnel finder with frames for 35 mm and 58 mm lenses."
+    return cam, {}, "The finder sits inside the raised left end: an eyepiece in a soft eyecup."
 
 def s_load(u):
     door = 150 * ease(u * 1.4)
@@ -107,9 +107,9 @@ def s_speed(u):
 
 def s_exploded(u):
     e = 28 * ease(u * 1.5)
-    cam = orbit((-5, -8, 30), lerp(330, 430, ease(u * 1.5)), lerp(-120, -95, u), lerp(150, 170, ease(u * 1.5)))
+    cam = orbit((-5, -8, 36), lerp(330, 470, ease(u * 1.5)), lerp(-120, -95, u), lerp(150, 185, ease(u * 1.5)))
     return cam, {"SCENE": '"exploded"', "EX": round(e, 2)}, \
-        "21 printed parts, 2 steel springs, M2 screws and a tripod nut. No glue."
+        "23 printed parts, 2 finder lenses, 2 steel springs, M2 screws and a tripod nut. No glue."
 
 def s_end(u):
     return FRONT, {}, ("Free to download and print", "CC BY-NC-SA 4.0")

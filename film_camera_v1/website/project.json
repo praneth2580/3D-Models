@@ -1,7 +1,7 @@
 {
   "title": "Half-Frame Film Camera",
   "tagline": "A fully mechanical 35 mm camera you can print: any M42 lens, 72 half frames a roll, no battery",
-  "summary": "A printed camera for ordinary 135 film and any old M42 screw-mount SLR lens. It shoots upright 18 × 24 mm half frames (about 72 on a 36-exposure roll) through a printed two-blade focal-plane shutter: 1/250, 1/125, 1/60 and B, set by sliding a trip dog along a lever. Winding on also cocks the shutter (a gear under the sprocket, a small crank and a printed lever), and a pawl stops the film after every frame, so there are no accidental double exposures. Only the 2 blade springs are bought; the other springs are thin arms printed into their parts. A tunnel finder built into the top has a keyhole-shaped eyepiece and frames for 35 mm and 58 mm lenses. 21 printed parts, no glue: the release button, the speed tab and the pressure pad are printed as one with the parts they work with, and the wind knob clicks on with springy fingers. No battery, no electronics.",
+  "summary": "A printed camera for ordinary 135 film and any old M42 screw-mount SLR lens. It shoots upright 18 × 24 mm half frames (about 72 on a 36-exposure roll) through a printed two-blade focal-plane shutter: 1/250, 1/125, 1/60 and B, set by sliding a trip dog along a lever. Winding on also cocks the shutter (a gear under the sprocket, a small crank and a printed lever), and a pawl stops the film after every frame, so there are no accidental double exposures. Only the 2 blade springs are bought; the other springs are thin arms printed into their parts. The viewfinder is inside the body: the top rises at the left end into a housing with a small optical finder (a concave front lens and a convex eyepiece, both bought), an eyepiece with a soft eyecup in the back, and frames for 35 mm and 58 mm lenses. 23 printed parts, no glue: the release button, the speed tab and the pressure pad are printed as one with the parts they work with, and the wind knob clicks on with springy fingers. No battery, no electronics.",
   "status": "Designed and modelled (v1, checked in CAD, not printed or built yet). The shutter speeds come from a nominal blade acceleration and must be calibrated on the real camera (phone slow motion); measure a real film cassette before printing the body.",
   "order": 7,
   "eyebrow": "Open-source &middot; 3D-printable &middot; fully mechanical",
@@ -10,15 +10,19 @@
   "poster": "images/fc_video_poster.png",
   "video_title": "How it works",
   "see_title": "How it works",
-  "see_sub": "Two printed blades run sideways just in front of the film. Blade 1 opens the frame; after it has run a set distance, it lifts the trip lever and blade 2 follows to close it again. Where the dog sits on the lever sets that distance, and so the speed. Winding turns a crank that cocks both blades. 145.6 × 67 × 32.5 mm, plus the finder on top and the lens.",
+  "see_sub": "Two printed blades run sideways just in front of the film. Blade 1 opens the frame; after it has run a set distance, it lifts the trip lever and blade 2 follows to close it again. Where the dog sits on the lever sets that distance, and so the speed. Winding turns a crank that cocks both blades. 145.6 × 67 × 32.5 mm, the left end 27 mm higher with the finder inside, plus the lens.",
   "gallery": [
     {
       "src": "images/fc_front.png",
-      "caption": "The camera with an M42 lens (a stand-in): the tunnel finder, the wind knob (it also cocks), the speed tab and the orange release on top, the rewind knob on the left end"
+      "caption": "The camera with an M42 lens (a stand-in): the raised left end with the finder's front window and the rewind knob on top, the wind knob (it also cocks), the speed tab and the orange release"
     },
     {
       "src": "images/fc_finder.png",
-      "caption": "The back: the finder's keyhole eyepiece (look through the peep in its round head), the speed tab in its slot, the flush release button"
+      "caption": "The back: the finder's eyepiece in its soft eyecup, flush with the back door; the speed tab in its slot, the flush release button"
+    },
+    {
+      "src": "images/fc_finder_cut.png",
+      "caption": "The finder cut along its axis: the eyecup and the eyepiece at the back, the tunnel, the printed frame mask and the concave front lens behind its window frame"
     },
     {
       "src": "images/fc_shutter.png",
@@ -55,6 +59,8 @@
         "camera_assembled",
         "body",
         "top_cover",
+        "finder_window",
+        "eyecup",
         "bottom_plate",
         "door",
         "mount_ring"
@@ -106,9 +112,21 @@
     },
     "top_cover": {
       "name": "Top cover",
-      "what": "The deck with the tunnel finder (a keyhole-shaped eyepiece with a peep, a window framed for 35 mm and 58 mm lenses), the speed slot and marks, the release button's bore",
+      "what": "The deck with the finder's housing at the left end (the 2 lenses' bores, the printed frame mask, the tunnel; the rewind knob on top), the speed slot and marks, the release button's bore",
       "qty": 1,
       "material": "PETG (black)"
+    },
+    "finder_window": {
+      "name": "Finder window frame",
+      "what": "Holds the finder's front lens in its bore; 2 countersunk M2 × 6 screws",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "eyecup": {
+      "name": "Eyecup",
+      "what": "Soft cup round the eyepiece: its sleeve clicks into the bore and holds the eyepiece on its ledge",
+      "qty": 1,
+      "material": "TPU 95A (black)"
     },
     "bottom_plate": {
       "name": "Bottom plate",

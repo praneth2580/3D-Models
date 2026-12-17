@@ -198,3 +198,36 @@ Owner: "in the film camera reduce the part count, use complaint mechanism, and m
 - the film's drag on the fixed pad (sand it if needed).
 
 **Later the same day (with the video):** the speed marks on the top cover are in 2 rows. 1/250 and 1/125 are only 3 mm apart, and their labels ran together ("25125"). Now 1/250 and 1/60 are in the first row, 1/125 and B in a second row 3.2 mm further back, text 2.2 mm, each with a short tick by the slot. They read the right way round from behind, as you hold the camera. `top_cover` re-exported (one body, 0 bad edges); chk_cover_mech, chk_tab and chk_finder_58 EMPTY, chk_finder_35 TOUCH, as before.
+
+## Update 4 (2026-12-17): the finder inside the body
+
+Owner: "the view finder should be inside the body, something like this" (a photo of an SLR's back: a rectangular eyepiece in a rubber eyecup, under the top). Chose a **raised left end** and a **real optical finder**.
+
+**Why the body had to grow:** there is no free room inside the old block. The shutter's bay (trip lever, blade heads, channels) fills the top from y 16 to 31, the film runs across the middle, and the cassette's chamber opens at the top at the left. So the top cover rises at the left end (x_L … `th_x1` -18) into a housing, flush with the door's back face (`z_hb` = z_bk - door_t) and the front (z_fr), 27.3 mm above the cover (the old tunnel finder stood 24.2). The rewind knob sits on its top (its shaft 27 mm longer).
+
+**Optics (reversed Galilean):** a double-concave front lens (`ob_f` 25, `ob_d` 25) and a double-convex eyepiece (`ep_f` 45, `ep_d` 25: a Google Cardboard lens), `fin_d` = ep_f - ob_f = 20 apart; magnification 0.56. A printed mask 0.8 behind the front lens's back (`mk_t`) is the field stop. Its window, from the lenses and the eye's place (`eye_r` 18 behind the eyepiece): R = M·t·(d_m + eye_r·(1 - d_m/ep_f)) per half-angle tangent t; 7.74 × 10.32 for 35 mm, 4 corner ticks at 4.67 × 6.23 for 58 mm. Asserts: the spacing >= 8, the tunnel >= 3 long, the eyepiece inside the housing, the window's opening on the lens, the housing past the lenses, the eyecup >= 18 tall and its rim at least 3 mm in front of the eye.
+- **Front lens:** in a bore from the front, on the mask; held by `finder_window` (PETG, 2 countersunk M2 × 6 into pilots).
+- **Eyepiece:** on a ledge (`ep_rl` = ep_d/2 - 1: the lens's curved face rests on the ledge's inner edge; `ep_half(r)` gives its thickness at r). The TPU `eyecup`'s sleeve goes into the bore, its bead clicks into a groove (`ec_g`), and its end presses the lens 0.2.
+- **Cover screws:** the 2 under the housing are M2 × 8 down wells from its top.
+- **Door:** the housing starts 0.3 above the door's top edge, and the eyecup stays above y_dk + 0.8, so the door swings clear.
+
+**New checks:**
+
+| Check | Result |
+|---|---|
+| chk_finder_35 (the 35 mm view, 97 %, out 80 mm, vs the cover, the window frame, the mount ring, both knobs) | EMPTY |
+| chk_finder_58 (the 58 mm view vs the cover, the window frame, the lens stand-in, the mount ring, the rewind knob) | EMPTY |
+| chk_eye (the eye's view cone, a 4 mm pupil, vs the eyecup and the cover) | EMPTY |
+| chk_lens_ob (the front lens vs the cover and the window frame) | TOUCH |
+| chk_lens_ep (the eyepiece vs the cover) | TOUCH (first run: 12.7 mm³; the lens's face crossed the ledge, now `ep_half`) |
+| chk_window (the window frame vs the cover) | EMPTY (it sits in its pocket) |
+| chk_eyecup (the eyecup vs the cover) | TOUCH |
+| chk_eyecup_hold (the eyecup pulled 0.3 back) | MUST COLLIDE (4.0 mm³: the bead catches) |
+| chk_eyecup_lens (the eyecup vs the eyepiece) | MUST COLLIDE (6.0 mm³, 0.2 deep: it holds the lens) |
+| chk_door_open (the door at 0, 20, 60, 100, 150° vs the cover and the eyecup) | EMPTY |
+
+**All earlier checks were rerun** (71 in all): every result is as in Update 3; chk_cover_mech, chk_cover_knobs, chk_rewind and chk_tab EMPTY, chk_cover_body TOUCH.
+
+**Mesh check:** top_cover, rewind, finder_window and eyecup re-exported: each one watertight body, 0 bad edges. 23 printed parts, 237 cm³ solid.
+
+**Not modelled or checked yet:** real lenses (the focal lengths set the frames: measure them); support inside the cover's 2 lens bores when printing; the eyecup's grip in TPU 95A.

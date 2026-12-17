@@ -2,9 +2,11 @@
 
 A fully mechanical 35 mm camera you can print: no battery and no electronics. It takes any old **M42 screw-mount SLR lens** (Helios, Pentax Takumar, Zenit and many more) and ordinary **135 film** cassettes. It shoots **half frames, 18 × 24 mm, upright**, so a 36-exposure roll gives about 72 pictures.
 
-The shutter is a printed focal-plane shutter with two blades. Its speeds are **1/250, 1/125, 1/60 and B** (nominal: calibrate them, see below). You wind with a knob: **winding also cocks the shutter**, and the film stops after every frame. Only the 2 blade springs are bought springs; every other spring is a thin arm printed into its part. A **tunnel finder** is built into the top: you look through a peep in a **keyhole-shaped eyepiece** at the back, and the window at the front shows the picture's frame for a 35 mm lens, with an inner frame for a 58 mm lens. You focus with the lens's own distance scale.
+The shutter is a printed focal-plane shutter with two blades. Its speeds are **1/250, 1/125, 1/60 and B** (nominal: calibrate them, see below). You wind with a knob: **winding also cocks the shutter**, and the film stops after every frame. Only the 2 blade springs are bought springs; every other spring is a thin arm printed into its part. The **viewfinder is inside the body**: the top rises at the left end into a housing with a small **optical finder** (2 bought lenses). You look through an **eyepiece with a soft eyecup** in the camera's back, and see the picture's frame for a 35 mm lens, with corner marks for a 58 mm lens. You focus with the lens's own distance scale.
 
 **Update 3 (fewer parts, a modern look):** 21 printed parts (was 24) and no glued joints. The release button and its plunger are one part; the speed slider's tab is part of its carriage (no knob); the pressure pad is part of the back door; the wind knob clicks onto its spool with springy fingers (no screw). The open wire-frame finder became the closed tunnel finder, and the top has a rounded edge, a flush round release button and a slider tab. See "Printed springs and snaps" below for which mechanisms are printed flexures and why the shutter's two pivots stay as pins.
+
+**Update 4 (the finder inside the body):** the finder box on top became a raised left end of the top cover, flush with the camera's back and front, with a real optical finder inside: a concave front lens and a convex eyepiece, an eyecup on the back (TPU), a window frame at the front. The rewind knob sits on top of it. 23 printed parts.
 
 **Status:** designed and modelled (v1). Every part has been checked in CAD: assembly, every shutter state, every speed, light paths. Nothing has been printed or built yet. The shutter speeds come from a nominal blade acceleration and **must be calibrated** on the real camera. The canister's sizes are placeholders: **measure** a real one first.
 
@@ -41,7 +43,15 @@ The shutter is a printed focal-plane shutter with two blades. Its speeds are **1
 
 **Why the shutter's two pivots stay as pins:** the trip lever is lifted by the running blade 1. A printed hinge is a spring as well, and with the room there is, it would need about 2 N to bend, close to the blade's own spring. That would slow blade 1 and change every speed. A screw pivot turns with almost no force. The seesaw swings about 7°, more than a printed hinge of the length that fits there can bend without wearing out.
 
-**The finder.** The finder is a closed tunnel in the top cover. At the back, a **keyhole** shape is sunk into the face, and its round head has a 2.4 mm peep through it. Put your eye right at the peep; the keyhole's slot is only a guide for your eye. The window at the front is the frame for a **35 mm** lens; the inner frame, on 4 thin spokes, is for a **58 mm** lens (the Helios 44). The peep fixes where your eye is, so the frames show the same view every time. Like any finder beside the lens, it is a little off at close distances: below about 2 m, aim slightly down and toward the lens.
+**The finder.** There is no room for a finder inside the original body: the shutter's mechanism fills its top and the film runs across its middle. So the top cover rises at the camera's left end (as you hold it) into a housing, flush with the back and the front, and the finder is inside it. The rewind knob sits on its top.
+- **Optics:** it's a **reversed Galilean finder**, the kind in most compact cameras: a **concave lens** at the front and a **convex lens** (the eyepiece) at the back, 20 mm apart. Distant things look sharp and about half size (magnification `ob_f / ep_f` = 0.56). There's nothing to focus.
+- **The frame:** a thin printed **mask** right behind the front lens has a window cut to the picture's frame for a **35 mm** lens, and 4 small corner ticks for a **58 mm** lens (the Helios 44). Its size is worked out from the lenses and from where your eye sits (`eye_r`). Seen through the eyepiece the mask is close to your eye, so its edges look a little soft: that is normal for this kind of finder.
+- **Eyepiece and eyecup:** the eyepiece sits in a bore in the back face. A soft TPU **eyecup** pushes into the bore, clicks into a groove, and holds the eyepiece on its ledge; its stepped window frames the eyepiece. Rest your brow on it.
+- **Front:** a printed **window frame** with 2 small screws holds the front lens in.
+- **Parallax:** like any finder beside the lens, it is a little off at close distances: below about 2 m, aim slightly down and toward the lens. With a **35 mm** lens on, the lens's barrel shows in the view's corner nearest the lens (any finder on this side would see it); the 58 mm view is clear.
+![The finder, cut along its axis: eyecup and eyepiece (left), the tunnel, the frame mask and the concave front lens](images/fc_finder_cut.png)
+
+- **The lenses** are bought, and their sizes are settings (`ob_f`, `ob_d`, `ob_t`, `ep_f`, `ep_d`, `ep_te`, `ep_tc`): set them from your lenses and the model moves everything to suit. The checks in the file refuse lenses that don't fit (the eyepiece's focal length must be longer than the front lens's, and their spacing must fit the housing).
 
 ![The shutter, step by step](images/fc_shutter.png)
 
@@ -62,7 +72,9 @@ Print everything in **black** PETG (or ASA): it must be opaque.
 | Part | Qty | Notes |
 |---|---|---|
 | `body` | 1 | The main block: film chambers, gate pocket, shutter bay, spring bay, lens boss, hinge, tripod nut pocket |
-| `top_cover` | 1 | Deck with the tunnel finder (keyhole eyepiece, framed window), the speed slot and marks, the release button's bore |
+| `top_cover` | 1 | Deck with the finder's housing at the left end (the lenses' bores, the frame mask, the tunnel), the speed slot and marks, the release button's bore |
+| `finder_window` | 1 | Window frame at the front: holds the front lens (2 M2 × 6 countersunk screws) |
+| `eyecup` | 1 | **TPU** (flexible): pushes into the eyepiece's bore and holds the eyepiece in; rest your brow on it |
 | `bottom_plate` | 1 | Closes the spring bay; holds the tripod nut in; its block fills the cocking drive's well and carries the crank |
 | `door` | 1 | Back door with the pressure pad, a light-trap tongue, hinge knuckles, a springy latch and the film guide at the sprocket |
 | `mount_ring` | 1 | M42 × 1 female thread + the aperture pin pusher (`pin_push`) |
@@ -81,7 +93,7 @@ Print everything in **black** PETG (or ASA): it must be opaque.
 | `takeup_spool` | 1 | With a slit for the film's leader |
 | `wind_knob`, `rewind` | 1 each | The wind knob clicks onto the spool; the rewind knob and its fork are one part |
 
-All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, expect about **150–200 g**, roughly **₹1,000–2,000** at a print service (est.). The body is most of it.
+All 23 parts together are 237 cm³ solid (about 300 g). With normal walls and infill, expect about **170–220 g**, roughly **₹1,100–2,300** at a print service (est.). The body is most of it.
 
 **Print notes:**
 - **Blades:** print flat, at 0.1–0.12 mm layers, black. Hold each one up to a phone torch: no light may come through. If any does, paint it matte black.
@@ -89,7 +101,8 @@ All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, 
 - **Mount ring:** print it first, with its thread axis vertical. Screw a lens in (see "Adjust it" below).
 - **Inside:** paint every inside surface matte black, or use flocking: the bay, the lens tunnel, the chambers. It stops reflections and leaks.
 - **Two-tone (optional):** the pictures show the top cover and the bottom plate in light grey. If you print them in grey or silver PETG, paint their undersides and the finder's tunnel matte black: 2 mm of a light colour may let light through. All black works the same.
-- **Top cover:** print it the right way up, standing on its flat underside, so the finder stands up. Its tunnel's roof prints as short bridges; no support is needed inside it.
+- **Top cover:** print it the right way up, standing on its flat underside, so the finder's housing stands up. The lenses' bores are horizontal holes: ask for support inside the 2 big bores, or print with "support on build plate only" off and accept a rough top in them (the lenses only touch their ledges). The mask's corner ticks print as short bridges.
+- **Eyecup:** TPU (95A), rim down. **Window frame:** flat, black.
 - **Release:** print it lying on its side (the long blocks flat on the bed), with a little support under the button.
 - **Wind knob:** print it top down, so its 4 fingers stand up.
 
@@ -99,7 +112,9 @@ All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, 
 |---|---|---|---|
 | An M42 lens: Helios 44-2 58 mm f/2 (or any M42 lens) | The lens | 1 | ₹2,500–5,000 used (est.; OLX, camera shops) |
 | Small extension springs (assortment) | The 2 blade springs only: about 4 mm OD, 18–22 mm free, stretched to 51 mm | 1 box | ₹200–450 (est.) |
-| M2 screw assortment (6–20 mm, self-tapping into plastic) | 3 pivots (M2 × 14 for the trip lever, M2 × 10 for the seesaw, M2 × 20 from the front for the cocking lever), 3 gate clamps, 2 spring anchors, 4 + 4 cover and bottom screws | 1 box | ₹200–400 (est.) |
+| M2 screw assortment (6–20 mm, self-tapping into plastic) | 3 pivots (M2 × 14 for the trip lever, M2 × 10 for the seesaw, M2 × 20 from the front for the cocking lever), 3 gate clamps, 2 spring anchors, 4 + 4 cover and bottom screws (the 2 under the finder's housing M2 × 8), 2 countersunk M2 × 6 for the finder's window frame | 1 box | ₹200–400 (est.) |
+| Finder front lens: double-concave, 25 mm dia, −25 mm focal length (or any concave lens: set `ob_*`) | The finder | 1 | ₹1,300–4,000 (est.; Edmund Optics India, or IndiaMART optics sellers: ask for the focal length) |
+| Finder eyepiece: double-convex, 25 mm dia, 45 mm focal length (a Google Cardboard VR lens) | The finder | 1 (they come in pairs) | ₹150–400 a pair (est.; Flipkart, Amazon.in, IndiaMART) |
 | M2.5 × 8 countersunk screws + M2.5 heat-set inserts (3.5 OD) | The mount ring | 4 + 4 | ₹150–300 (est.) |
 | 1/4"-20 hex nut | Tripod socket | 1 | ₹10–30 (est.) |
 | 2 mm steel rod, 60 mm | The door's hinge pin | 1 | ₹30–80 (est.) |
@@ -107,7 +122,7 @@ All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, 
 | Matte black paint or flocking sheet | The insides | 1 | ₹150–400 (est.) |
 | 35 mm film (Kodak Gold 200, 36 exp.) | Shooting | 1+ | ₹1,299–2,330 a roll |
 
-**Total without the lens and the film: about ₹2,000–4,000 (est.).** That covers the printing (₹1,000–2,000) and the hardware (about ₹950–2,000). Buy the screws and nuts on Nagdevi Street, and look on Lamington Road for felt and springs. The website's "What to buy" section has search links for every item.
+**Total without the lens and the film: about ₹3,500–8,500 (est.).** That covers the printing (₹1,100–2,300), the hardware (about ₹950–2,000) and the finder's 2 lenses (about ₹1,450–4,400). The concave lens is the costly one: a cheap source is the finder of a used single-use (disposable) camera, which has a small concave and a small convex lens; measure them and set `ob_*` and `ep_*` (photo labs often give the empty shells away). Buy the screws and nuts on Nagdevi Street, and look on Lamington Road for felt and springs. The website's "What to buy" section has search links for every item.
 
 ## Build order
 
@@ -123,10 +138,11 @@ All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, 
    - The trip lever's and the seesaw's leaves press on the cover's underside once the cover is on.
 6. **Film transport.** Put in the sprocket (its shaft in the body's bearings) and the take-up spool. Lower the cover so the release button and the speed tab come up through their bore and slot, and screw it on with 4 M2 screws.
 7. **Cocking drive (from below).** Push the cocking lever up the well in front of the shutter and screw its M2 × 20 pivot in from the camera's front. Slide the slider in so its pin enters the lever's slot. Turn the take-up spool's shaft until the stop pawl stops it, then push the crank up into the slider's slot with its pin on the cassette's side of its axle (the slider then sits fully toward the cassette): that is its rest position. Wind once by hand and check that the lever pushes the blades fully back and returns.
-8. **Knobs.** Press the wind knob down onto the take-up spool's shaft, turning it until its key bar drops into the shaft's slot, then push until its fingers click into the groove. Push the rewind's shaft down through the cover. (The release button and the speed tab came up through the cover when it went on.)
-9. **Bottom.** Drop the 1/4"-20 nut into its pocket and screw the bottom plate on: its block closes the well and holds the crank.
-10. **Door.** Hang the door on the 2 mm rod. Its pressure pad is printed on it: if the film drags when you wind, sand the pad's face lightly.
-11. **Light seals.** Stick black felt with a slit under the speed slot, and a felt ring (a 9.5 mm hole) under the release's bore. The release's blocks press on it at rest.
+8. **Knobs.** Press the wind knob down onto the take-up spool's shaft, turning it until its key bar drops into the shaft's slot, then push until its fingers click into the groove. Push the rewind's shaft down through the finder's housing. (The release button and the speed tab came up through the cover when it went on.)
+9. **Finder.** Paint the finder's tunnel and the mask matte black. Drop the front lens into its bore from the front (it rests on the mask) and screw the window frame over it with 2 countersunk M2 × 6. From the back, drop the eyepiece into its bore and push the eyecup in until its bead clicks into the groove: it holds the eyepiece on its ledge. Look through it at something far away: it should be sharp. If it isn't, your lenses' focal lengths differ from the settings; measure them (focus the sun or a window on paper for the convex one) and reprint the cover with the right `ob_f` and `ep_f`.
+10. **Bottom.** Drop the 1/4"-20 nut into its pocket and screw the bottom plate on: its block closes the well and holds the crank.
+11. **Door.** Hang the door on the 2 mm rod. Its pressure pad is printed on it: if the film drags when you wind, sand the pad's face lightly.
+12. **Light seals.** Stick black felt with a slit under the speed slot, and a felt ring (a 9.5 mm hole) under the release's bore. The release's blocks press on it at rest.
 
 **Test without film:**
 - Wind (it cocks), fire at each speed, and watch the gate from the back with the door open.
@@ -161,14 +177,15 @@ All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, 
 2. **Blank frames:** fire and wind 3 times to pass the fogged leader.
 3. **Each picture:**
    - Set the speed and the lens's aperture and distance.
-   - Put your eye right at the peep in the keyhole and compose (58 mm lens: the inner frame; 35 mm: the whole window), then press the release.
+   - Rest your brow on the eyecup and compose (58 mm lens: inside the 4 corner marks; 35 mm: the whole window), then press the release.
    - Press the release again, start winding, let go at once, and wind until it stops: that also cocks the shutter for the next picture.
 4. **At the end of the roll:** turn the rewind knob (use its crank pin) until the film comes off the sprocket, then a few more turns. Open the door and take the cassette out.
 
 ## Known issues and next steps
 
 - **The cover's slots open into the shutter bay**, which joins the film's chamber at the sprocket. The felt seals under the slots are **not optional**. Test for light leaks with a roll you don't mind losing.
-- **The finder with a 35 mm lens:** a lens's barrel is wide, so with a 35 mm lens on, it shows in the window's lower corner nearest the lens. Any finder on top would see it; the 58 mm frame is clear of a Helios-size lens (checked in CAD).
+- **The finder with a 35 mm lens:** a lens's barrel is wide, so with a 35 mm lens on, it shows in the view's lower corner nearest the lens. Any finder beside the lens would see it; the 58 mm view is clear of a Helios-size lens (checked in CAD).
+- **The finder's lenses are placeholders until measured:** the frames are worked out from their focal lengths. Measure yours and set `ob_*` / `ep_*` before printing the top cover. The frame's size also changes a little with how far your eye is from the eyepiece (`eye_r`, 18 mm): about 4 % for every 2 mm.
 - **No frame counter yet.** Count the winds, or mark the wind knob (one frame = half a turn of the sprocket; the take-up turns less as it fills).
 - **Printed blades:** a smooth, flat print matters. If a blade drags, sand its faces lightly and use a little dry graphite. Aluminium or carbon-fibre blades (cut to the same outline) would be a later upgrade.
 - **Size:** 145.6 × 67 × 32.5 mm (was 151.8 × 68). The cassette, the gate and the shutter's run, the sprocket and the take-up still sit side by side; a much smaller body needs a different kind of shutter.
@@ -177,7 +194,7 @@ All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, 
 
 ## Files
 
-- `film_camera.scad`: the whole camera (OpenSCAD 2021.01). Set `PART` to export a part (`PART="none"` only checks the asserts). Views: `assembled`, `view_mech`, `view_top`, `view_back`, `camera_assembled`.
+- `film_camera.scad`: the whole camera (OpenSCAD 2021.01). Set `PART` to export a part (`PART="none"` only checks the asserts). Views: `assembled`, `view_mech`, `view_top`, `view_back`, `view_finder` (cut along the finder), `camera_assembled`.
   - Checks: `chk_*` parts, listed in `CAD_QA.md`.
   - The frame: x right as you hold it, y up, z toward the subject. Outputs are mirrored in x at the end (see the file's header).
 - `parts/`: binary STLs of every part.

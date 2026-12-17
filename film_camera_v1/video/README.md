@@ -6,7 +6,7 @@
 |---|---|
 | 0–2.5 s | Title |
 | 2.5–7.5 s | Orbit: from the lens round to the back |
-| 7.5–10.5 s | The keyhole eyepiece of the tunnel finder |
+| 7.5–10.5 s | The finder's eyepiece and eyecup in the raised left end |
 | 10.5–14 s | Loading: the door swings open on the cassette, the film and the take-up spool |
 | 14–19 s | Winding (top cover off): one crank turn moves the film one frame and cocks the shutter |
 | 19–26 s | The shutter in slow motion at 1/60: the release frees blade 1, blade 1 lifts the dog, blade 2 follows |

@@ -8,8 +8,8 @@
 
   How it works (plain words):
     - The lens screws into the front. Focus and aperture are set on the lens itself (scale focusing: read the
-      distance off the lens); a tunnel finder built into the top (a keyhole-shaped eyepiece at the back, a framed
-      window at the front) shows roughly what's in the picture.
+      distance off the lens); an optical finder in the raised left end of the top (2 small bought lenses, an
+      eyepiece with a soft eyecup at the back) shows what's in the picture.
     - SHUTTER: two identical printed blades slide sideways just in front of the film, each pulled by its own small
       spring. When cocked, blade 1 covers the frame and blade 2 waits beside it. Press the release: blade 1 runs
       off the frame (opening it); after it has run a set distance it lifts the TRIP LEVER, which lets blade 2 go,
@@ -143,9 +143,25 @@ dk_t = 2.0;
 bp_t = 2.0;
 door_t = 2.5;
 boss_r = 27;
-fin_x = [-39.5, -17.5]; // the finder's housing on the top cover (x): far enough from the lens that a 58 mm lens stays out of its view
-fin_wall = 1.6;         // its walls
-fin_r = 3.5;            // its top corners' radius
+// The finder: the top cover rises at the body's left end into a housing with a small optical finder inside, a reversed
+// Galilean as in compact cameras: a concave front lens, a convex eyepiece, spaced so distant things look sharp and
+// smaller. The picture's frame is a printed mask right behind the front lens. The lenses are bought: set their sizes.
+fin_c = -36;            // the finder's axis (x): left of the lens (a 58 mm lens stays out of its view), right of the rewind shaft
+th_x1 = -18;            // the top housing's right end (it runs from the body's left end)
+th_r = 3.5;             // its top edges' radius
+fin_wall = 1.5;
+ob_f = 25;              // SELECT: the front (concave) lens's focal length, as a positive number (25 mm dia x -25 mm FL: README)
+ob_d = 25;              // MEASURE: its diameter
+ob_t = 8.9;             // MEASURE: its edge thickness (a double-concave lens is thickest at its edge)
+ob_tc = 2.5;            // MEASURE: its centre thickness (pictures only)
+ep_f = 45;              // SELECT: the eyepiece's focal length (a Google Cardboard lens: 25 mm dia, 45 mm FL)
+ep_d = 25;              // MEASURE: its diameter
+ep_te = 2.0;            // MEASURE: its edge thickness
+ep_tc = 5.0;            // MEASURE: its centre thickness
+eye_r = 18;             // your eye's pupil behind the eyepiece, brow on the eyecup: the frames are drawn for this
+wf_t = 1.2;             // the window frame at the front (holds the front lens; 2 M2 countersunk screws)
+mk_t = 0.8;             // the frame mask behind the front lens
+ec_d = 7;               // the eyecup's depth behind the housing's back face
 cv_r = 1.2;             // the top cover's and the bottom plate's rounded outer edge
 btn_r = 4.4;            // the release button (one part with the plunger), in a bore in the cover
 btn_up = 2.4;           // ... standing this far above the cover at rest
@@ -687,9 +703,9 @@ module wind_knob(up = 0) translate([x_tc, kn_y0 + up, z_tc]) rotate([-90, 0, 0])
     }
     translate([-2.6, -0.35, kn_root + 0.2]) cube([5.2, 0.7, kn_sock - kn_root - 0.2 + 0.01]);           // the key bar
 }
-module rewind(up = 0) {   // knob + fork in one part; pull it up to load
+module rewind(up = 0) {   // knob + fork in one part; pull it up to load. The knob sits on the finder's housing
     translate([x_cc, up, z_cc]) {
-        translate([0, y_dk + dk_t + 0.3, 0]) rotate([-90, 0, 0]) difference() {
+        translate([0, th_top + 0.3, 0]) rotate([-90, 0, 0]) difference() {
             union() {
                 translate([0, 0, 0]) knob(9.5, 7, 20);
                 translate([5, 0, 7]) cylinder(r = 1.6, h = 3.0, $fn = 16);   // crank pin to turn it fast
@@ -697,7 +713,7 @@ module rewind(up = 0) {   // knob + fork in one part; pull it up to load
         }
         translate([0, cart_h / 2 + 0.5, 0]) rotate([-90, 0, 0]) difference() {
             union() {
-                cylinder(r = 2.4, h = y_dk + dk_t - cart_h / 2 + 0.4 - 0.5, $fn = 24);   // shaft
+                cylinder(r = 2.4, h = th_top - cart_h / 2 + 0.4 - 0.5, $fn = 24);   // shaft (up through the finder's housing)
                 translate([0, 0, 0.0]) cylinder(r = fork_d / 2 - 0.4, h = 3, $fn = 24);
             }
             translate([-fork_d, -fork_bar / 2 - 0.25, -1]) cube([2 * fork_d, fork_bar + 0.5, 3.6]);   // the fork's slot
@@ -860,7 +876,7 @@ module mount_ring() {
     }
 }
 
-// ========================= TOP COVER (with the finder) =========================
+// ========================= TOP COVER (with the finder's housing) =========================
 spd_y = y_dk + dk_t;
 module cover_outline() body_outline_xz();
 spd_z = 10.4;
@@ -877,17 +893,20 @@ module top_cover() {
     difference() {
         union() {
             rounded_plate(y_dk, y_dk + dk_t, cv_r);
-            finder_housing();
+            top_housing();
         }
         finder_cuts();
         // holes and slots
-        ycyl(x_cc, z_cc, y_dk - 1, spd_y + 1, 2.7, 24);                       // rewind shaft
+        ycyl(x_cc, z_cc, y_dk - 1, th_top + 1, 2.7, 24);                      // rewind shaft (through the housing)
         ycyl(x_tc, z_tc, y_dk - 1, spd_y + 1, 2.8, 24);                       // wind shaft
         ycyl(btn_x, btn_z, y_dk - 1, spd_y + 1, btn_r + 0.2, 48);             // the release button's bore
         // the speed slot: the tab leans toward +x when the trip lever lifts, so the slot runs on past B
         translate([(st_x[0] + st_x[1]) / 2, y_dk - 1, spd_z]) rotate([-90, 0, 0]) linear_extrude(dk_t + 2)
             rrect([st_x[1] - st_x[0] + st_l + 0.6, st_w + 0.6], 0.4);
-        for (p = cover_screws()) { ycyl(p[0], p[1], y_dk - 1, spd_y + 1, 1.1, 12); ycyl(p[0], p[1], spd_y - 1.2, spd_y + 1, 2.1, 12); }
+        for (p = cover_screws()) let(hi = p[0] < th_x1 ? th_top : spd_y) {   // the 2 under the housing: M2 x 8 down a well
+            ycyl(p[0], p[1], y_dk - 1, hi + 1, 1.1, 12);
+            ycyl(p[0], p[1], p[0] < th_x1 ? y_dk + 3 : spd_y - 1.2, hi + 1, 2.1, 12);
+        }
         // speed marks
         // in 2 rows (1/250 and 1/125 are only 3 mm apart), each with a short tick by the slot
         for (i = [0:3]) {
@@ -898,51 +917,132 @@ module top_cover() {
         }
     }
 }
-// THE FINDER: a closed tunnel built into the top cover. Look through the peep in the keyhole-shaped eyepiece at the back;
-// the window at the front is the picture's frame for a 35 mm lens, the inner frame (on 4 thin spokes) for a 58 mm lens.
-// The peep fixes where your eye is, so the frames stay true: put your eye right at it.
-fin_D = (z_fr - 0.6) - (z_bk + 0.8);   // peep to frame
-fin_c = (fin_x[0] + fin_x[1]) / 2;
-function fr(f) = [frame_w * fin_D / f, frame_h * fin_D / f];
+// THE FINDER (in place of the earlier tunnel finder). The eye looks through the eyepiece and the front lens: a reversed
+// Galilean finder (M = ob_f / ep_f, about 0.56: distant things look smaller and sharp; no focusing). The field's edge is
+// the printed mask right behind the front lens: its window is the frame for a 35 mm lens, 4 corner ticks the frame for
+// 58 mm. Seen through the eyepiece the mask is near, so the frame's edges look soft: that's normal for this kind of finder.
+z_hb = z_bk - door_t;                      // the housing's back face: flush with the closed door
+fin_M = ob_f / ep_f;                       // magnification
+fin_d = ep_f - ob_f;                       // the lenses' spacing: the eyepiece's focus falls on the front lens's
+z_wf = z_fr - wf_t;                        // the window frame's back = the front lens's front edge
+z_ob = z_wf - ob_t / 2;                    // the front lens's middle
+z_mk = z_wf - ob_t - mk_t / 2;             // the mask's middle (the front lens rests on it)
+z_ep = z_ob - fin_d;                       // the eyepiece's middle
+// the eyepiece's half thickness at radius r (its surfaces curve right to the edge, as on most cheap lenses)
+function ep_half(r) = r >= ep_d / 2 ? ep_te / 2 : ep_te / 2 + (ep_tc - ep_te) / 2 * min(1, (ep_d / 2 - r) / (ep_d / 4));
+ep_rl = ep_d / 2 - 1.0;                    // the ledge's hole: the lens rests on its inner edge
+ep_rs = ep_d / 2 - 1.3;                    // the eyecup's sleeve: its inner edge presses the lens's back
+z_el = z_ep + ep_half(ep_rl);              // the eyepiece's ledge
+d_m = z_mk - z_ep;                         // mask to eyepiece
+// the mask's half size for a field half-angle with tangent t: the eye (eye_r behind the eyepiece) sees the mask through
+// the eyepiece (a virtual image d_m ep_f / (ep_f - d_m) in front of it, magnified ep_f / (ep_f - d_m)), and the finder
+// turns real angles into angles M times smaller
+function fin_R(t) = fin_M * t * (d_m + eye_r * (1 - d_m / ep_f));
+function fr(f) = [2 * fin_R(frame_w / 2 / f), 2 * fin_R(frame_h / 2 / f)];
 fin_o = fr(35); fin_i = fr(58);
-fin_y = spd_y + fin_wall + 1.4 + fin_o[1] / 2;       // the window's middle (raised 1 mm more so a 58 mm lens's barrel stays out of the view)
-fin_top = fin_y + fin_o[1] / 2 + fin_wall;
-assert(fin_x[1] - fin_x[0] >= fin_o[0] + 2 * fin_wall + 1.0, "the finder's housing must be wider than its window");
-module fin_profile(d) hull() {   // the housing's cross-section (x, y), inset d
-    for (x = [fin_x[0] + fin_r, fin_x[1] - fin_r]) translate([x, fin_top - fin_r]) circle(r = fin_r - d, $fn = 32);
-    translate([fin_x[0] + d, spd_y - 0.6]) square([fin_x[1] - fin_x[0] - 2 * d, 0.6]);
+fin_Rb = max(ep_d, ob_d) / 2 + 0.15;       // the bigger lens's bore
+fin_y = y_dk + 1.0 + fin_Rb;               // the finder's axis: that bore 1 mm above the body's top
+th_top = fin_y + fin_Rb + 3.0;             // the housing's top
+wf_o = fin_o + [7, 7];                     // the window frame's opening: the mask plus the eye's bundle (about 9 mm wide at the front lens)
+wf_size = [ob_d + 9, ob_d + 1.3];          // the window frame's plate
+wf_sx = ob_d / 2 + 2.7;                    // its 2 screws (x from the axis)
+ec_h = 2 * min(fin_y - y_dk - 0.8, th_top - th_r - 0.3 - fin_y);   // the eyecup: clear of the door below, of the rounded top above
+ec_w = 30; ec_wall = 2.4; ec_pt = 1.6; ec_g = 1.2;
+ap_i = [9, 11]; ap_o = [13, 15];           // its stepped window (inner at the face, outer toward your eye)
+z_eye = z_ep - eye_r;
+assert(fin_d >= 8, "the eyepiece's focal length must be longer than the front lens's, by 8 mm or more");
+assert(z_mk - mk_t / 2 - (z_el + 1) >= 3, "the finder is too long for the housing: pick lenses with less spacing (ep_f - ob_f)");
+assert(z_ep - ep_tc / 2 >= z_hb + 0.5, "the eyepiece's back must stay inside the housing (room for the eyecup)");
+assert(norm(wf_o / 2) <= ob_d / 2 - 0.5 + 3 * (sqrt(2) - 1) + 0.5, "the window's opening must stay on the front lens");
+assert(fin_c + fin_Rb + fin_wall <= th_x1 - 0.5 && fin_c + wf_size[0] / 2 + 0.15 <= th_x1 - 0.5, "the housing must reach past the lenses and the window frame");
+assert(ec_h >= 18, "too little room for the eyecup");
+assert(z_hb - ec_d >= z_eye + 3, "the eyecup's rim must sit in front of the eye's pupil (eye_r or ec_d)");
+echo(str("FINDER: magnification ", fin_M, ", lens spacing ", fin_d, ", mask window (35 mm) ", fin_o, ", 58 mm frame ", fin_i,
+         ", axis ", fin_y, ", housing top ", th_top, " (", th_top - spd_y, " above the cover)"));
+
+module th_outline() intersection() {   // the housing seen from above: the body's outline, its back flush with the door
+    hull() { body_outline_xz(); translate([x_L + 1.5, z_hb + 1.5]) circle(r = 1.5, $fn = 16); translate([th_x1, z_hb]) square([1, 2]); }
+    translate([x_L - 1, z_hb - 1]) square([th_x1 - x_L + 1, z_fr - z_hb + 2]);
 }
-module finder_housing() hull() {
-    translate([0, 0, z_bk + 0.8]) linear_extrude(z_fr - z_bk - 1.6) fin_profile(0);
-    translate([0, 0, z_bk]) linear_extrude(z_fr - z_bk) fin_profile(0.8);   // chamfered ends
+module top_housing() hull() {   // from just above the door's top edge to th_top, its top edges rounded
+    n = 6;
+    for (i = [1:n]) let(a = 90 * i / n, yy = th_r * (1 - sin(a)), inset = th_r * (1 - cos(a)))
+        xz_extrude(th_top - yy - 0.01, th_top - yy) offset(delta = -inset) th_outline();
+    xz_extrude(y_dk + 0.3, th_top - th_r) th_outline();
 }
-module keyhole_2d() {            // the eyepiece's outline: a round head round the peep, a flared slot under it
-    circle(d = 6.4, $fn = 40);
-    polygon([[-1.2, -2], [1.2, -2], [2.4, -8.2], [-2.4, -8.2]]);
+module mask_2d() difference() {   // the mask's opening: the 35 mm window less the 58 mm frame's 4 corner ticks
+    rrect(fin_o, 0.3);
+    for (sx = [-1, 1], sy = [-1, 1]) {
+        translate([sx > 0 ? fin_i[0] / 2 - 1.6 : -fin_o[0] / 2 - 1, sy * fin_i[1] / 2 - 0.4]) square([fin_o[0] / 2 - fin_i[0] / 2 + 2.6, 0.8]);   // to the window's side
+        translate([sx * fin_i[0] / 2 - 0.4, sy > 0 ? fin_i[1] / 2 - 1.6 : -fin_i[1] / 2 - 0.4]) square([0.8, 2.0]);
+    }
 }
 module finder_cuts() {
-    // the tunnel: from just inside the front window back to the peep (it prints as short bridges across its top)
+    // front: the window frame's pocket and its 2 screws, the front lens's bore, the mask
+    translate([fin_c, fin_y, z_wf]) linear_extrude(wf_t + 1) rrect(wf_size + [0.3, 0.3], 6);
+    for (sx = [-1, 1]) zcyl(fin_c + sx * wf_sx, fin_y, z_wf - 5, z_wf + 0.01, 0.8, 12);
+    zcyl(fin_c, fin_y, z_wf - ob_t, z_wf + 0.01, ob_d / 2 + 0.15, 96);
+    translate([fin_c, fin_y, z_mk - mk_t / 2 - 0.01]) linear_extrude(mk_t + 0.02) mask_2d();
+    // the tunnel from the mask back to the eyepiece's ledge (paint it matt black inside)
     hull() {
-        translate([fin_c, fin_y, z_fr - 1.2]) linear_extrude(0.01) rrect(fin_o + [0.6, 0.6], 0.8);
-        translate([fin_c, fin_y, z_bk + 1.6]) linear_extrude(0.01) square([3, 3], center = true);
+        translate([fin_c, fin_y, z_mk - mk_t / 2 - 0.3]) linear_extrude(0.31) rrect(fin_o + [0.8, 0.8], 0.5);
+        translate([fin_c, fin_y, z_el + 1.0]) cylinder(r = ep_rl, h = 0.01, $fn = 96);
     }
-    // the front window, its frames 0.4 back from the face
-    translate([fin_c, fin_y, z_fr - 1.21]) difference() {
-        linear_extrude(2) rrect(fin_o, 0.8);
-        translate([0, 0, -0.01]) linear_extrude(0.82) union() {
-            difference() { square(fin_i + [1.6, 1.6], center = true); square(fin_i, center = true); }   // the 58 mm frame
-            for (a = [0, 90, 180, 270]) rotate(a) translate([(a % 180 == 0 ? fin_i[0] : fin_i[1]) / 2, -0.3]) square([40, 0.6]);   // its 4 spokes (the middle stays clear)
-        }
+    zcyl(fin_c, fin_y, z_el - 0.01, z_el + 1.01, ep_rl, 96);                // the ledge
+    zcyl(fin_c, fin_y, z_hb - 1, z_el, ep_d / 2 + 0.15, 96);                  // the eyepiece's bore, from the back
+    translate([fin_c, fin_y, z_hb + ec_g]) difference() {                    // the groove for the eyecup's bead
+        cylinder(r = ep_d / 2 + 0.45, h = 0.8, $fn = 96); translate([0, 0, -1]) cylinder(r = ep_d / 2, h = 3, $fn = 96);
     }
-    translate([fin_c, fin_y, z_fr - 0.4]) linear_extrude(1) offset(0.6) rrect(fin_o, 0.8);           // a shallow bezel round the window
-    // the eyepiece: a keyhole sunk 0.8 into the back face, the peep (2.4 mm) through its round head
-    translate([fin_c, fin_y, z_bk - 1]) linear_extrude(1.8) keyhole_2d();
-    translate([fin_c, fin_y, z_bk - 1]) cylinder(d = 2.4, h = 3.0, $fn = 24);
 }
-// the view through the finder for a lens of focal length f, out to d in front of the window: checked against the lens
-module finder_view(f, d = 80, k = 1) hull() {   // k: scale (0.97: just inside the window's edge, which IS the frame)
-    translate([fin_c, fin_y, z_bk + 0.8]) cube(0.02, center = true);
-    translate([fin_c, fin_y, z_fr - 0.6 + d]) linear_extrude(0.01) square(k * fr(f) * (fin_D + d) / fin_D, center = true);
+// the front window's frame: holds the front lens in its bore (2 M2 x 6 countersunk screws)
+module finder_window() difference() {
+    translate([fin_c, fin_y, z_wf]) linear_extrude(wf_t) rrect(wf_size, 6);
+    translate([fin_c, fin_y, z_wf - 1]) linear_extrude(wf_t + 2) rrect(wf_o, 3);
+    for (sx = [-1, 1]) translate([fin_c + sx * wf_sx, fin_y, z_wf - 0.01]) cylinder(r1 = 1.1, r2 = 2.0, h = wf_t + 0.02, $fn = 16);
+}
+// the eyecup (TPU): a soft cup round the eyepiece; its sleeve goes into the bore, its bead clicks into the groove, and its
+// front end holds the eyepiece on its ledge (0.2 mm squeeze)
+module eyecup() difference() {
+    union() {
+        translate([fin_c, fin_y, z_hb - ec_pt]) linear_extrude(ec_pt) rrect([ec_w, ec_h], 6);
+        hull() {
+            translate([fin_c, fin_y, z_hb - ec_d + 1]) linear_extrude(ec_d - 1 - ec_pt + 0.01) rrect([ec_w, ec_h], 6);
+            translate([fin_c, fin_y, z_hb - ec_d]) linear_extrude(1) rrect([ec_w - 1.6, ec_h - 1.6], 5.2);
+        }
+        zcyl(fin_c, fin_y, z_hb - 0.01, z_ep - ep_half(ep_rs) + 0.2, ep_d / 2 + 0.1, 96);
+        zcyl(fin_c, fin_y, z_hb + ec_g + 0.1, z_hb + ec_g + 0.7, ep_d / 2 + 0.4, 96);   // the bead
+    }
+    hull() {   // the cup's hollow, open toward your eye
+        translate([fin_c, fin_y, z_hb - ec_d - 1]) linear_extrude(1.01) rrect([ec_w - 1.6 - 2 * ec_wall, ec_h - 1.6 - 2 * ec_wall], 3);
+        translate([fin_c, fin_y, z_hb - ec_pt - 0.01]) linear_extrude(0.01) rrect([ec_w - 2 * ec_wall, ec_h - 2 * ec_wall], 3.6);
+    }
+    hull() {   // the stepped window in its plate
+        translate([fin_c, fin_y, z_hb - ec_pt - 0.02]) linear_extrude(0.01) rrect(ap_o, 2.5);
+        translate([fin_c, fin_y, z_hb + 0.01]) linear_extrude(0.01) rrect(ap_i, 1.5);
+    }
+    zcyl(fin_c, fin_y, z_hb - 0.5, z_ep + 1, ep_rs, 96);   // the sleeve's bore
+}
+// the bought lenses (pictures and checks): the front lens double-concave, the eyepiece double-convex
+module ob_lens() difference() {
+    zcyl(fin_c, fin_y, z_ob - ob_t / 2, z_ob + ob_t / 2, ob_d / 2, 96);
+    for (sg = [-1, 1]) let(Rs = 2 * 0.517 * ob_f) translate([fin_c, fin_y, z_ob + sg * (ob_tc / 2 + Rs)]) sphere(r = Rs, $fn = 96);
+}
+module ep_lens() hull() {   // drawn with straight (conical) faces: ep_half()
+    zcyl(fin_c, fin_y, z_ep - ep_te / 2, z_ep + ep_te / 2, ep_d / 2, 96);
+    zcyl(fin_c, fin_y, z_ep - ep_tc / 2, z_ep + ep_tc / 2, ep_d / 4, 96);
+}
+module finder_lenses() color("#a9c8dc", 0.55) { ob_lens(); ep_lens(); }
+// the view out of the finder for a lens of focal length f, out to d in front of the window (k scales the angles): it
+// must miss the lens, the knobs and the cover
+module finder_view(f, d = 80, k = 1) hull() {
+    translate([fin_c, fin_y, z_fr + 0.05]) linear_extrude(0.01) rrect(wf_o, 3);
+    translate([fin_c, fin_y, z_fr + d]) linear_extrude(0.01) square(wf_o + 2 * d * k * [frame_w / 2 / f, frame_h / 2 / f], center = true);
+}
+// the view from your eye to the eyepiece (a 4 mm pupil, the 35 mm frame's angles M times smaller): it must miss the eyecup
+module eye_view() hull() {
+    translate([fin_c, fin_y, z_eye]) linear_extrude(0.01) square([4, 4], center = true);
+    L = z_ep - ep_tc / 2 - z_eye;
+    translate([fin_c, fin_y, z_ep - ep_tc / 2]) linear_extrude(0.01) square([4, 4] + 2 * L * fin_M * [frame_w / 2 / 35, frame_h / 2 / 35], center = true);
 }
 
 // ========================= BOTTOM PLATE, DOOR (with its pressure pad) =========================
@@ -1025,7 +1125,7 @@ S1 = 0; S2 = 0; SPD = 1; PRESS = 0; COCK = 180; DOOR = 105;   // COCK: the crank
 module door_open(a) translate([x_L + 1.2, 0, z_bk - 2.2]) rotate([0, a, 0]) translate([-(x_L + 1.2), 0, -(z_bk - 2.2)]) children();
 // ========================= ASSEMBLY =========================
 C_BODY = "#2b2d31"; C_COVER = "#b8bcc2"; C_BLADE1 = "#b8bec6"; C_BLADE2 = "#8f969f"; C_MECH = "#c46a2b";
-C_LEVER = "#d9a035"; C_SPR = "#5f8f5f"; C_KNOB = "#55585e"; C_RING = "#9aa0a8"; C_ACCENT = "#e8742c";
+C_LEVER = "#d9a035"; C_SPR = "#5f8f5f"; C_KNOB = "#55585e"; C_RING = "#9aa0a8"; C_ACCENT = "#e8742c"; C_EYECUP = "#1c1d20";
 
 // state: s1, s2 blade travels; spd = speed index (0..3); press = release travel; cock = slider travel
 module carriage_at(xd, ang) translate([x_P, y_P, 0]) rotate([0, 0, -ang]) translate([-x_P, -y_P, 0]) carriage(xd);
@@ -1063,6 +1163,9 @@ module assembled(lens = true, cover = true, door_open = false) {
     if (cover) {
         color(C_COVER) top_cover();
         color(C_KNOB) { wind_knob(); rewind(); }
+        color("#24262a") finder_window();
+        color(C_EYECUP) eyecup();
+        if (lens) finder_lenses();
     }
     color(C_BODY) bottom_plate();
     color(C_BODY) door();
@@ -1089,6 +1192,7 @@ else if (PART == "view_top") { color(C_BODY) body(); color("#24262a") { gate_pla
     springs(S1, S2); color(C_MECH) { sprocket_at(COCK); takeup_spool(); } canister(); film(); color(C_RING) mount_ring(); lens_standin(); }
 else if (PART == "view_back") { color(C_BODY) body(); color("#24262a") gate_plate(); color(C_MECH) { sprocket(); takeup_spool(); } canister(); film();
     color(C_RING) mount_ring(); lens_standin(); color(C_COVER) top_cover(); color(C_KNOB) { wind_knob(); rewind(); } color(C_ACCENT) release(0);
+    color("#24262a") finder_window(); color(C_EYECUP) eyecup(); finder_lenses();
     color(C_MECH) carriage_at(dog_xs[SPD], 0); color(C_COVER) bottom_plate(); door_open(DOOR) color(C_BODY) door(); }
 else if (PART == "mech") { mechanism(); color("#24262a", 0.5) gate_plate(); color("#24262a", 0.5) divider(); color(C_MECH) sprocket(); }
 else if (PART == "body") body();
@@ -1110,6 +1214,13 @@ else if (PART == "wind_knob") wind_knob();
 else if (PART == "rewind") rewind();
 else if (PART == "mount_ring") mount_ring();
 else if (PART == "top_cover") top_cover();
+else if (PART == "finder_window") translate([-fin_c, -fin_y, -z_wf]) finder_window();     // flat, its back down
+else if (PART == "eyecup") translate([-fin_c, -fin_y, -(z_hb - ec_d)]) eyecup();          // TPU, rim down
+else if (PART == "view_finder") { color(C_COVER) render() difference() { top_cover(); translate([fin_c, 0, -50]) cube(100); }   // cut along the finder's axis
+    color("#24262a") render() difference() { finder_window(); translate([fin_c, 0, -50]) cube(100); }
+    color(C_EYECUP) render() difference() { eyecup(); translate([fin_c, 0, -50]) cube(100); }
+    color("#a9c8dc") render() difference() { union() { ob_lens(); ep_lens(); } translate([fin_c, 0, -50]) cube(100); }
+    color(C_BODY) body(); color(C_KNOB) rewind(); }
 else if (PART == "bottom_plate") bottom_plate();
 else if (PART == "door") door();
 // --- light: the blades over the gate ---
@@ -1147,8 +1258,16 @@ else if (PART == "chk_release_up") intersection() { top_cover(); release(-0.25);
 else if (PART == "chk_knob") intersection() { wind_knob(); takeup_spool(); }   // EMPTY: the knob sits on the shaft, its lips in the groove
 else if (PART == "chk_knob_hold") intersection() { wind_knob(0.2); takeup_spool(); }   // MUST COLLIDE: pulled up, its lips catch in the groove
 else if (PART == "chk_knob_turn") intersection() { translate([x_tc, 0, z_tc]) rotate([0, 8, 0]) translate([-x_tc, 0, -z_tc]) wind_knob(); takeup_spool(); }   // MUST COLLIDE: its key bar turns the shaft
-else if (PART == "chk_finder_35") intersection() { finder_view(35, k = 0.97); union() { difference() { top_cover(); translate([fin_c, fin_y, z_fr - 1.3]) linear_extrude(2) rrect(fin_o, 0.8); } mount_ring(); rewind(); wind_knob(); } }   // EMPTY: the tunnel and the knobs clear the 35 mm view (the inner frame left out; a 35 mm lens's barrel shows in its corner nearest the lens: README)
-else if (PART == "chk_finder_58") intersection() { finder_view(58, k = 0.97); union() { top_cover(); lens_standin(); mount_ring(); rewind(); } }   // EMPTY: nothing in the 58 mm view, the Helios-size lens stand-in included
+else if (PART == "chk_finder_35") intersection() { finder_view(35, k = 0.97); union() { top_cover(); finder_window(); mount_ring(); rewind(); wind_knob(); } }   // EMPTY: the cover, the window frame and the knobs clear the 35 mm view (a 35 mm lens's barrel shows in its corner nearest the lens: README)
+else if (PART == "chk_finder_58") intersection() { finder_view(58, k = 0.97); union() { top_cover(); finder_window(); lens_standin(); mount_ring(); rewind(); } }   // EMPTY: nothing in the 58 mm view, the Helios-size lens stand-in included
+else if (PART == "chk_eye") intersection() { eye_view(); union() { eyecup(); top_cover(); } }   // EMPTY: the eyecup's window and the bore clear the eye's view
+else if (PART == "chk_lens_ob") intersection() { ob_lens(); union() { top_cover(); finder_window(); } }   // TOUCH: the front lens sits on the mask, held by the window frame
+else if (PART == "chk_lens_ep") intersection() { ep_lens(); top_cover(); }   // TOUCH: the eyepiece on its ledge
+else if (PART == "chk_window") intersection() { finder_window(); top_cover(); }   // TOUCH: the window frame in its pocket
+else if (PART == "chk_eyecup") intersection() { eyecup(); top_cover(); }   // TOUCH: the eyecup on the back face, its bead in the groove
+else if (PART == "chk_eyecup_hold") intersection() { translate([0, 0, -0.3]) eyecup(); top_cover(); }   // MUST COLLIDE: pulled 0.3 back, the bead catches
+else if (PART == "chk_eyecup_lens") intersection() { eyecup(); ep_lens(); }   // MUST COLLIDE (0.2 deep): the sleeve holds the eyepiece on its ledge
+else if (PART == "chk_door_open") for (a = [0, 20, 60, 100, 150]) intersection() { door_open(a) door(); union() { top_cover(); eyecup(); } }   // EMPTY: the door opens clear of the housing and the eyecup
 else if (PART == "chk_tab") for (i = [0:3], a = [0, 1]) intersection() { top_cover(); carriage_at(dog_xs[i], a * lever_for(S, dog_xs[i])); }   // EMPTY: the tab clears its slot at every setting, lever down and up
 else if (PART == "chk_pawl_guide") for (o = [0, pawl_for(pl_stroke)]) intersection() { body(); $bump = false; stop_pawl(o); }   // EMPTY (its leaf without the bump)
 else if (PART == "chk_rewind") intersection() { rewind(); union() { canister(); body(); } }   // EMPTY

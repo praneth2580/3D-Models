@@ -26,6 +26,7 @@ module mech_at(s1, s2, xd, press, cock) {
 xd_now = XD >= 0 ? XD : dog_xs[SPD];
 
 module knobs() color(C_KNOB) { turn_y(x_tc, z_tc, WIND) wind_knob(); rewind(); }
+module finder_parts() { color("#24262a") finder_window(); color(C_EYECUP) eyecup(); finder_lenses(); }
 
 module scene() {
     if (SCENE == "assembled" || SCENE == "speed") {
@@ -36,6 +37,7 @@ module scene() {
         color(C_RING) mount_ring();
         color(C_COVER) top_cover();
         knobs();
+        finder_parts();
         color(C_COVER) bottom_plate();
         color(C_BODY) door();
         lens_standin();
@@ -46,7 +48,7 @@ module scene() {
         color(C_MECH) { sprocket_at(COCK); turn_y(x_tc, z_tc, WIND) takeup_spool(); }
         canister(); film();
         color(C_RING) mount_ring(); lens_standin();
-        if (!CUT) { color(C_COVER) top_cover(); knobs(); }
+        if (!CUT) { color(C_COVER) top_cover(); knobs(); finder_parts(); }
         color(C_ACCENT) release(PRESS);
         color(C_MECH) carriage_at(xd_now, 0);
         color(C_COVER) bottom_plate();
@@ -80,7 +82,11 @@ module scene() {
         translate([0, -0.9 * e, 0]) color(C_MECH) cock_drive(180);
         translate([0, -1.6 * e, 0]) color(C_COVER) bottom_plate();
         translate([0, 0.6 * e, 0]) color(C_MECH) { sprocket(); takeup_spool(); }
-        translate([0, 1.7 * e, 0]) color(C_COVER) top_cover();
+        translate([0, 1.7 * e, 0]) {
+            color(C_COVER) top_cover();
+            translate([0, 0, 1.1 * e]) { color("#24262a") finder_window(); translate([0, 0, -0.5 * e]) color("#a9c8dc", 0.55) ob_lens(); }
+            translate([0, 0, -1.4 * e]) { color(C_EYECUP) eyecup(); translate([0, 0, 0.6 * e]) color("#a9c8dc", 0.55) ep_lens(); }
+        }
         translate([0, 2.5 * e, 0]) knobs();
         translate([0, 0, -1.2 * e]) color(C_BODY) door();
         translate([0, 0, 0.7 * e]) color(C_RING) mount_ring();
