@@ -1,0 +1,160 @@
+{
+  "title": "Compact Digital Camera",
+  "tagline": "A small rangefinder-style digital camera you can print: 8 MP, RAW, an EV dial, and your phone as the screen",
+  "summary": "A printed camera body around a Raspberry Pi Zero 2 W and an 8 MP Sony IMX219 camera module, with a 2000 mAh battery and USB-C charging. No screen: frame through a frame finder in the cold shoe; hold the dial for 2 seconds and your phone joins the camera's own Wi-Fi for live view, a shutter button and every picture to download. On top: the shutter button, an EV dial with a five-LED scale (−2 to +2 in half steps; press it for RAW + DNG), a power button and a status LED. The budget module can be swapped later for the Camera Module 3 (12 MP, autofocus, HDR): same board, same holes, same body.",
+  "status": "Designed and modelled (v1, checked in CAD, not printed or built yet). The app is written but not yet run on the real camera; measure the battery, the charge board and the camera module's lens depth before printing.",
+  "order": 8,
+  "eyebrow": "Open-source &middot; 3D-printable &middot; Raspberry Pi",
+  "cover": "images/dc_front.png",
+  "see_title": "How it fits together",
+  "see_sub": "The battery stands on edge at the left with the charge board behind it, the Pi Zero 2 W lies against the back cover on the right, and the camera module is screwed behind the lens. The camera cable runs over the module, folds once behind it and goes into the Pi. 125.3 × 46 × 20 mm, plus a 7 mm lens barrel.",
+  "gallery": [
+    {
+      "src": "images/dc_front.png",
+      "caption": "From the front: the lens barrel, the grip, the frame finder in the cold shoe, the EV dial and its LED scale, the shutter button (silver) and the power button (red)"
+    },
+    {
+      "src": "images/dc_back.png",
+      "caption": "From behind: the thumb rest, the window for the charge board's level LEDs, the 3 cover screws; the microSD card comes out of the right end"
+    },
+    {
+      "src": "images/dc_inside.png",
+      "caption": "The back cover off: battery on edge, the charge board's USB-C in the left end, the camera module with its cable folded once behind it, the Pi Zero 2 W, the top deck's perfboard"
+    },
+    {
+      "src": "images/dc_exploded.png",
+      "caption": "Taken apart: the back cover carries the Pi on 4 posts; the buttons and the dial's knob go in from above and below the top"
+    },
+    {
+      "src": "images/dc_top.png",
+      "caption": "The top: shutter button, the dial with its −2 … +2 LED scale, status LED, power button and the cold shoe"
+    },
+    {
+      "src": "images/dc_cap.png",
+      "caption": "With the push-on lens cap"
+    }
+  ],
+  "docs": [
+    {
+      "label": "README: how it works, picture quality, what to print and buy, build order, using it",
+      "file": "README.md"
+    },
+    {
+      "label": "Wiring: power, controls, the camera cable, bring-up",
+      "file": "WIRING.md"
+    },
+    {
+      "label": "Camera app (Python, picamera2)",
+      "file": "firmware/camera_app.py"
+    },
+    {
+      "label": "CAD QA: what was checked",
+      "file": "CAD_QA.md"
+    }
+  ],
+  "viewer_default": "camera_assembled",
+  "part_groups": [
+    {
+      "label": "Body",
+      "parts": [
+        "camera_assembled",
+        "body",
+        "back_cover"
+      ]
+    },
+    {
+      "label": "Controls",
+      "parts": [
+        "ev_knob",
+        "shutter_button",
+        "power_button"
+      ]
+    },
+    {
+      "label": "Accessories",
+      "parts": [
+        "finder",
+        "lens_cap"
+      ]
+    }
+  ],
+  "parts": {
+    "camera_assembled": {
+      "name": "Whole camera",
+      "what": "Every printed part in place, with the finder",
+      "view": true
+    },
+    "body": {
+      "name": "Body",
+      "what": "One piece: walls, front with the lens barrel and grip, the top with the controls' holes and the EV scale, the cold shoe, strap lugs, the tripod nut's pocket, the module's and battery's mounts. Print standing on its bottom",
+      "qty": 1,
+      "material": "PETG (black)",
+      "note": "battery, charge board and module sizes are MEASURE"
+    },
+    "back_cover": {
+      "name": "Back cover",
+      "what": "Carries the Pi Zero 2 W on 4 posts; 2 hooks into the right end, 3 M2 countersunk screws; thumb rest and the charge LEDs' window",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "ev_knob": {
+      "name": "EV knob",
+      "what": "Knurled, pushes onto the encoder's D shaft",
+      "qty": 1,
+      "material": "PETG (silver)"
+    },
+    "shutter_button": {
+      "name": "Shutter button",
+      "what": "Dished cap; fitted from inside, its flange stops it",
+      "qty": 1,
+      "material": "PETG (silver)"
+    },
+    "power_button": {
+      "name": "Power button",
+      "what": "Fitted from inside, its flange stops it",
+      "qty": 1,
+      "material": "PETG (red)"
+    },
+    "finder": {
+      "name": "Frame finder",
+      "what": "Slides into the cold shoe and clicks; peep and frame 22 mm apart. Its frame depends on the sensor: reprint it for the Camera Module 3",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "lens_cap": {
+      "name": "Lens cap",
+      "what": "Push-on, ribs grip the barrel",
+      "qty": 1,
+      "material": "PETG (black)"
+    }
+  },
+  "customize": {
+    "entry": "digital_camera.scad",
+    "sources": [
+      "digital_camera.scad"
+    ],
+    "part_var": "PART",
+    "groups": [
+      {
+        "label": "Camera module",
+        "params": [
+          {
+            "name": "sensor",
+            "label": "Camera module",
+            "choices": [
+              [
+                "imx219",
+                "8 MP IMX219 (Camera Module 2 size)"
+              ],
+              [
+                "cm3",
+                "Camera Module 3 (12 MP, autofocus)"
+              ]
+            ],
+            "help": "The body takes both. Only the frame finder changes: its frame matches the module's field of view."
+          }
+        ]
+      }
+    ]
+  }
+}

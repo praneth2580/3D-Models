@@ -20,6 +20,7 @@ Open-source, parametric, 3D-printable designs. Every project has its own page on
 | **Helmet Headset** | A cheap Bluetooth neckband taken apart and rebuilt as a helmet headset | [page](https://praneth2580.github.io/3D-Models/helmet_headset_v1/) | [`helmet_headset_v1/`](helmet_headset_v1/) |
 | **Mechanical Cruise Control** | A printed friction throttle lock for any motorcycle: press the button on the front to hold the throttle; brake or clutch lets it go. | [page](https://praneth2580.github.io/3D-Models/cruise_control_v0.1/) | [`cruise_control_v0.1/`](cruise_control_v0.1/) |
 | **Half-Frame Film Camera** | A fully mechanical 35 mm camera you can print: any M42 lens, 72 half frames a roll, no battery | [page](https://praneth2580.github.io/3D-Models/film_camera_v1/) | [`film_camera_v1/`](film_camera_v1/) |
+| **Compact Digital Camera** | A small rangefinder-style digital camera you can print: 8 MP, RAW, an EV dial, and your phone as the screen | [page](https://praneth2580.github.io/3D-Models/digital_camera_v1/) | [`digital_camera_v1/`](digital_camera_v1/) |
 <!-- projects:end -->
 
 License: [CC BY-NC-SA 4.0](LICENSE.md) unless a project says otherwise. Free to download, print and remix with credit, but not for selling.

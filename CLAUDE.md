@@ -222,6 +222,53 @@ Owner: "i want you to build a manual camera using camera reels". **Owner's choic
 - **Update 2 (2026-12-17; owner: "could you make it smaller and there are too many springs", chose "Winding cocks it"):** 145.6 x 67 x 32.5 (S 21.4: `ovl` 1.3, `b_run` 1.5; `tu_r` 12, wall 1.8, `y_dk` 31). **Wind = cock:** 24T gear (m 0.5: 0.6 hit the door's light trap) under the sprocket -> 12T `crank` (one turn a frame, rest at 180 = dead centre at the wind's stop) -> scotch-yoke `slider` (r_k 2.8) -> pin in the radial slot of the upright `cock_lever` (pivot M2 x 20 from the front at `x_lp`,`y_lp`; arms Lt/Ls from `lv_solve`; beak nose on blade 1's lug); assembled from below through a well closed by the bottom plate's `well_block()`. `COCK` = the crank angle (180 rest, 0 cocked); `ck_s(th)`, `lv_phi(th)`, `cock_drive(th)`, `sprocket_at(th)`. **Printed leaves** (`leaf_y`, `lf_t` 0.7, preload `lf_pre` 0.8 / `ssl_pre` 0.6, strain assert) replace the trip lever's, seesaw's and pawl's coils; `$bump=false` / `$leaf=false` in checks where the bump's preload or a tilted part would read as a collision. Only the 2 blade springs remain. **Trip fix:** at B the lever used to rise 7.2 deg (bar 9 mm into the cover): `dip_at(x)` per speed, sloped bar `bar_k` + sheared carriage bore (`car_x`, `car_u`; `dog_xs` are effective positions), max ~2.6 deg. Blade notch from its end (`n_end`: it cut the chamfer and split the blade). Checks: 52 lowercase + chk_B_stop/chk_B_clear (uppercase: a `chk_[a-z0-9_]*` grep misses them); Don't intersect the drive with `others()`: it draws the drive too (chk_cock_rest lists the parts instead).
 - **Next:** print the mount ring, measure a cassette, build, calibrate the speeds (phone slow motion), test for light leaks; a frame counter.
 
+## Compact digital camera (digital_camera_v1/), started 2026-12-17
+
+Owner: "make one which is digital, compact and take good quality images too". **Owner's choices:**
+- **Sensor:** "something in budget, after we could upgrade it": an **8 MP IMX219** (Camera Module 2 size) now, with
+  the **Camera Module 3** as a straight swap (same board, holes and lens position: `sensor` = "imx219" / "cm3"
+  changes only the `finder`).
+- **No screen, phone preview:** the Pi makes a Wi-Fi hotspot (10.42.0.1) with a web page for live view, shoot, EV,
+  RAW and downloads.
+- **Shape:** small rangefinder style.
+
+**CAD `digital_camera.scad`** (OpenSCAD 2021.01, asserts, `PART=`):
+- **Frame:** x right as held (seen from behind), y forward, z up. It is right-handed, so there is no mirroring.
+- **Size:** 125.3 × 46 × 20 (+ 7 mm barrel, 5.5 grip).
+- **Inside:**
+  - Pi Zero 2 W, parts forward, on 4 posts of the `back_cover`;
+  - 103450 LiPo standing on edge, left, on a shelf over the 1/4"-20 nut;
+  - IP5306 USB-C charge/boost board behind it (USB-C in the left end; its level LEDs show through the cover's CHG
+    window);
+  - top-deck perfboard: EC11 encoder (EV dial), 2 tactiles (shutter, power), 5 EV LEDs plus a status LED.
+- **The cable:** module mounted socket UP; the cable goes over it, down behind it, one 45° fold, left into the Pi's
+  CSI. `CAM_FLIP=1` in the app turns the picture back. Rejected: a crease near the module (a 51 mm tall body), a
+  portrait module (portrait pictures).
+- **Window:** radius from a 37.5° + 2.5° cone (`chk_fov` both sensors).
+- **Cover:** 3 M2 screws plus 2 hooks into the right end's slots (no room for bosses beside the Pi); it goes in
+  tilted 10° (assert).
+- **Finder:** clicks into the shoe with a springy strip and a notch in the shoe's wall. A bump under the foot can't
+  work: the shoe allows 0.15 mm of lift.
+- **Power:** one button through 2 BAT43 diodes to the IP5306's KEY (on) and GPIO3 (gpio-shutdown overlay, off).
+
+**Checks:**
+- 24 `chk_*` (table in `CAD_QA.md`); `chk_pi`, `chk_parts`, `chk_fov`, `chk_ribbon` are also run with
+  `-D 'sensor="cm3"'`.
+- Must collide: `chk_caps_press`, `chk_cover_hold`, `chk_finder_click`, `chk_cap`.
+- An intersection with only touching faces can give a faces-less STL: count it as TOUCH.
+
+**Firmware (`firmware/`):**
+- `camera_app.py`: picamera2 + gpiozero + http.server. It has only been syntax-checked, never run on a Pi.
+- Pins: shutter 17, encoder 27/22, push 23 (press = RAW, hold 2 s = Wi-Fi), EV LEDs 5/6/13/19/26, status 12.
+- `setup.sh` and `camera.service` (CAM_DIR, CAM_FLIP, CAM_WIFI_PASSWORD).
+
+**MEASURE:** `batt`, `ip*`, `pi_t/top/bot`, `sd_*`, `cm_top("imx219")` (the window grows if the lens sits deeper),
+`cm_conn`, `enc_*`, `tact`.
+
+**Images:** `images/dc_*.png` rendered with the views `assembled` (-D CAP, FINDER), `inside`, `exploded`.
+
+**Next:** buy and measure the parts, bring up the Pi on the bench, print, build, tune the app.
+
 ## How to verify CAD changes (do this every time)
 
 1. **Asserts:** `openscad -o /tmp/x.csg -D 'PART="none"' file.scad` must give no WARNING or ERROR.

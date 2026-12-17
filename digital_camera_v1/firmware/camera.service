@@ -1,0 +1,14 @@
+[Unit]
+Description=Compact digital camera app
+After=NetworkManager.service
+
+[Service]
+Environment=CAM_DIR=@DCIM@
+Environment=CAM_FLIP=1
+Environment=CAM_WIFI_PASSWORD=camera1234
+ExecStart=/usr/bin/python3 /opt/camera/camera_app.py
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

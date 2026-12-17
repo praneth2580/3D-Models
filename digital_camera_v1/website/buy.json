@@ -1,0 +1,162 @@
+{
+  "title": "What to buy",
+  "sub": "Everything besides the printed parts: the Pi, the camera module and its cable, the battery and charge board, a microSD card, the dial, switches, LEDs, screws and a tripod nut.",
+  "groups": [
+    {
+      "label": "Main parts",
+      "items": [
+        {
+          "name": "Raspberry Pi Zero 2 W (without header)",
+          "for": "The camera's computer",
+          "qty": 1,
+          "price": "₹1,700–1,950",
+          "search": "Raspberry Pi Zero 2 W",
+          "stores": "modules",
+          "local": "Lamington Road",
+          "fits": true
+        },
+        {
+          "name": "8 MP IMX219 camera module, Camera Module 2 size (25 × 24 mm, 4 holes 21 × 12.5 mm)",
+          "for": "The sensor and lens. Any IMX219 board with the Camera Module 2's size and holes fits",
+          "qty": 1,
+          "price": "₹800–1,850 (est.)",
+          "search": "IMX219 8MP camera module Raspberry Pi",
+          "stores": "modules",
+          "local": "Lamington Road",
+          "fits": true
+        },
+        {
+          "name": "Pi Zero camera cable, 22-pin to 15-pin, 60–150 mm",
+          "for": "Module to Pi (one 45° fold)",
+          "qty": 1,
+          "price": "₹100–250 (est.)",
+          "search": "Raspberry Pi Zero camera cable 22 pin 15 pin",
+          "stores": "modules"
+        },
+        {
+          "name": "microSD card, 32 GB, A1 / Class 10",
+          "for": "System and pictures",
+          "qty": 1,
+          "price": "₹300–500 (est.)",
+          "search": "32GB microSD A1 class 10",
+          "stores": "general"
+        }
+      ]
+    },
+    {
+      "label": "Power",
+      "items": [
+        {
+          "name": "LiPo 103450, 3.7 V 2000 mAh, with protection board and JST lead",
+          "for": "The battery: 52 × 34 × 10 mm (MEASURE yours)",
+          "qty": 1,
+          "price": "₹350–600 (est.)",
+          "search": "103450 2000mAh lipo battery",
+          "stores": "modules",
+          "local": "Lamington Road",
+          "fits": true
+        },
+        {
+          "name": "IP5306 charge/boost board, USB-C, 5 V 2.1 A, with KEY pad",
+          "for": "Charges the battery, makes 5 V for the Pi; its LEDs show the level through the back",
+          "qty": 1,
+          "price": "₹80–150",
+          "search": "IP5306 type C 5V 2.1A charge boost module",
+          "stores": "modules",
+          "local": "Lamington Road",
+          "fits": true
+        }
+      ]
+    },
+    {
+      "label": "Controls",
+      "items": [
+        {
+          "name": "EC11 rotary encoder with push switch, M7 bushing, 15 mm D shaft",
+          "for": "EV dial (press: RAW, hold: Wi-Fi)",
+          "qty": 1,
+          "price": "₹30–80 (est.)",
+          "search": "EC11 rotary encoder 15mm D shaft",
+          "stores": "components",
+          "local": "Lamington Road",
+          "fits": true
+        },
+        {
+          "name": "6 × 6 × 5 mm tactile switches",
+          "for": "Shutter and power",
+          "qty": 2,
+          "price": "₹10–20 (est.)",
+          "search": "6x6x5 tactile switch",
+          "stores": "components",
+          "local": "Lamington Road",
+          "fits": true
+        },
+        {
+          "name": "3 mm LEDs (2 green, 4 white or amber)",
+          "for": "EV scale and status",
+          "qty": 6,
+          "price": "₹20–40 (est.)",
+          "search": "3mm LED assorted",
+          "stores": "components",
+          "local": "Lamington Road"
+        },
+        {
+          "name": "470 Ω resistors, 2 × BAT43 or 1N5819 Schottky diodes, a small perfboard",
+          "for": "The top deck and the one-button power on/off",
+          "qty": 1,
+          "price": "₹40–80 (est.)",
+          "search": "BAT43 schottky diode",
+          "stores": "components",
+          "local": "Lamington Road"
+        }
+      ]
+    },
+    {
+      "label": "Hardware",
+      "items": [
+        {
+          "name": "M2 self-tapping screws 5 and 8 mm (countersunk for the cover), M2.5 × 5 screws",
+          "for": "Cover (3), camera module (4), perfboard (1), Pi (4)",
+          "qty": "1 set",
+          "price": "₹100–200 (est.)",
+          "search": "M2 self tapping screw assortment",
+          "stores": "hardware",
+          "local": "Nagdevi Street"
+        },
+        {
+          "name": "1/4\"-20 hex nut",
+          "for": "Tripod socket",
+          "qty": 1,
+          "price": "₹10–30 (est.)",
+          "search": "1/4 20 UNC hex nut",
+          "stores": "hardware",
+          "local": "Nagdevi Street",
+          "fits": true
+        },
+        {
+          "name": "Thin wire (30 AWG wire-wrap, 24–26 AWG silicone), double-sided foam tape",
+          "for": "Wiring, holding the battery",
+          "qty": "1 set",
+          "price": "₹100–200 (est.)",
+          "search": "30 AWG wire wrap wire",
+          "stores": "general",
+          "local": "Lamington Road"
+        }
+      ]
+    },
+    {
+      "label": "Upgrade later (optional)",
+      "items": [
+        {
+          "name": "Raspberry Pi Camera Module 3 (12 MP, autofocus, HDR)",
+          "for": "Swaps for the IMX219 module: same body and cable; reprint the finder with sensor = \"cm3\"",
+          "qty": 1,
+          "price": "₹2,900–3,250",
+          "search": "Raspberry Pi Camera Module 3",
+          "stores": "modules",
+          "fits": true
+        }
+      ]
+    }
+  ]
+}

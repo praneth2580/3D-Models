@@ -1,0 +1,18 @@
+{
+ "generated": "2026-12-17",
+ "note": "Made by site/param_deps.py: which customizer settings change each part. Regenerate after CAD changes.",
+ "defaults": {
+  "sensor": "imx219"
+ },
+ "parts": {
+  "body": [],
+  "back_cover": [],
+  "ev_knob": [],
+  "shutter_button": [],
+  "power_button": [],
+  "finder": [
+   "sensor"
+  ],
+  "lens_cap": []
+ }
+}
