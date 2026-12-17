@@ -1,0 +1,131 @@
+{
+  "title": "What to buy",
+  "sub": "Everything besides the printed parts: the lens, springs, screws, a nut, a rod, light seals and paint, and film. No electronics.",
+  "groups": [
+    {
+      "label": "Lens",
+      "items": [
+        {
+          "name": "M42 screw-mount SLR lens, for example a Helios 44-2 58 mm f/2",
+          "for": "Any M42 lens fits (flange distance 45.46). With an auto lens, its pin is held pressed by the mount ring; or set its A/M switch to M",
+          "qty": 1,
+          "price": "₹2,500–5,000 used (est.)",
+          "search": "Helios 44-2 M42 lens",
+          "stores": "general",
+          "where": "OLX, used camera shops; Industar-50-2 and Pentax Takumar lenses are also M42"
+        }
+      ]
+    },
+    {
+      "label": "Springs and hardware",
+      "items": [
+        {
+          "name": "Small spring assortment (extension and compression)",
+          "for": "Blades: 2 extension springs about 4 mm OD, 18–22 mm free, stretched to 51 mm. Cocking slider: 1 extension about 3 mm OD, about 20 mm free. Levers: 2 compression about 4 mm OD, about 7 mm. Stop pawl: 1 compression about 2 mm OD, about 9 mm",
+          "qty": "1 box",
+          "price": "₹300–600 (est.)",
+          "search": "small spring assortment extension compression",
+          "stores": "hardware",
+          "local": "Lamington Road"
+        },
+        {
+          "name": "M2 screws, 6–14 mm (self-tapping into plastic)",
+          "for": "Pivots (M2 × 14 and M2 × 10), 3 gate clamps, 2 spring anchors, 8 cover and bottom screws, the wind knob",
+          "qty": "about 20",
+          "price": "₹200–400 (est.)",
+          "search": "M2 screw assortment self tapping",
+          "stores": "hardware",
+          "local": "Nagdevi Street"
+        },
+        {
+          "name": "M2.5 × 8 countersunk screws and M2.5 heat-set inserts (3.5 mm OD)",
+          "for": "The lens mount ring",
+          "qty": "4 + 4",
+          "price": "₹150–300 (est.)",
+          "search": "M2.5 heat set insert brass",
+          "stores": "components",
+          "local": "Nagdevi Street"
+        },
+        {
+          "name": "1/4\"-20 hex nut",
+          "for": "Tripod socket",
+          "qty": 1,
+          "price": "₹10–30 (est.)",
+          "search": "1/4 20 UNC hex nut",
+          "stores": "hardware",
+          "local": "Nagdevi Street"
+        },
+        {
+          "name": "2 mm steel rod, 60 mm",
+          "for": "The back door's hinge pin",
+          "qty": 1,
+          "price": "₹30–80 (est.)",
+          "search": "2mm steel rod",
+          "stores": "hardware",
+          "local": "Nagdevi Street"
+        }
+      ]
+    },
+    {
+      "label": "Light seals and finish",
+      "note": "Not optional: the cover's slots open into the shutter's bay.",
+      "items": [
+        {
+          "name": "Black self-adhesive felt sheet",
+          "for": "Under the cover's slots (slit for the stems), round the release's stem, in the door's groove",
+          "qty": "1 sheet",
+          "price": "₹100–250 (est.)",
+          "search": "black self adhesive felt sheet",
+          "stores": "general"
+        },
+        {
+          "name": "Matte black paint or flocking sheet",
+          "for": "Every inside surface: stops reflections and leaks",
+          "qty": 1,
+          "price": "₹150–400 (est.)",
+          "search": "matte black spray paint",
+          "stores": "general"
+        }
+      ]
+    },
+    {
+      "label": "Film",
+      "items": [
+        {
+          "name": "35 mm (135) colour negative film, 36 exposures, e.g. Kodak Gold 200",
+          "for": "About 72 half frames a roll",
+          "qty": "1+",
+          "price": "₹1,299–2,330 a roll",
+          "search": "Kodak Gold 200 35mm film",
+          "stores": "general",
+          "buy": [
+            {
+              "store": "Pixelsperfect",
+              "url": "https://pixelsperfect.in/product/kodak-gold-200-color-negative-film-iso-200-35mm-36-exposures-603-3997",
+              "price": "₹1,299"
+            },
+            {
+              "store": "Heyjimmy",
+              "url": "https://heyjimmy.in/product/kodak-gold-200-color-negative-film-35mm-roll-36-exposures-india/",
+              "price": "₹1,499"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "totals": [
+    [
+      "Printing (about 150–200 g PETG at ₹5–10/g)",
+      "about ₹900–2,000 (est.)"
+    ],
+    [
+      "Hardware, seals and paint",
+      "about ₹950–2,000 (est.)"
+    ],
+    [
+      "The camera without lens and film",
+      "about ₹2,000–4,000 (est.)"
+    ]
+  ]
+}

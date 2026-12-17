@@ -1,0 +1,236 @@
+{
+  "title": "Half-Frame Film Camera",
+  "tagline": "A fully mechanical 35 mm camera you can print: any M42 lens, 72 half frames a roll, no battery",
+  "summary": "A printed camera for ordinary 135 film and any old M42 screw-mount SLR lens. It shoots upright 18 × 24 mm half frames (about 72 on a 36-exposure roll) through a printed two-blade focal-plane shutter: 1/250, 1/125, 1/60 and B, set by sliding a trip dog along a lever. You cock it with a slider, wind with a knob, and a pawl stops the film after every frame. A frame finder on top has frames for 58 mm and 35 mm lenses. No battery, no electronics: springs, screws and printed parts.",
+  "status": "Designed and modelled (v1, checked in CAD, not printed or built yet). The shutter speeds come from a nominal blade acceleration and must be calibrated on the real camera (phone slow motion); measure a real film cassette before printing the body.",
+  "order": 7,
+  "eyebrow": "Open-source &middot; 3D-printable &middot; fully mechanical",
+  "cover": "images/fc_front.png",
+  "see_title": "How it works",
+  "see_sub": "Two printed blades run sideways just in front of the film. Blade 1 opens the frame; after it has run a set distance, it lifts the trip lever and blade 2 follows to close it again. Where the dog sits on the lever sets that distance, and so the speed. 152 × 68 × 32.5 mm, plus the lens.",
+  "gallery": [
+    {
+      "src": "images/fc_front.png",
+      "caption": "The camera with an M42 lens (a stand-in): the frame finder, the wind knob, the speed knob, the cocking slider (\"< COCK\") and the release on top, the rewind knob on the left end"
+    },
+    {
+      "src": "images/fc_shutter.png",
+      "caption": "The shutter, step by step, seen from the lens: cocked, blade 1 running, blade 2 following, closed. The trip lever (yellow) with the speed carriage and its dog; the springs in green"
+    },
+    {
+      "src": "images/fc_back.png",
+      "caption": "Loaded, the back door open: the cassette on the left, the film across the gate, half round the 8-tooth sprocket, onto the take-up spool under the wind knob"
+    },
+    {
+      "src": "images/fc_top.png",
+      "caption": "The top cover off: the shutter's bay with the trip lever and its speed carriage, the seesaw latch, the release, the cocking slider and its return spring, the stop pawl in front of the sprocket's cam"
+    },
+    {
+      "src": "images/fc_mech.png",
+      "caption": "The shutter's moving parts alone, cocked: blades, trip lever, carriage, seesaw, release, cocking slider, sprocket and stop pawl"
+    }
+  ],
+  "docs": [
+    {
+      "label": "README: how it works, what to print and buy, build order, calibration, using it",
+      "file": "README.md"
+    },
+    {
+      "label": "CAD QA: what was checked",
+      "file": "CAD_QA.md"
+    }
+  ],
+  "viewer_default": "camera_assembled",
+  "part_groups": [
+    {
+      "label": "Body and covers",
+      "parts": [
+        "camera_assembled",
+        "body",
+        "top_cover",
+        "bottom_plate",
+        "door",
+        "pressure_plate",
+        "mount_ring"
+      ]
+    },
+    {
+      "label": "Shutter",
+      "parts": [
+        "gate_plate",
+        "divider",
+        "blade1",
+        "blade2",
+        "trip_lever",
+        "carriage",
+        "seesaw",
+        "plunger",
+        "cock_slider"
+      ]
+    },
+    {
+      "label": "Film transport",
+      "parts": [
+        "sprocket",
+        "stop_pawl",
+        "takeup_spool",
+        "wind_knob",
+        "rewind"
+      ]
+    },
+    {
+      "label": "Knobs",
+      "parts": [
+        "speed_knob",
+        "cock_knob",
+        "release_button"
+      ]
+    }
+  ],
+  "parts": {
+    "camera_assembled": {
+      "name": "Whole camera",
+      "what": "Every printed part in place, cocked",
+      "view": true
+    },
+    "body": {
+      "name": "Body",
+      "what": "The main block: the film's chambers, the gate's pocket, the shutter's bay, the spring bay, the lens boss, the hinge and the tripod nut's pocket",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "top_cover": {
+      "name": "Top cover",
+      "what": "The deck with the frame finder, the slots for the speed knob and the cocking slider, the release's collar",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "bottom_plate": {
+      "name": "Bottom plate",
+      "what": "Closes the spring bay and holds the tripod nut in",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "door": {
+      "name": "Back door",
+      "what": "Light-trap tongue, hinge knuckles on a 2 mm rod, a springy latch, the film's guide at the sprocket",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "pressure_plate": {
+      "name": "Pressure plate",
+      "what": "Glued onto the door's 2 pins: holds the film flat on the gate's rails",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "mount_ring": {
+      "name": "M42 mount ring",
+      "what": "M42 × 1 female thread with the aperture pin's pusher; 4 M2.5 screws into inserts. Print it first and try your lens",
+      "qty": 1,
+      "material": "PETG (black)",
+      "note": "thread_clr, pin_depth, mount_shim are provisional"
+    },
+    "gate_plate": {
+      "name": "Gate plate",
+      "what": "The 18 × 24 gate and blade 1's channel; the film runs on its back",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "divider": {
+      "name": "Divider",
+      "what": "Between the 2 blade channels",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "blade1": {
+      "name": "Blade 1",
+      "what": "Opens the frame. 0.8 mm: print flat and smooth; it must not let light through",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "blade2": {
+      "name": "Blade 2",
+      "what": "Closes the frame. Same as blade 1",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "trip_lever": {
+      "name": "Trip lever",
+      "what": "Holds blade 2 by its hook; the speed carriage slides on its bar (4 detent notches)",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "carriage": {
+      "name": "Speed carriage",
+      "what": "Its dog is lifted by blade 1 to trip blade 2; the B pad; a springy detent",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "seesaw": {
+      "name": "Seesaw latch",
+      "what": "Holds blade 1 until the release tips it",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "plunger": {
+      "name": "Release plunger",
+      "what": "Tips the seesaw, stops on the B pad at B, pushes the stop pawl out",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "cock_slider": {
+      "name": "Cocking slider",
+      "what": "Pushes blade 1 (and blade 2 with it) back to cock",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "sprocket": {
+      "name": "Sprocket",
+      "what": "8 teeth: half a turn per frame; 2-notch stop cam on top",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "stop_pawl": {
+      "name": "Stop pawl",
+      "what": "Stops the film after each frame",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "takeup_spool": {
+      "name": "Take-up spool",
+      "what": "With a slit for the film's leader",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "wind_knob": {
+      "name": "Wind knob",
+      "what": "Screwed to the take-up spool's shaft",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "rewind": {
+      "name": "Rewind knob and fork",
+      "what": "One part: grips the cassette's spool; crank pin to rewind fast",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "speed_knob": {
+      "name": "Speed knob",
+      "what": "Glued onto the carriage's stem",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "cock_knob": {
+      "name": "Cocking knob",
+      "what": "Glued onto the slider's stem",
+      "qty": 1,
+      "material": "PETG (black)"
+    },
+    "release_button": {
+      "name": "Release button",
+      "what": "Glued onto the plunger's stem",
+      "qty": 1,
+      "material": "PETG (black)"
+    }
+  }
+}

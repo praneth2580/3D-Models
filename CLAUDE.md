@@ -31,6 +31,7 @@ handlebar_dash_v1/     Handlebar Dash
 handlebar_remote_v1/   Handlebar Remote
 helmet_headset_v1/     Helmet Headset (a neckband rebuilt into a helmet)
 cruise_control_v0.1/   Mechanical Cruise Control (friction throttle lock)
+film_camera_v1/        Half-Frame Film Camera (fully mechanical, M42 lenses, 135 film)
 _site/                 built website (gitignored)
 ```
 
@@ -207,6 +208,18 @@ A printed friction throttle lock with a hold-to-run magnet. Started 2026-12-06 (
   - The button cap is a Ø12 piston in a Ø16 round sleeve (`btn_engage`, `btn_sink`), with a Ø6 stem. Update 8 (owner: "make the button ... a bit more wider and ergonomic"): Ø16 cap (`btn_cap_d`) dished 1 mm (`btn_dish`), 2 mm rounded edge (`btn_edge_r`), Ø20 sleeve with a 1.6 mm flared rim (`btn_flare`). The front clamp screw moved inboard (`x_screw_f`) so a key clears the sleeve.
   - About 53 × 67 × 63 mm, 52 g. 19 checks (new: `check_screw_key`, must collide). `plunger.stl` is gone; `adjuster.stl` replaces it.
 - **Open issues:** the hood sits on top, where the hand's web may rest (`lug_a`, `lever_side`, to test); the lever is loose at OFF; the magnet draws current with the ignition on.
+
+## Half-frame film camera (film_camera_v1/), started 2026-12-17
+
+Owner: "i want you to build a manual camera using camera reels". **Owner's choices:** 35 mm (135) film; an old SLR lens mount, **M42** screw (FFD 45.46); **fully mechanical** shutter (no battery); **half frame 18 x 24** (upright, about 72 a roll). Generic name, no copy of any existing camera (OpenReflex / SLO / Hiltz cameras were looked at for general ideas only).
+- **CAD `film_camera.scad`** (OpenSCAD 2021.01, asserts, `PART=`). Frame: x right as you hold it (seen from behind), y up, z toward the subject, film emulsion z = 0, lens axis x = y = 0. That frame is LEFT-handed, so every output is mirrored in x at the end (`OUT()`); the M42 thread is drawn left-handed so it comes out right-handed; text is drawn to read correctly after the mirror. `VIEW = true` turns y up for pictures (world = (-x, -z, y): the front faces -Y).
+- **Shutter:** two identical blades (0.8 mm, heads with a finger, notch, chamfer, cocking lug, spring tab) in 2 channels (gate plate, divider) in front of the film; extension springs pull +x. Seesaw latch holds blade 1, the trip lever's hook holds blade 2. Blade 1 lifts the **speed carriage**'s dog (on the trip lever's bar) after `d_eff(x)` = trip travel: speeds 1/250, 1/125, 1/60 from `a_nom` 125 m/s^2 (PROVISIONAL, calibrate), B = the release's front block stops on the carriage's pad (`g_B` 1.8). Model: blade 2 free at hook rise `t_eng`; `d_clr` adds `t_clr` (assert: clear before blade 1 stops); the dog's lift uses the effective arm `e_c` (the tilt slides the dog along its chamfer); `lever_for(s1, xd)` gives the lever angle (riding on blade 1's top: set by the dog's end nearest the pivot). Speed detent: a springy tongue in the carriage's front wall, bump into 4 notches in the bar (the knob only rides on the stem: a detent between knob and cover would drag on the swinging lever). Cocking slider: stem + guide pin in one slot (ends = stops, `ck_max`), return extension spring from its left-end hook to an anchor by the trip pivot (22 -> 46 mm).
+- **Transport:** 8-tooth sprocket (half a turn = 4 perfs = 19 mm), 2-notch stop cam (square face stops the wind, ramp lets rewind push the pawl out), stop pawl in 2 rails, pushed out by the plunger's wedge; take-up spool + wind knob; rewind knob + fork one part. Canister sizes `cart_*` MEASURE (ISO 1007 sizes not found).
+- **Body:** one block 151.8 x 68 x 32.5 (+ boss to the lens); top cover (finder for 58/35 mm, slots, release collar = its stop), bottom plate (tripod 1/4"-20 nut in a body pocket at z 17.5), hinged door (2 mm rod, light-trap tongue, latch tab). Mount ring: 4 M2.5 into inserts, `mount_shim` (infinity test), `pin_push`/`pin_depth` for auto lenses.
+- **Checks:** 43 `chk_*` parts, table in `CAD_QA.md` (light: blades cover the gate when cocked/cocking/closed/bouncing; latches; trip before/after at every speed; B; release; pawl; cocking; detent; body/cover/door/bottom). Batch: export each with -D PART and test for "top level object is empty" / zero volume. Mesh: all 23 parts one body, 0 bad edges; `camera_assembled` (view only) 16 bodies.
+- **Traps:** the wind knob's knurl needed an angle offset and 60 facets (pinched edges); a cone lead-in on the twisted-extrude thread always left pinched edges (a 0.5 mm counterbore is clean); bosses added after a pocket cut can float 0.1 mm off their wall (give them a foot); zsh doesn't word-split `$v` in `set -- $v` loops (use bash -c).
+- **Images:** `images/fc_*.png` rendered with `-D VIEW=true` and `PART=view_mech / view_top / view_back` (state via -D S1, S2, SPD, PRESS, COCK, DOOR); `fc_shutter.png` = 4 states joined with Pillow (system python3 has Pillow 10.2).
+- **Next:** print the mount ring, measure a cassette, build, calibrate the speeds (phone slow motion), test for light leaks; a frame counter; maybe a slimmer v2.
 
 ## How to verify CAD changes (do this every time)
 
