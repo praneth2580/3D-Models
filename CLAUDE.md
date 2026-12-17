@@ -225,6 +225,7 @@ Owner: "i want you to build a manual camera using camera reels". **Owner's choic
   - **Kept as pins (explained in the README):** the trip lever is lifted by the running blade 1, and a printed hinge in the room there would need ~2 N to bend: the speeds would change. The seesaw swings ~7°, too far for the flexure length that fits. A merged latch (trip lever + seesaw on flexures) was also unprintable without supports. The blade springs stay steel (printed springs creep while cocked).
   - **Finder:** a closed tunnel in the top cover (`finder_housing`, `finder_cuts`, `fin_x`, `fin_wall`, `fin_r`): a keyhole sunk 0.8 into the back face with a 2.4 mm peep, a window framed for 35 mm with an inner 58 mm frame on 4 spokes; `fin_D` 28.6, `fin_y` from the window's height. `chk_finder_35/_58`: the view cone vs the cover, lens stand-in, mount ring, knobs.
   - **Look:** `rounded_plate()` rounds the cover's top edge and the bottom plate's bottom edge (`cv_r`); colours C_COVER light grey, C_ACCENT orange (release).
+- **Video (2026-12-17; owner: "build videos for both and upload too"):** `video/make_film_video.py` renders `video/film_anim.scad` (includes the main file, `PART="none"`, its own scenes: assembled/back/top/mech/speed/exploded; state via -D S1, S2, PRESS, COCK, DOOR, XD, WIND, EX) into `video/film_demo.mp4` (37 s) and `images/fc_video_poster.png`; shown through `project.json` `video`. The script holds numbers echoed from the CAD (S, pl_stroke, dog_xs, d_eff, the `CK` table of ck_s): echo again if the shutter changes. Frames cached in `video/frames/` by settings: delete after CAD changes. The speed marks are in 2 rows (1/250 and 1/125 ran together) and read from behind.
 - **Next:** print the mount ring, measure a cassette, build, calibrate the speeds (phone slow motion), test for light leaks; a frame counter.
 
 ## Compact digital camera (digital_camera_v1/), started 2026-12-17
@@ -272,6 +273,8 @@ Owner: "make one which is digital, compact and take good quality images too". **
 `cm_conn`, `enc_*`, `tact`.
 
 **Images:** `images/dc_*.png` rendered with the views `assembled` (-D CAP, FINDER), `inside`, `exploded`.
+
+**Video (2026-12-17):** `video/make_digital_video.py` renders `video/digital_anim.scad` (includes the main file; CAP_Y, FINDER_Y, COVER_Y, DIAL, EV_LIT, STAT, SHUTTER, EX via -D) into `video/digital_demo.mp4` (36.5 s) and `images/dc_video_poster.png`; the phone and its page in the last scene are drawn with Pillow and labelled as a mock-up. EV 0 and status LEDs green, the others amber (WIRING.md). Delete `video/frames/` after CAD changes.
 
 **Next:** buy and measure the parts, bring up the Pi on the bench, print, build, tune the app.
 

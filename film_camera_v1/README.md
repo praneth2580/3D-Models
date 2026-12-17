@@ -182,6 +182,7 @@ All 21 parts together are 217 cm³ solid (276 g). With normal walls and infill, 
   - The frame: x right as you hold it, y up, z toward the subject. Outputs are mirrored in x at the end (see the file's header).
 - `parts/`: binary STLs of every part.
 - `images/`: renders.
+- `video/`: `film_demo.mp4` (37 s: the finder, loading, winding, the shutter in slow motion, the speed tab, taken apart), made from the CAD by `make_film_video.py` (see `video/README.md`).
 - `CAD_QA.md`: what was checked, and how.
 
 License: CC BY-NC-SA 4.0 (the repository's `LICENSE.md`).

@@ -6,6 +6,9 @@
   "order": 8,
   "eyebrow": "Open-source &middot; 3D-printable &middot; Raspberry Pi",
   "cover": "images/dc_front.png",
+  "video": "video/digital_demo.mp4",
+  "poster": "images/dc_video_poster.png",
+  "video_title": "How it works",
   "see_title": "How it fits together",
   "see_sub": "The charge board sits at the left end with the camera module in front of it; the Pi Zero 2 W lies against the back cover with the battery standing on edge in front of it. The camera cable runs over the module, folds once behind it and steps into the Pi's socket. 99 × 47 × 21 mm, plus a 7 mm lens barrel.",
   "gallery": [

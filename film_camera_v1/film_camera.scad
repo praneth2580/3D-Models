@@ -889,8 +889,13 @@ module top_cover() {
             rrect([st_x[1] - st_x[0] + st_l + 0.6, st_w + 0.6], 0.4);
         for (p = cover_screws()) { ycyl(p[0], p[1], y_dk - 1, spd_y + 1, 1.1, 12); ycyl(p[0], p[1], spd_y - 1.2, spd_y + 1, 2.1, 12); }
         // speed marks
-        for (i = [0:3]) translate([car_x(dog_xs[i]) + car_w / 2, spd_y - 0.5, spd_z - 3.4]) rotate([-90, 0, 0]) mirror([0, 1, 0])
-            linear_extrude(1) text(spd_labels[i], size = 2.4, halign = "center", valign = "top", font = "Liberation Sans:style=Bold");
+        // in 2 rows (1/250 and 1/125 are only 3 mm apart), each with a short tick by the slot
+        for (i = [0:3]) {
+            zt = spd_z - 3.0 - (i % 2) * 3.2;                     // the label's top edge
+            translate([car_x(dog_xs[i]) + car_w / 2, spd_y - 0.5, zt]) rotate([-90, 0, 0]) mirror([0, 1, 0])
+                linear_extrude(1) text(spd_labels[i], size = 2.2, halign = "center", valign = "top", font = "Liberation Sans:style=Bold");
+            translate([car_x(dog_xs[i]) + car_w / 2 - 0.2, spd_y - 0.5, spd_z - st_w / 2 - 0.3 - 0.4 - 1.0]) cube([0.4, 1, 1.0]);   // a short tick by the slot
+        }
     }
 }
 // THE FINDER: a closed tunnel built into the top cover. Look through the peep in the keyhole-shaped eyepiece at the back;

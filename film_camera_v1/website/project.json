@@ -6,6 +6,9 @@
   "order": 7,
   "eyebrow": "Open-source &middot; 3D-printable &middot; fully mechanical",
   "cover": "images/fc_front.png",
+  "video": "video/film_demo.mp4",
+  "poster": "images/fc_video_poster.png",
+  "video_title": "How it works",
   "see_title": "How it works",
   "see_sub": "Two printed blades run sideways just in front of the film. Blade 1 opens the frame; after it has run a set distance, it lifts the trip lever and blade 2 follows to close it again. Where the dog sits on the lever sets that distance, and so the speed. Winding turns a crank that cocks both blades. 145.6 × 67 × 32.5 mm, plus the finder on top and the lens.",
   "gallery": [

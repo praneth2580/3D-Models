@@ -183,5 +183,6 @@ Lamington Road. Screws and the nut: Nagdevi Street. The website's "What to buy" 
 - `WIRING.md`: power, controls, the cable, bring-up.
 - `CAD_QA.md`: what was checked, and how.
 - `images/`: renders.
+- `video/`: `digital_demo.mp4` (36.5 s: the cap, the finder, the dial and its LEDs, inside, taken apart, the phone as the screen), made from the CAD by `make_digital_video.py` (see `video/README.md`).
 
 License: CC BY-NC-SA 4.0 (the repository's `LICENSE.md`).

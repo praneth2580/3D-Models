@@ -196,3 +196,5 @@ Owner: "in the film camera reduce the part count, use complaint mechanism, and m
 - the felt ring under the release's bore;
 - the knob's snap force (if it's loose, lower `kn_r_lip` by 0.1);
 - the film's drag on the fixed pad (sand it if needed).
+
+**Later the same day (with the video):** the speed marks on the top cover are in 2 rows. 1/250 and 1/125 are only 3 mm apart, and their labels ran together ("25125"). Now 1/250 and 1/60 are in the first row, 1/125 and B in a second row 3.2 mm further back, text 2.2 mm, each with a short tick by the slot. They read the right way round from behind, as you hold the camera. `top_cover` re-exported (one body, 0 bad edges); chk_cover_mech, chk_tab and chk_finder_58 EMPTY, chk_finder_35 TOUCH, as before.
